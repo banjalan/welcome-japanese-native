@@ -23,6 +23,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -406,8 +408,8 @@ fun HomeTab(
             }
         }
         item { MenuCard("✍️", "Buku Tulis Kana (Rust Snap)", "Hiragana 10 bab urut • koreksi goresan ala Duolingo", onOpenTrace) }
-        item { MenuCard("📖", "Story Mode (${DataBank.STORIES.size} Episode)", "Irodori A1–A2, SSW & JLPT N3 + Audio TTS per baris", onOpenStory) }
-        item { MenuCard("⚡", "Renshu Latihan (${DataBank.RENSHU_BANK.size} Soal)", "Partikel, Kotoba, Tata Bahasa, Kanji & Bisnis", onOpenRenshu) }
+        item { MenuCard("📖", "Story Mode (${DataBank.STORIES.size} Episode)", "Irodori & JLPT N5–N1 Lengkap + Audio TTS", onOpenStory) }
+        item { MenuCard("⚡", "Renshu & CBT (${DataBank.RENSHU_BANK.size} Soal)", "Kana, Partikel, Kotoba, SSW, JLPT N5–N1", onOpenRenshu) }
     }
 }
 
@@ -591,13 +593,28 @@ fun StoryScreen(tts: TtsManager, doneStories: Set<String>, onCompleteStory: (Str
 
 @Composable
 fun RenshuScreen(doneRenshu: Set<String>, onCorrect: (String) -> Unit, onBack: () -> Unit) {
+    var catFilter by remember { mutableStateOf("Semua") }
     var idx by remember { mutableStateOf(0) }
     var picked by remember { mutableStateOf(-1) }
-    val q = DataBank.RENSHU_BANK[idx]
-    Column(Modifier.fillMaxSize().background(Color(0xFF060D1C)).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    val cats = listOf("Semua", "Hiragana", "Katakana", "Partikel", "Kotoba", "Tata Bahasa", "Kanji", "Bisnis", "SSW", "JLPT N2", "JLPT N1")
+    val pool = remember(catFilter) {
+        if (catFilter == "Semua") DataBank.RENSHU_BANK else DataBank.RENSHU_BANK.filter { it.cat == catFilter }
+    }
+    val safeIdx = if (pool.isEmpty()) 0 else idx % pool.size
+    val q = pool.getOrNull(safeIdx) ?: DataBank.RENSHU_BANK.first()
+    Column(Modifier.fillMaxSize().background(Color(0xFF060D1C)).padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Button(onClick = onBack) { Text("← Kembali", fontSize = 12.sp) }
-            Text("${idx + 1}/${DataBank.RENSHU_BANK.size} • ${q.cat}", fontSize = 12.sp, color = Color(0xFFBAE6FD), fontWeight = FontWeight.Bold)
+            Text("${safeIdx + 1}/${pool.size} • ${q.cat}", fontSize = 12.sp, color = Color(0xFFBAE6FD), fontWeight = FontWeight.Bold)
+        }
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            cats.forEach { c ->
+                val act = catFilter == c
+                Box(Modifier.clip(RoundedCornerShape(10.dp)).background(if (act) Color(0xFFF472B6) else Color(0xFF101C36))
+                    .clickable { catFilter = c; idx = 0; picked = -1 }.padding(horizontal = 10.dp, vertical = 6.dp)) {
+                    Text(c, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = if (act) Color(0xFF060D1C) else Color.White)
+                }
+            }
         }
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color(0xFF101C36)).padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(q.question, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
@@ -617,7 +634,7 @@ fun RenshuScreen(doneRenshu: Set<String>, onCorrect: (String) -> Unit, onBack: (
             }
             if (picked != -1) {
                 Text(q.explain, fontSize = 12.sp, color = Color(0xFFFDE68A))
-                Button(onClick = { idx = (idx + 1) % DataBank.RENSHU_BANK.size; picked = -1 }, modifier = Modifier.fillMaxWidth()) { Text("Soal Berikutnya →") }
+                Button(onClick = { idx = (safeIdx + 1) % pool.size; picked = -1 }, modifier = Modifier.fillMaxWidth()) { Text("Soal Berikutnya →") }
             }
         }
     }
@@ -687,7 +704,6 @@ fun TraceKanaScreen(tts: TtsManager, onBack: () -> Unit, onXp: (Int) -> Unit) {
             Modifier.size(280.dp).clip(RoundedCornerShape(22.dp)).background(Color(0xFF091225)).border(2.dp, Color(0x33FFFFFF), RoundedCornerShape(22.dp)),
             contentAlignment = Alignment.Center
         ) {
-            Text(item.ch, fontSize = 175.sp, color = Color(0x18FFFFFF), fontWeight = FontWeight.Bold)
             Canvas(
                 modifier = Modifier.fillMaxSize().pointerInput(babIdx, chIdx, strokeStep) {
                     detectDragGestures(
@@ -717,6 +733,35 @@ fun TraceKanaScreen(tts: TtsManager, onBack: () -> Unit, onXp: (Int) -> Unit) {
                 val gc = Color(0x22FFFFFF)
                 drawLine(gc, Offset(size.width / 2f, 0f), Offset(size.width / 2f, size.height), 1.5f)
                 drawLine(gc, Offset(0f, size.height / 2f), Offset(size.width, size.height / 2f), 1.5f)
+                // Draw exact 1:1 vector ghost character so background ALWAYS matches guide strokes!
+                if (item.strokes.isNotEmpty()) {
+                    item.strokes.forEach { flat ->
+                        val gp = Path().apply {
+                            moveTo(flat[0] * sc, flat[1] * sc)
+                            var i = 2
+                            while (i + 1 < flat.size) { lineTo(flat[i] * sc, flat[i + 1] * sc); i += 2 }
+                        }
+                        drawPath(
+                            gp,
+                            color = Color(0x24FFFFFF),
+                            style = Stroke(24f * sc, cap = StrokeCap.Round, join = StrokeJoin.Round)
+                        )
+                    }
+                } else {
+                    // Mathematically centered nativeCanvas fallback for freehand characters
+                    drawIntoCanvas { canvas ->
+                        val paint = android.graphics.Paint().apply {
+                            color = android.graphics.Color.argb(46, 255, 255, 255)
+                            textSize = size.width * 0.68f
+                            textAlign = android.graphics.Paint.Align.CENTER
+                            isAntiAlias = true
+                            typeface = android.graphics.Typeface.DEFAULT_BOLD
+                        }
+                        val fm = paint.fontMetrics
+                        val baseY = (size.height / 2f) - ((fm.ascent + fm.descent) / 2f)
+                        canvas.nativeCanvas.drawText(item.ch, size.width / 2f, baseY, paint)
+                    }
+                }
                 item.strokes.forEachIndexed { idx, flat ->
                     val path = Path().apply {
                         moveTo(flat[0] * sc, flat[1] * sc)

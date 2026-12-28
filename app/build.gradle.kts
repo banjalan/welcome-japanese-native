@@ -11,8 +11,8 @@ android {
         applicationId = "com.welcomejapanese.app"
         minSdk = 24
         targetSdk = 34
-        versionCode = 2
-        versionName = "2.0.0-native"
+        versionCode = 5
+        versionName = "2.3.0-native"
 
         // Set your real backend API base URL here when deploying!
         buildConfigField("String", "API_BASE_URL", "\"https://api.welcomejapanese.example/v1\"")

@@ -1,18 +1,22 @@
-# Kontrak REST API — Welcome Japanese Native v2.0
+# Welcome Japanese Native v2.3 — Backend & Google API Spec
 
-Atur URL backend di `app/build.gradle.kts` (`API_BASE_URL`) atau langsung di tab **Profil** aplikasi.
+100% Native Android (**Kotlin Jetpack Compose + Rust JNI via `cargo-ndk`**). **Zero WebView.**
 
-## 1. `POST /auth/login`
-Request: `{ "identifier": "email/hp/nick", "password": "****" }`
-Response `200`: `{ "token": "<JWT>", "user": { "id": "u1", "name": "Yuki", "nickname": "yuki", "xp": 120, "streak": 4, "targetJlpt": "JLPT N4" } }`
+## 1. Google Sign-In & Keamanan (OAuth 2.0 / Credential Manager API)
+- `POST /api/v1/auth/google` — Verify Google ID Token (`CredentialManager`) on backend → return signed **JWT** + refresh token over **HTTPS**.
+- `POST /api/v1/auth/register` — Account registration (bcrypt/Argon2 password hash server-side; never stored locally).
+- `GET /api/v1/sync/pull` & `POST /api/v1/sync/push` — **Automatic Cloud Sync** (NO manual JSON export/import).
 
-## 2. `POST /auth/register`
-Request: `{ "name": "Yuki", "identifier": "email/hp/nick", "password": "****" }`
-Response `201`: sama seperti `/auth/login`.
+## 2. Profil, Bendera & Cooldown
+- `PATCH /api/v1/profile` — Update name, nickname, avatar, banner, bio, country flag (`max 2 changes, 7-day cooldown enforced server-side`).
+- `GET /api/v1/achievements` — Graded stamps (`Common`, `Rare`, `Epic`, `Legend`) + Charisma score.
 
-## 3. `POST /progress/sync` (Bearer Token)
-Request: `{ "xp": 150, "streak": 5, "targetJlpt": "JLPT N3", "masteredKotoba": ["k1","k2"], "doneStories": ["s1"], "doneRenshu": ["r1"], "bestCbt": 88 }`
+## 3. Teman, Streak Chat & Komunitas Global (Threads/IG)
+- `POST /api/v1/friends/add` — Add friend by unique `WJ-XXXXXX` ID or hashed contact phone match.
+- `POST /api/v1/chat/send` — 1-on-1 message + auto-increment **Shared Friend Streak (`🔥`) & Poin Belajar Bareng**.
+- `GET /api/v1/community/posts` / `POST /api/v1/community/posts` — Global feed (text, image, video, pin/unpin).
+- `POST /api/v1/community/posts/{id}/comments` — Nested collapsible comments & replies.
+- `POST /api/v1/users/{id}/follow` — Follow / unfollow creators.
 
-## 4. `GET /leaderboard?period=weekly|monthly|season` (Bearer Token optional)
-Response `200`: `{ "entries": [ { "rank": 1, "name": "Ren", "targetJlpt": "JLPT N3", "xp": 1820, "streak": 21, "isMe": false } ] }`
-Jadwal reset dihitung otomatis oleh **Rust Core (`secondsUntilReset`)**: mingguan (Senin 00:00 UTC), bulanan (30 hari), musim (90 hari).
+## 4. Peringkat Real-Time & Reset Otomatis
+- `GET /api/v1/leaderboard?period=week|month|all` — Starts clean (0 mock players); resets automatically via server cron.

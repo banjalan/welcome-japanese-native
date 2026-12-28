@@ -424,7 +424,104 @@ object DataBank {
         StoryEp("s12","Vol. 4 • JLPT N3 Bisnis","Bab 12 • Laporan Progres Rapat","N3", listOf(
             StoryLine("Sora","今週の進捗をご報告します。目標を八割達成しました。","こんしゅうのしんちょくをごほうこくします。もくひょうをはちわりたっせいしました。","Saya laporkan progres minggu ini. Target tercapai 80%."),
             StoryLine("Manajer","順調ですね。来週の改善案も検討しましょう。","じゅんちょうですね。らいしゅうのかいぜんあんもけんとうしましょう。","Bagus lancar. Mari kaji juga rencana perbaikan minggu depan.")
+        )),
+        StoryEp("s13","Vol. 1 • Irodori A1","Bab 13 • Belanja Baju","N5", listOf(
+            StoryLine("Sora","すみません、このシャツを試着してもいいですか。","すみません、このシャツをしちゃくしてもいいですか。","Permisi, boleh saya coba kemeja ini?"),
+            StoryLine("Staf","はい、どうぞ。試着室はあちらです。","はい、どうぞ。しちゃくしつはあちらです。","Silakan. Ruang pas ada di sebelah sana.")
+        )),
+        StoryEp("s14","Vol. 1 • Irodori A1","Bab 14 • Menanyakan Harga","N5", listOf(
+            StoryLine("Sora","このりんごはいくらですか。","このりんごはいくらですか。","Apel ini harganya berapa?"),
+            StoryLine("Staf","一つ百五十円です。三つで四百円になります。","ひとつひゃくごじゅうえんです。みっつでよんひゃくえんになります。","Satu buah 150 yen. Kalau tiga jadi 400 yen.")
+        )),
+        StoryEp("s15","Vol. 1 • Irodori A1","Bab 15 • Berkenalan dengan Tetangga","N5", listOf(
+            StoryLine("Sora","はじめまして、隣に引っ越してきたソラです。","はじめまして、となりにひっこしてきたソラです。","Salam kenal, saya Sora yang baru pindah di sebelah."),
+            StoryLine("Tetangga","こちらこそ、よろしくお願いします。","こちらこそ、よろしくおねがいします。","Sama-sama, mohon bantuannya ya.")
+        )),
+        StoryEp("s16","Vol. 2 • Irodori A2-1","Bab 16 • Di Kantor Pos","N4", listOf(
+            StoryLine("Sora","この荷物をインドネシアへ送りたいです。","このにもつをインドネシアへおくりたいです。","Saya mau kirim paket ini ke Indonesia."),
+            StoryLine("Petugas","航空便と船便、どちらになさいますか。","こうくうびんとふなびん、どちらになさいますか。","Mau pakai pos udara atau pos laut?")
+        )),
+        StoryEp("s17","Vol. 2 • Irodori A2-1","Bab 17 • Membuka Rekening Bank","N4", listOf(
+            StoryLine("Sora","新しい口座を作りたいのですが。","あたらしいこうざをつくりたいのですが。","Saya ingin membuka rekening baru."),
+            StoryLine("Staf","在留カードと印鑑はお持ちですか。","ざいりゅうカードといんかんはおもちですか。","Apakah membawa kartu tinggal dan stempel?")
+        )),
+        StoryEp("s18","Vol. 2 • Irodori A2-1","Bab 18 • Pergi ke Klinik","N4", listOf(
+            StoryLine("Dokter","今日はどうされましたか。","きょうはどうされましたか。","Hari ini keluhannya apa?"),
+            StoryLine("Sora","昨日から喉が痛くて、咳も出ます。","きのうからのどがいたくて、せきもでます。","Sejak kemarin tenggorokan sakit dan batuk juga.")
+        )),
+        StoryEp("s19","Vol. 2 • Irodori A2-2","Bab 19 • Jadwal Shift Kerja","N4", listOf(
+            StoryLine("Sora","来週の火曜日は早番ですか、遅番ですか。","らいしゅうのかようびははやばんですか、おそばんですか。","Selasa minggu depan saya shift pagi atau siang?"),
+            StoryLine("Leader","火曜日は早番です。八時に出勤してください。","かようびははやばんです。はちじにしゅっきんしてください。","Selasa shift pagi. Masuk jam 8 ya.")
+        )),
+        StoryEp("s20","Vol. 2 • Irodori A2-2","Bab 20 • Memilah Sampah di Apartemen","N4", listOf(
+            StoryLine("Yuki","燃えるゴミは水曜日と土曜日ですよ。","もえるゴミはすいようびとどようびですよ。","Sampah yang bisa dibakar hari Rabu dan Sabtu ya."),
+            StoryLine("Sora","分かりました。ペットボトルは木曜日ですね。","わかりました。ペットボトルはもくようびですね。","Baik. Botol plastik hari Kamis ya.")
+        )),
+        StoryEp("s21","Vol. 3 • Persiapan SSW","Bab 21 • Instruksi Pembersihan (5S)","N3", listOf(
+            StoryLine("Senpai","作業が終わったら整理整頓を忘れないでね。","さぎょうがおわったらせいりせいとんをわすれないでね。","Kalau kerja sudah selesai jangan lupa 5S (seiri seiton)."),
+            StoryLine("Sora","はい、道具を元の場所に戻します。","はい、どうぐをもとのばしょにもどします。","Siap, saya kembalikan alat ke tempat semula.")
+        )),
+        StoryEp("s22","Vol. 3 • Persiapan SSW","Bab 22 • Meminta Izin Cuti","N3", listOf(
+            StoryLine("Sora","来月十日に有給休暇をいただいてもよろしいでしょうか。","らいげつとおかにゆうきゅうきゅうかをいただいてもよろしいでしょうか。","Bolehkah saya mengambil cuti berbayar tanggal 10 bulan depan?"),
+            StoryLine("Manajer","申請書を今週中に出してください。","しんせいしょをこんしゅうちゅうにだしてください。","Tolong kumpulkan formulirnya minggu ini.")
+        )),
+        StoryEp("s23","Vol. 4 • JLPT N3 Bisnis","Bab 23 • Konfirmasi Jadwal Rapat","N3", listOf(
+            StoryLine("Sora","明日の会議の資料を添付して送りました。","あしたのかいぎのしりょうをてんぷしておくりしました。","Materi rapat besok sudah saya kirim terlampir."),
+            StoryLine("Klien","ありがとうございます。確認の上、ご連絡いたします。","ありがとうございます。かくにんのうえ、ごれんらくいたします。","Terima kasih. Setelah saya cek, saya hubungi kembali.")
+        )),
+        StoryEp("s24","Vol. 4 • JLPT N3 Bisnis","Bab 24 • Evaluasi Target Bulanan","N3", listOf(
+            StoryLine("Manajer","今月の目標達成お疲れ様でした。","こんげつのもくひょうたっせいおつかれさまでした。","Terima kasih atas kerja keras mencapai target bulan ini."),
+            StoryLine("Sora","皆様のご協力のおかげです。来月も頑張ります。","みなさまのごきょうりょくのおかげです。らいげつもがんばります。","Berkat kerja sama semua. Bulan depan saya akan berusaha lagi.")
+        )),
+        StoryEp("s25","Vol. 4 • JLPT N2 Bisnis","Bab 25 • Negosiasi Jadwal Pengiriman","N2", listOf(
+            StoryLine("Sora","納期の件ですが、来週水曜日までの前倒しは可能でしょうか。","のうきのけんですが、らいしゅうすいようびまでのまえだおしはかのうでしょうか。","Soal tenggat pengiriman, apakah memungkinkan dimajukan ke Rabu depan?"),
+            StoryLine("Vendor","工場と調整した上で、本日中に正式に回答いたします。","こうじょうとちょうせいしたうえで、ほんじつちゅうにせいしきにかいとういたします。","Setelah koordinasi dengan pabrik, kami beri jawaban resmi hari ini.")
+        )),
+        StoryEp("s26","Vol. 4 • JLPT N2 Bisnis","Bab 26 • Analisis Penyebab Masalah","N2", listOf(
+            StoryLine("Leader","今回の遅延は単なるミスにとどまらず、工程全体の課題です。","こんかいのちえんはたんなるミスにとどまらず、こうていぜんたいのかだいです。","Keterlambatan ini bukan sekadar kesalahan kecil, melainkan tantangan seluruh proses."),
+            StoryLine("Sora","原因を徹底的に検証し、再発防止策を提案いたします。","げんいんをてっていてきにけんしょうし、さいはつぼうしさくをていあんいたします。","Kami verifikasi akar masalah secara menyeluruh dan usulkan pencegahannya.")
+        )),
+        StoryEp("s27","Vol. 4 • JLPT N2 Bisnis","Bab 27 • Pengajuan Anggaran Proyek","N2", listOf(
+            StoryLine("Sora","新規プロジェクトの費用見積もりを作成いたしました。","しんきプロジェクトのひようみつもりを作成いたしました。","Saya telah menyusun estimasi biaya proyek baru."),
+            StoryLine("Direktur","効率化の観点を踏まえ、内容を再検討してください。","こうりつかののかんてんをふまえ、ないようをさいけんとうしてください。","Dengan mempertimbangkan efisiensi, mohon kaji ulang isinya.")
+        )),
+        StoryEp("s28","Vol. 4 • JLPT N2 Akademik","Bab 28 • Diskusi Seminar Universitas","N2", listOf(
+            StoryLine("Mahasiswa","少子高齢化に伴い、労働力の確保が急務となっています。","しょうしこうれいかにともない、ろうどうりょくのかくほがきゅうむとなっています。","Seiring penuaan populasi, mengamankan tenaga kerja menjadi mendesak."),
+            StoryLine("Dosen","その点について、国際比較のデータを用いて論じてください。","そのてんについて、こくさいひかくのデータをもってろんじてください。","Terkait hal itu, bahaslah menggunakan data perbandingan internasional.")
+        )),
+        StoryEp("s29","Vol. 4 • JLPT N2 Bisnis","Bab 29 • Evaluasi Kinerja Kuartal","N2", listOf(
+            StoryLine("Manajer","前四半期と比べて生産性が大幅に向上しました。","ぜんしはんきとくらべてせいさんせいがおおはばにこうじょうしました。","Dibanding kuartal lalu, produktivitas meningkat signifikan."),
+            StoryLine("Sora","チームの柔軟な対応が結果に結びつきました。","チームのじゅうなんなたいおうがけっかにむすびつきました。","Respons fleksibel tim membuahkan hasil ini.")
+        )),
+        StoryEp("s30","Vol. 4 • JLPT N2 Sosial","Bab 30 • Membaca Berita Lingkungan","N2", listOf(
+            StoryLine("Penyiar","脱炭素社会の実現に向け、再生可能エネルギーの導入が進んでいます。","だつたんそしゃかいのじつげんにむけ、さいせいかのうエネルギーのどうにゅうがすすんでいます。","Menuju masyarakat bebas karbon, adopsi energi terbarukan terus meningkat."),
+            StoryLine("Komentator","企業だけでなく消費者一人ひとりの意識改革も不可欠です。","きぎょうだけでなくしょうひしゃひとりひとりのいしきかいかくもふかけつです。","Bukan hanya perusahaan, perubahan kesadaran tiap konsumen juga mutlak perlu.")
+        )),
+        StoryEp("s31","Vol. 5 • JLPT N1 Profesional","Bab 31 • Pidato Pembukaan Konferensi","N1", listOf(
+            StoryLine("Pembicara","皆様におかれましては、ご多用の折ご臨席賜り誠にありがとうございます。","みなさまにおかれましては、ごたようのおりごりんせきたまわりまことにありがとうございます。","Terima kasih sebesar-besarnya atas kehadiran Bapak/Ibu di tengah kesibukan."),
+            StoryLine("Pembicara","本会議が双方のさらなる発展に寄与することを祈念いたします。","ほんかいぎがそうほうのさらなるはってんにきよすることをきねんいたします。","Saya berharap konferensi ini berkontribusi bagi kemajuan kedua belah pihak.")
+        )),
+        StoryEp("s32","Vol. 5 • JLPT N1 Hukum/Kontrak","Bab 32 • Peninjauan Klausul Kontrak","N1", listOf(
+            StoryLine("Legal","本契約の機密保持条項を厳格に遵守する義務があります。","ほんけいやくのきみつほじじょうこうをげんかくにじゅんしゅするぎむがあります。","Ada kewajiban mematuhi ketat klausul kerahasiaan dalam kontrak ini."),
+            StoryLine("Sora","懸念点を網羅的に抽出した上で、修正案をご提示します。","けねんてんをもうらてきにちゅうしゅつしたうえで、しゅうせいあんをごていじします。","Setelah merangkum seluruh poin risiko, kami ajukan usulan revisi.")
+        )),
+        StoryEp("s33","Vol. 5 • JLPT N1 Bisnis","Bab 33 • Krisis & Pemulihan Layanan","N1", listOf(
+            StoryLine("Sora","このたびの障害により多大なご迷惑をおかけし、深くお詫び申し上げます。","このたびのしょうがいによりただいなごめいわくをおかけし、ふかくおわびもうしあげます。","Kami mohon maaf sedalam-dalamnya atas ketidaknyamanan akibat gangguan ini."),
+            StoryLine("Klien","迅速な初動対応と再発防止の徹底を強く望みます。","じんそくなしょどうたいおうとさいはつぼうしのてっていをつよくのぞみます。","Kami sangat mengharapkan respons awal cepat dan pencegahan tuntas.")
+        )),
+        StoryEp("s34","Vol. 5 • JLPT N1 Akademik","Bab 34 • Kolom Esai Ekonomi","N1", listOf(
+            StoryLine("Penulis","技術革新は利便性をもたらす反面、既存の雇用に深刻な変化を強いる。","ぎじゅつかくしんはりべんせいをもたらすはんめん、きぞんのこようにしんこくなへんかをしいる。","Inovasi teknologi membawa kemudahan sekaligus memaksa perubahan serius pada lapangan kerja."),
+            StoryLine("Pembaca","恩恵を享受するだけでは済まず、継続的な学び直しが求められている。","おんけいをきょうじゅするだけではすまず、けいぞくてきなまなびなおしがもとめられている。","Tidak cukup sekadar menikmati manfaatnya; pembelajaran ulang berkelanjutan sangat dibutuhkan.")
+        )),
+        StoryEp("s35","Vol. 5 • JLPT N1 Budaya","Bab 35 • Nuansa Etika Jepang","N1", listOf(
+            StoryLine("Senpai","目上の人への配慮は言葉遣いのみならず、所作にも表れるものだ。","めうえのひとへのはいりょはことばづかいのみならず、しょさにもあらわれるものだ。","Rasa hormat pada atasan tercermin bukan hanya dari bahasa, tapi juga gerak-gerik."),
+            StoryLine("Sora","細部に至るまで気を配れるよう、日々精進してまいります。","さいぶにいたるまできをくばれるよう、ひびしょうじんしてまいります。","Saya akan terus menempa diri agar peka hingga ke detail terkecil.")
+        )),
+        StoryEp("s36","Vol. 5 • JLPT N1 Profesional","Bab 36 • Menutup Proyek Besar","N1", listOf(
+            StoryLine("Direktur","困難を極めた案件であったが、諸君の尽力により無事完遂できた。","こんなんをきわめたあんけんであったが、しょくんのじんりょくによりぶじかんすいできた。","Meski proyek ini sangat sulit, berkat dedikasi kalian semua berhasil tuntas."),
+            StoryLine("Sora","この経験を糧に、さらなる高みを目指して邁進いたします。","このけいけんをかてに、さらなるたかみをめざしてまいしんいたします。","Dengan pengalaman ini sebagai bekal, kami melangkah maju menuju target lebih tinggi.")
         ))
+
     )
 
     val RENSHU_BANK: List<RenshuQ> = listOf(
@@ -447,7 +544,88 @@ object DataBank {
         RenshuQ("r17","Kanji","Bacaan kanji 「今日」 adalah...", listOf("きょう","きのう","あした","いま"), 0, "今日 (きょう) = hari ini."),
         RenshuQ("r18","Kanji","Arti kanji 「残業」 adalah...", listOf("Gaji","Lembur","Rapat","Libur"), 1, "残業 (ざんぎょう) = lembur."),
         RenshuQ("r19","Bisnis","「ご報告します」artinya...", listOf("Saya melaporkan","Saya menolak","Saya meminjam","Saya membeli"), 0, "報告 (ほうこく) = laporan."),
-        RenshuQ("r20","Bisnis","「改善」 paling tepat diartikan...", listOf("Perbaikan berkelanjutan","Penundaan","Penolakan","Pengumuman"), 0, "改善 (かいぜん) adalah budaya perbaikan berkelanjutan.")
+        RenshuQ("r20","Bisnis","「改善」 paling tepat diartikan...", listOf("Perbaikan berkelanjutan","Penundaan","Penolakan","Pengumuman"), 0, "改善 (かいぜん) adalah budaya perbaikan berkelanjutan."),
+        RenshuQ("r21","Hiragana","Huruf 「ぬ」 dibaca...", listOf("ne","nu","no","na"), 1, "ぬ dibaca nu."),
+        RenshuQ("r22","Hiragana","Huruf 「め」 dibaca...", listOf("ma","mu","me","mo"), 2, "め dibaca me."),
+        RenshuQ("r23","Hiragana","Huruf 「わ」 dibaca...", listOf("wa","ra","ha","ma"), 0, "わ dibaca wa."),
+        RenshuQ("r24","Hiragana","Huruf 「る」 dibaca...", listOf("ro","ra","ru","re"), 2, "る dibaca ru."),
+        RenshuQ("r25","Hiragana","Huruf 「れ」 dibaca...", listOf("wa","ne","re","ri"), 2, "れ dibaca re."),
+        RenshuQ("r26","Katakana","Huruf 「シ」 dibaca...", listOf("tsu","shi","so","n"), 1, "シ miring ke atas/horizontal = shi."),
+        RenshuQ("r27","Katakana","Huruf 「ツ」 dibaca...", listOf("shi","tsu","so","n"), 1, "ツ garis vertikal ke bawah = tsu."),
+        RenshuQ("r28","Katakana","Huruf 「ソ」 dibaca...", listOf("n","so","shi","tsu"), 1, "ソ = so."),
+        RenshuQ("r29","Katakana","Huruf 「ン」 dibaca...", listOf("so","n","tsu","shi"), 1, "ン = n."),
+        RenshuQ("r30","Katakana","Kata 「ホテル」 artinya...", listOf("Restoran","Hotel","Kantor","Bank"), 1, "ホテル (hoteru) = hotel."),
+        RenshuQ("r31","Partikel","部屋（　）猫がいます。", listOf("に","を","で","へ"), 0, "Keberadaan benda/hewan memakai に."),
+        RenshuQ("r32","Partikel","図書館（　）本を借ります。", listOf("で","に","を","へ"), 0, "Tempat melakukan aktivitas memakai で."),
+        RenshuQ("r33","Partikel","これは私（　）かばんです。", listOf("の","に","で","を"), 0, "Kepemilikan memakai の."),
+        RenshuQ("r34","Partikel","コーヒー（　）お茶、どちらがいいですか。", listOf("と","を","に","で"), 0, "Membandingkan dua pilihan memakai と."),
+        RenshuQ("r35","Partikel","日本へ行く前（　）、日本語を勉強します。", listOf("に","で","を","と"), 0, "Pola ～前に = sebelum..."),
+        RenshuQ("r36","Kotoba","Arti dari 「連絡」 adalah...", listOf("Menghubungi / kontak","Memasak","Membayar","Mencuci"), 0, "連絡 (れんらく) = kontak / menghubungi."),
+        RenshuQ("r37","Kotoba","Arti dari 「予約」 adalah...", listOf("Antrean","Reservasi","Diskon","Kembalian"), 1, "予約 (よやく) = reservasi."),
+        RenshuQ("r38","Kotoba","Arti dari 「経験」 adalah...", listOf("Gaji","Pengalaman","Libur","Alamat"), 1, "経験 (けいけん) = pengalaman."),
+        RenshuQ("r39","Kotoba","Arti dari 「説明」 adalah...", listOf("Penjelasan","Pertanyaan","Jawaban","Larangan"), 0, "説明 (せつめい) = penjelasan."),
+        RenshuQ("r40","Kotoba","Arti dari 「注意」 adalah...", listOf("Perhatian / hati-hati","Bercanda","Tidur","Pulang"), 0, "注意 (ちゅうい) = hati-hati / perhatian."),
+        RenshuQ("r41","Tata Bahasa","「窓を開けてください」artinya...", listOf("Tolong tutup jendela","Tolong buka jendela","Bolehkah buka jendela","Jangan buka jendela"), 1, "開ける = membuka."),
+        RenshuQ("r42","Tata Bahasa","「食べたことがあります」artinya...", listOf("Ingin makan","Pernah makan","Sedang makan","Harus makan"), 1, "～たことがある = pernah mengalami..."),
+        RenshuQ("r43","Tata Bahasa","「明日、雨が降るでしょう」artinya...", listOf("Kemarin hujan","Besok mungkin hujan","Pasti cerah","Tidak pernah hujan"), 1, "～でしょう = kemungkinan / prediksi."),
+        RenshuQ("r44","Tata Bahasa","「急がないと遅れますよ」artinya...", listOf("Kalau tidak cepat nanti terlambat","Ayo jalan pelan","Sudah sangat awal","Tidak perlu datang"), 0, "～ないと = kalau tidak..."),
+        RenshuQ("r45","Tata Bahasa","Bentuk negatif sopan dari 「飲む」 adalah...", listOf("飲みます","飲みません","飲みました","飲まない"), 1, "Negatif sopan bentuk -masu adalah -ません."),
+        RenshuQ("r46","Kanji","Bacaan kanji 「時間」 adalah...", listOf("じかん","ちかてつ","しごと","てんき"), 0, "時間 (じかん) = waktu / jam."),
+        RenshuQ("r47","Kanji","Bacaan kanji 「会社」 adalah...", listOf("がっこう","かいしゃ","ぎんこう","びょういん"), 1, "会社 (かいしゃ) = perusahaan."),
+        RenshuQ("r48","Kanji","Arti kanji 「工場」 adalah...", listOf("Taman","Pabrik","Bandara","Toko"), 1, "工場 (こうじょう) = pabrik."),
+        RenshuQ("r49","Kanji","Bacaan kanji 「電話」 adalah...", listOf("でんしゃ","でんわ","てんき","げんき"), 1, "電話 (でんわ) = telepon."),
+        RenshuQ("r50","Kanji","Arti kanji 「出口」 adalah...", listOf("Pintu masuk","Pintu keluar","Perempatan","Lampu merah"), 1, "出口 (でぐち) = pintu keluar."),
+        RenshuQ("r51","Bisnis","「提出」artinya...", listOf("Pengumpulan dokumen","Pembatalan","Pembelian","Pengembalian"), 0, "提出 (ていしゅつ) = submit / kumpulkan."),
+        RenshuQ("r52","Bisnis","「承認」artinya...", listOf("Penolakan","Persetujuan","Pengunduran","Peringatan"), 1, "承認 (しょうにん) = persetujuan."),
+        RenshuQ("r53","Bisnis","「進捗」artinya...", listOf("Masalah","Progres","Biaya","Jadwal libur"), 1, "進捗 (しんちょく) = progres."),
+        RenshuQ("r54","Bisnis","「協力」artinya...", listOf("Persaingan","Kerja sama","Keterlambatan","Kesalahan"), 1, "協力 (きょうりょく) = kerja sama."),
+        RenshuQ("r55","Bisnis","「遵守」artinya...", listOf("Melanggar","Mematuhi aturan","Mengubah","Menghapus"), 1, "遵守 (じゅんしゅ) = mematuhi aturan."),
+        RenshuQ("r56","SSW","Apa arti istilah 「5S」di pabrik Jepang?", listOf("5 aturan keselamatan","Seiri, Seiton, Seisou, Seiketsu, Shitsuke","5 jam lembur","5 hari libur"), 1, "5S = 整理・整頓・清掃・清潔・躾."),
+        RenshuQ("r57","SSW","「指差し確認」dilakukan untuk...", listOf("Menunjuk teman","Mencegah human error","Istirahat","Menghitung gaji"), 1, "Shisa kakunin = menunjuk & menyebut untuk mencegah salah."),
+        RenshuQ("r58","SSW","「有給休暇」artinya...", listOf("Lembur malam","Cuti berbayar","Sakit tanpa izin","Denda"), 1, "有給休暇 = cuti tahunan berbayar."),
+        RenshuQ("r59","SSW","「履歴書」adalah...", listOf("Surat kontrak","CV / riwayat hidup","Kartu asuransi","Resep obat"), 1, "履歴書 (りれきしょ) = CV."),
+        RenshuQ("r60","SSW","「合格」artinya...", listOf("Gagal","Lulus ujian","Daftar ulang","Menunggu hasil"), 1, "合格 (ごうかく) = lulus!"),
+        RenshuQ("r61","JLPT N2","会議の結果（　）、新しい方針を決定した。", listOf("に基づき","について","に対して","に関して"), 0, "～に基づき = berdasarkan..."),
+        RenshuQ("r62","JLPT N2","彼女は忙しい（　）、ボランティア活動を続けている。", listOf("にもかかわらず","からには","をもとに","によって"), 0, "～にもかかわらず = meskipun / walaupun..."),
+        RenshuQ("r63","JLPT N2","学生である（　）、勉強を優先すべきだ。", listOf("以上","最中に","おかげで","せいで"), 0, "～以上 = karena sudah berstatus..."),
+        RenshuQ("r64","JLPT N2","台風が近づく（　）、風が強くなってきた。", listOf("につれて","にあたって","をめぐって","に反して"), 0, "～につれて = seiring dengan..."),
+        RenshuQ("r65","JLPT N2","雨（　）、試合は予定通り行われた。", listOf("にもかかわらず","に伴って","にかけて","に際して"), 0, "～にもかかわらず menyatakan kontras kuat."),
+        RenshuQ("r66","JLPT N2","Bacaan kanji 「柔軟」 adalah...", listOf("じゅうなん","にゅうなん","じゅなん","しゅうなん"), 0, "柔軟 (じゅうなん) = fleksibel."),
+        RenshuQ("r67","JLPT N2","Arti kata 「効率」 adalah...", listOf("Risiko","Efisiensi","Modal","Kerugian"), 1, "効率 (こうりつ) = efisiensi."),
+        RenshuQ("r68","JLPT N2","Arti kata 「検証」 adalah...", listOf("Promosi","Verifikasi","Pengunduran","Peminjaman"), 1, "検証 (けんしょう) = verifikasi."),
+        RenshuQ("r69","JLPT N2","Arti kata 「明確」 adalah...", listOf("Samar","Jelas / tegas","Rumit","Lama"), 1, "明確 (めいかく) = jelas / tegas."),
+        RenshuQ("r70","JLPT N2","Bacaan kanji 「調整」 adalah...", listOf("ちょうせい","ちょうぜい","しゅうせい","ととのい"), 0, "調整 (ちょうせい) = penyesuaian / koordinasi."),
+        RenshuQ("r71","JLPT N2","「検討する」artinya...", listOf("Mengkaji / mempertimbangkan","Membatalkan","Meninggalkan","Mengabaikan"), 0, "検討 (けんとう) = meninjau/mempertimbangkan."),
+        RenshuQ("r72","JLPT N2","「実施する」artinya...", listOf("Menunda","Melaksanakan","Mencetak","Menghitung"), 1, "実施 (じっし) = melaksanakan."),
+        RenshuQ("r73","JLPT N2","「確保する」artinya...", listOf("Mengamankan / memastikan ketersediaan","Menghapus","Menyalin","Memotong"), 0, "確保 (かくほ) = mengamankan."),
+        RenshuQ("r74","JLPT N2","「維持する」artinya...", listOf("Mempertahankan","Merusak","Mengganti","Membuka"), 0, "維持 (いじ) = mempertahankan."),
+        RenshuQ("r75","JLPT N2","新製品の発売（　）、説明会を開く。", listOf("にあたり","のせいで","のくせに","ばかりに"), 0, "～にあたり = pada kesempatan / menjelang..."),
+        RenshuQ("r76","JLPT N2","彼は日本語（　）英語も中国語も話せる。", listOf("のみならず","だけで","をはじめ","をめぐって"), 0, "～のみならず = tidak hanya... tetapi juga..."),
+        RenshuQ("r77","JLPT N2","Bacaan kanji 「把握」 adalah...", listOf("はあく","ぱあく","はわく","ばあく"), 0, "把握 (はあく) = memahami sepenuhnya."),
+        RenshuQ("r78","JLPT N2","Arti kata 「契約」 adalah...", listOf("Kontrak / perjanjian","Bonus","Cuti","Iklan"), 0, "契約 (けいやく) = kontrak."),
+        RenshuQ("r79","JLPT N2","Arti kata 「交渉」 adalah...", listOf("Negosiasi","Pengiriman","Laporan","Pencetakan"), 0, "交渉 (こうしょう) = negosiasi."),
+        RenshuQ("r80","JLPT N2","Arti kata 「必須」 adalah...", listOf("Opsional","Wajib / esensial","Terbatas","Sementara"), 1, "必須 (ひっす) = wajib / esensial."),
+        RenshuQ("r81","JLPT N1","彼はプロである（　）、一切の妥協を許さない。", listOf("がゆえに","といえども","はおろか","を余儀なくされ"), 0, "～がゆえに = oleh karena / karena statusnya..."),
+        RenshuQ("r82","JLPT N1","どれほど困難（　）、諦めるわけにはいかない。", listOf("であろうと","とあれば","に即して","ならでは"), 0, "～であろうと = betapapun..."),
+        RenshuQ("r83","JLPT N1","その発言は周囲の反発（　）。", listOf("を招きかねない","にとどまらない","をよそに","にほかならない"), 0, "～かねない = berisiko menimbulkan dampak buruk."),
+        RenshuQ("r84","JLPT N1","これは長年の努力の賜物（　）。", listOf("にほかならない","にかこつけて","をめぐって","を皮切りに"), 0, "～にほかならない = tidak lain dan tidak bukan adalah..."),
+        RenshuQ("r85","JLPT N1","予算不足により、計画の変更（　）。", listOf("を余儀なくされた","をものともせず","とは打って変わり","を禁じ得ない"), 0, "～を余儀なくされる = terpaksa melakukan..."),
+        RenshuQ("r86","JLPT N1","Arti kata 「徹底」 adalah...", listOf("Menyeluruh / tuntas","Setengah-setengah","Mendadak","Ringkas"), 0, "徹底 (てってい) = tuntas / menyeluruh."),
+        RenshuQ("r87","JLPT N1","Arti kata 「円滑」 adalah...", listOf("Lancar tanpa hambatan","Kaku","Berisiko","Lambat"), 0, "円滑 (えんかつ) = berjalan mulus / lancar."),
+        RenshuQ("r88","JLPT N1","Arti kata 「迅速」 adalah...", listOf("Cepat & sigap","Ragu-ragu","Rumit","Mahal"), 0, "迅速 (じんそく) = cepat & tanggap."),
+        RenshuQ("r89","JLPT N1","Arti kata 「貢献」 adalah...", listOf("Kontribusi","Kritik","Keluhan","Penolakan"), 0, "貢献 (こうけん) = kontribusi."),
+        RenshuQ("r90","JLPT N1","Arti kata 「配慮」 adalah...", listOf("Pertimbangan / kepekaan","Kebingungan","Keterlambatan","Paksaan"), 0, "配慮 (はいりょ) = pertimbangan / perhatian."),
+        RenshuQ("r91","JLPT N1","Bacaan kanji 「促進」 adalah...", listOf("そくしん","しょくしん","そくじん","ぞくしん"), 0, "促進 (そくしん) = mendorong / mempercepat."),
+        RenshuQ("r92","JLPT N1","Bacaan kanji 「遵守」 adalah...", listOf("じゅんしゅ","しゅんしゅ","じゅんす","そんしゅ"), 0, "遵守 (じゅんしゅ) = mematuhi aturan."),
+        RenshuQ("r93","JLPT N1","Arti ungkapan Keigo 「ご臨席賜り」 adalah...", listOf("Atas kesediaan hadir","Atas pembayaran","Atas pengiriman","Atas pembatalan"), 0, "Ungkapan sangat formal untuk kehadiran tamu."),
+        RenshuQ("r94","JLPT N1","Arti kata 「邁進」 adalah...", listOf("Melangkah maju penuh tekad","Mundur perlahan","Menunggu diam","Berhenti total"), 0, "邁進 (まいしん) = maju terus dengan tekad kuat."),
+        RenshuQ("r95","JLPT N1","Arti kata 「網羅的」 adalah...", listOf("Komprehensif / menyeluruh","Sebagian kecil","Acak","Singkat"), 0, "網羅的 (もうらてき) = mencakup seluruh aspek."),
+        RenshuQ("r96","JLPT N1","Arti kata 「完遂」 adalah...", listOf("Menyelesaikan hingga tuntas","Memulai awal","Menunda","Membagi"), 0, "完遂 (かんすい) = menyelesaikan tuntas."),
+        RenshuQ("r97","JLPT N1","彼は疲れた（　）、笑顔を絶やさなかった。", listOf("色も見せず","どころか","はおろか","すら"), 0, "～色も見せず = tanpa sedikit pun menunjukkan..."),
+        RenshuQ("r98","JLPT N1","この地域（　）の伝統工芸が今も受け継がれている。", listOf("ならでは","をよそに","とあって","なりに"), 0, "～ならでは = khas / hanya dimiliki oleh..."),
+        RenshuQ("r99","JLPT N1","Arti kata 「厳格」 adalah...", listOf("Ketat / disiplin tinggi","Santai","Longgar","Ringan"), 0, "厳格 (げんかく) = ketat."),
+        RenshuQ("r100","JLPT N1","Arti kata 「懇談」 adalah...", listOf("Bincang hangat / ramah tamah","Debat panas","Sidang hukum","Ujian lisan"), 0, "懇談 (こんだん) = percakapan ramah & akrab.")
+
     )
 
     val SAMPLE_LEADERBOARD: List<LeaderboardEntry> = listOf(
