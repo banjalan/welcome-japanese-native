@@ -81,3 +81,5 @@
   box-shadow:0 14px 40px rgba(2,6,23,0.68) !important;
   padding:8px !important;
 }
+
+ruby{ruby-position:over;ruby-align:center}ruby rt{font-size:.58em;color:#bae6fd;font-weight:500;line-height:1.1}body.hide-furigana ruby rt{display:none !important}

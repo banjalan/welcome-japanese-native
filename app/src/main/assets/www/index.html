@@ -6834,5 +6834,140 @@
 })();
 </script>
 
+
+<script>
+(function(){
+  // v4.3 Auto-Furigana Engine for CBT Exams (JFT, SSW, JLPT, Extra Banks)
+  const CORE_FURI = {
+    '日本':'にほん','日本語':'にほんご','日本人':'にほんじん','半年':'はんとし','一年':'いちねん','今年':'ことし','去年':'きょねん','来年':'らいねん',
+    '今日':'きょう','明日':'あした','昨日':'きのう','毎日':'まいにち','毎週':'まいしゅう','毎月':'まいつき','毎年':'まいとし',
+    '今週':'こんしゅう','先週':'せんしゅう','来週':'らいしゅう','今月':'こんげつ','先月':'せんげつ','来月':'らいげつ',
+    '午前':'ごぜん','午後':'ごご','朝':'あさ','昼':'ひる','夜':'よる','時間':'じかん','時計':'とけい','天気':'てんき',
+    '雨':'あめ','雪':'ゆき','風':'かぜ','晴':'は','曇':'くも','降った':'ふった','降る':'ふる','降りて':'おりて','降ります':'ふります',
+    '家':'いえ','部屋':'へや','台所':'だいどころ','窓':'まど','鍵':'かぎ','寮':'りょう','住所':'じゅうしょ','電話番号':'でんわばんごう',
+    '駅':'えき','電車':'でんしゃ','地下鉄':'ちかてつ','切符':'きっぷ','空港':'くうこう','飛行機':'ひこうき','自転車':'じてんしゃ','自動車':'じどうしゃ',
+    '道':'みち','信号':'しんごう','地図':'ちず','入口':'いりぐち','出口':'でぐち','右':'みぎ','左':'ひだり','前':'まえ','後':'うし','上':'うえ','下':'した','中':'なか','外':'そと',
+    '会社':'かいしゃ','仕事':'しごと','職場':'しょくば','工場':'こうじょう','事務所':'じむしょ','会議':'かいぎ','受付':'うけつけ','社長':'しゃちょう','店長':'てんちょう','先輩':'せんぱい','後輩':'こうはい',
+    '残業':'ざんぎょう','休憩':'きゅうけい','休み':'やすみ','遅刻':'ちこく','欠勤':'けっきん','給料':'きゅうりょう','給':'きゅう','シフト':'シフト',
+    '安全':'あんぜん','確認':'かくにん','掃除':'そうじ','片付け':'かたづけ','挨拶':'あいさつ','報告':'ほうこく','連絡':'れんらく','相談':'そうだん',
+    '注意':'ちゅうい','禁止':'きんし','危険':'きけん','準備':'じゅんび','作業':'さぎょう','手順':'てじゅん','機械':'きかい','手袋':'てぶくろ','靴':'くつ','帽子':'ぼうし',
+    '予約':'よやく','注文':'ちゅうもん','会計':'かいけい','支払い':'しはらい','領収書':'りょうしゅうしょ','値段':'ねだん','割引':'わりびき','無料':'むりょう','有料':'ゆうりょう',
+    '店':'みせ','銀行':'ぎんこう','郵便局':'ゆうびんきょく','病院':'びょういん','薬局':'やっきょく','学校':'がっこう','図書館':'としょかん','公園':'こうえん','市役所':'しやくしょ',
+    '先生':'せんせい','学生':'がくせい','友達':'ともだち','家族':'かぞく','父':'ちち','母':'はは','兄':'あに','姉':'あね','弟':'おとうと','妹':'いもうと','子供':'こども','大人':'おとな',
+    '食事':'しょくじ','朝ご飯':'あさごはん','昼ご飯':'ひるごはん','晩ご飯':'ばんごはん','水':'みず','お茶':'おちゃ','牛乳':'ぎゅうにゅう','肉':'にく','魚':'さかな','野菜':'やさい','果物':'くだもの',
+    '食べ':'たべ','飲み':'のみ','行き':'いき','来':'き','帰り':'かえり','見':'み','聞き':'きき','読み':'よみ','書き':'かき','話し':'はなし',
+    '買い':'かい','作り':'つくり','使い':'つかい','働き':'はたらき','寝':'ね','起き':'おき','分かり':'わかり','分かりました':'わかりました',
+    '教えて':'おしえて','手伝って':'てつだって','待って':'まって','持って':'もって','行って':'いって','来て':'きて','食べて':'たべて','飲んで':'のんで',
+    '必要':'ひつよう','大切':'たいせつ','大丈夫':'だいじょうぶ','問題':'もんだい','質問':'しつもん','意味':'いみ','漢字':'かんじ','言葉':'ことば','練習':'れんしゅう','試験':'しけん','合格':'ごうかく',
+    '約束':'やくそく','予定':'よてい','経験':'けいけん','理由':'りゆう','健康':'けんこう','熱':'ねつ','頭':'あたま','体':'からだ','手':'て','足':'あし','目':'め','耳':'みみ','口':'くち',
+    '今日':'きょう','今':'いま','何':'なに','誰':'だれ','何時':'なんじ','何曜日':'なんようび','月曜日':'げつようび','火曜日':'かようび','水曜日':'すいようび','木曜日':'もくようび','金曜日':'きんようび','土曜日':'どようび','日曜日':'にちようび',
+    '新しい':'あたらしい','古い':'ふるい','大きい':'おおきい','小さい':'ちいさい','高い':'たかい','安い':'やすい','近い':'ちかい','遠い':'とおい','早い':'はやい','遅い':'おそい','多い':'おおい','少ない':'すくない','忙しい':'いそがしい','楽しい':'たのしい','難しい':'むずかしい','簡単':'かんたん','便利':'べんり','不便':'ふべん','危ない':'あぶない','大切':'たいせつ'
+  };
+
+  let builtDict = null;
+  let sortedKeys = [];
+  let kanjiRe = null;
+
+  function buildDict() {
+    if (builtDict) return;
+    const map = { ...CORE_FURI };
+    // Pull all vocab from VOCAB_50 (includes merged v3.1 extra vocab!)
+    if (typeof VOCAB_50 !== 'undefined' && Array.isArray(VOCAB_50)) {
+      VOCAB_50.forEach((v) => {
+        if (!v || !v.jp || !v.rd) return;
+        const jp = String(v.jp).trim();
+        const rd = String(v.rd).trim();
+        if (/[\u4e00-\u9faf]/.test(jp) && rd && !map[jp]) {
+          // Only store plain hiragana/katakana reading
+          if (/^[\u3040-\u30ffー\s]+$/.test(rd)) {
+            map[jp] = rd;
+          }
+        }
+      });
+    }
+    // Harvest any existing <ruby> pairs in the page
+    document.querySelectorAll('ruby').forEach((rb) => {
+      const rt = rb.querySelector('rt');
+      if (!rt) return;
+      const base = Array.from(rb.childNodes)
+        .filter((n) => n.nodeType === 3)
+        .map((n) => n.textContent)
+        .join('')
+        .trim();
+      const rd = (rt.textContent || '').trim();
+      if (base && rd && /[\u4e00-\u9faf]/.test(base) && !map[base]) map[base] = rd;
+    });
+    builtDict = map;
+    sortedKeys = Object.keys(map).sort((a, b) => b.length - a.length);
+    const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    kanjiRe = new RegExp(sortedKeys.map(escRe).join('|'), 'g');
+  }
+
+  function annotateNode(root) {
+    if (!root) return;
+    buildDict();
+    if (!kanjiRe) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !/[\u4e00-\u9faf]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        if (p.closest('ruby, rt, script, style, textarea, input')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    let cur;
+    while ((cur = walker.nextNode())) nodes.push(cur);
+    nodes.forEach((txtNode) => {
+      const text = txtNode.nodeValue;
+      kanjiRe.lastIndex = 0;
+      if (!kanjiRe.test(text)) return;
+      kanjiRe.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0;
+      let m;
+      while ((m = kanjiRe.exec(text)) !== null) {
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        const word = m[0];
+        const ruby = document.createElement('ruby');
+        ruby.appendChild(document.createTextNode(word));
+        const rt = document.createElement('rt');
+        rt.textContent = builtDict[word];
+        ruby.appendChild(rt);
+        frag.appendChild(ruby);
+        last = m.index + word.length;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      if (txtNode.parentNode) txtNode.parentNode.replaceChild(frag, txtNode);
+    });
+  }
+
+  function annotateExamUI() {
+    const q = (typeof exQs !== 'undefined' && typeof exI !== 'undefined') ? exQs[exI] : null;
+    if (q && q.hideFuri) return;
+    ['q-prompt', 'q-context', 'q-opts'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) annotateNode(el);
+    });
+  }
+
+  // Hook renderQ so EVERY question (including JFT/SSW/JLPT extra banks) gets auto-furigana
+  const _origRenderQ43 = typeof renderQ === 'function' ? renderQ : null;
+  if (_origRenderQ43) {
+    renderQ = function() {
+      const r = _origRenderQ43.apply(this, arguments);
+      setTimeout(annotateExamUI, 0);
+      return r;
+    };
+  }
+
+  // Also ensure Furigana toggle immediately refreshes annotation + visibility
+  document.getElementById('btn-exam-furi')?.addEventListener('click', () => {
+    setTimeout(annotateExamUI, 10);
+  });
+})();
+</script>
+
 </body>
 </html>
