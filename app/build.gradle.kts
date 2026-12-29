@@ -23,7 +23,7 @@ android {
         // Set your real backend API base URL here when deploying!
         buildConfigField("String", "API_BASE_URL", "\"https://api.welcomejapanese.example/v1\"")
         // Tempel Web Client ID dari Google Cloud Console di sini saat sudah dibuat:
-        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"YOUR_GOOGLE_WEB_CLIENT_ID.apps.googleusercontent.com\"")
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"137076547542-tld93t0o52tjlspgvolqe9ul2mpfjto9.apps.googleusercontent.com\"")
 
         ndk {
             abiFilters += listOf("arm64-v8a", "x86_64")
