@@ -127,7 +127,7 @@ class MainActivity : ComponentActivity() {
 
         webView = WebView(this).apply {
             setBackgroundColor(Color.parseColor("#060D1C"))
-            setLayerType(View.LAYER_TYPE_HARDWARE, null)
+            setLayerType(View.LAYER_TYPE_NONE, null)
             isVerticalScrollBarEnabled = false
             isHorizontalScrollBarEnabled = false
             overScrollMode = View.OVER_SCROLL_NEVER
@@ -148,7 +148,20 @@ class MainActivity : ComponentActivity() {
                 textZoom = 100
             }
 
-            webViewClient = object : WebViewClient() {}
+            webViewClient = object : WebViewClient() {
+                override fun onRenderProcessGone(
+                    view: WebView?,
+                    detail: android.webkit.RenderProcessGoneDetail?
+                ): Boolean {
+                    android.util.Log.e("WJ-WV", "WebView render process gone, reloading...")
+                    return try {
+                        view?.reload()
+                        true
+                    } catch (_: Exception) {
+                        false
+                    }
+                }
+            }
             webChromeClient = object : WebChromeClient() {
                 override fun onShowFileChooser(
                     webView: WebView?,
@@ -379,31 +392,31 @@ class MainActivity : ComponentActivity() {
         }
 
         @JavascriptInterface
-        fun appVersion(): String = "3.5.0-firebase"
+        fun appVersion(): String = "3.6.0-fix"
 
         @JavascriptInterface
         fun fbSyncUser(wjId: String, name: String, email: String, xp: Int, streak: Int, country: String) {
-            runOnUiThread { runCatching { fb.syncUser(wjId, name, email, xp, streak, country) } }
+            runCatching { fb.syncUser(wjId, name, email, xp, streak, country) }
         }
 
         @JavascriptInterface
         fun fbLookupUserById(targetWjId: String) {
-            runOnUiThread { runCatching { fb.lookupUserById(targetWjId) } }
+            runCatching { fb.lookupUserById(targetWjId) }
         }
 
         @JavascriptInterface
         fun fbSendChat(peerWjId: String, text: String, senderName: String) {
-            runOnUiThread { runCatching { fb.sendChat(peerWjId, text, senderName) } }
+            runCatching { fb.sendChat(peerWjId, text, senderName) }
         }
 
         @JavascriptInterface
         fun fbListenChat(peerWjId: String) {
-            runOnUiThread { runCatching { fb.listenChat(peerWjId) } }
+            runCatching { fb.listenChat(peerWjId) }
         }
 
         @JavascriptInterface
         fun fbLoadLeaderboard() {
-            runOnUiThread { runCatching { fb.loadLeaderboard() } }
+            runCatching { fb.loadLeaderboard() }
         }
 
         @JavascriptInterface

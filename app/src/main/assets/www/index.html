@@ -3736,7 +3736,7 @@
       if (gp) gp.classList.add('hidden');
       if (typeof setAppShellVisible === 'function') setAppShellVisible(true);
       if (typeof syncAuthUI === 'function') syncAuthUI();
-      if (typeof renderProfileView === 'function') renderProfileView();
+      try { if (typeof renderProfileView === 'function') renderProfileView(); } catch (e) {}
       toast('Masuk dengan ' + (cleanEmail || cleanName));
       if (typeof playWelcomeJP === 'function') playWelcomeJP();
     };
@@ -4025,8 +4025,8 @@
         } else if (state.authChosen) {
           if (authModal) authModal.classList.add('hidden');
           if (typeof setAppShellVisible === 'function') setAppShellVisible(true);
-          if (typeof updateHUD === 'function') updateHUD();
-          if (typeof renderProfileView === 'function') renderProfileView();
+          try { if (typeof updateHUD === 'function') updateHUD(); } catch (e) {}
+          try { if (typeof renderProfileView === 'function') renderProfileView(); } catch (e) {}
         }
         splashTimers.push(setTimeout(() => {
           p2.style.transition = 'opacity 0.28s ease-out';
@@ -4502,7 +4502,7 @@
       if (obStep < 3) { obStep++; syncObUI(); }
       else {
         state.notifDaily = true; state.onboarded = true; saveState();
-        if (typeof renderProfileView === 'function') renderProfileView();
+        try { if (typeof renderProfileView === 'function') renderProfileView(); } catch (e) {}
         document.getElementById('modal-onboarding').classList.add('hidden');
         toast(`Siap! Jadwal: ${state.notifTime || '19:00'} • ${state.dailyMins || 30}m • ${state.dailyKotoba || 20} kata`);
       }
@@ -5602,7 +5602,7 @@
         }
       });
       if (typeof renderStudy === 'function') renderStudy();
-      if (typeof updateHUD === 'function') updateHUD();
+      try { if (typeof updateHUD === 'function') updateHUD(); } catch (e) {}
     }
   } catch (e) { console.error('V31 kotoba merge', e); }
 
@@ -6273,7 +6273,7 @@
       String(state.country || 'ID')
     );
   }
-  setTimeout(syncMyProfileToFirebase, 1200);
+  setTimeout(syncMyProfileToFirebase, 4500);
   setInterval(syncMyProfileToFirebase, 60000);
 
   // Real Firestore contact ID lookup callback (strict server validation!)
@@ -6360,6 +6360,39 @@
       }, 60);
     });
   }
+})();
+</script>
+
+
+<script>
+(function(){
+  // Hard failsafe watchdog: NEVER allow splash/app-shell to trap user on a black screen!
+  function forceRevealUI() {
+    try {
+      const p1 = document.getElementById('splash-phase-1');
+      const p2 = document.getElementById('splash-phase-2');
+      if (p1) { p1.classList.add('hidden', 'pointer-events-none'); p1.style.opacity = '0'; }
+      if (p2) { p2.classList.add('hidden', 'pointer-events-none'); p2.style.opacity = '0'; }
+      const authModal = document.getElementById('modal-auth');
+      const chosen = (typeof state === 'object' && state && !!state.authChosen);
+      if (!chosen && authModal) {
+        authModal.classList.remove('hidden');
+        authModal.style.opacity = '1';
+      } else {
+        if (authModal) authModal.classList.add('hidden');
+        const hdr = document.getElementById('app-header');
+        const scr = document.getElementById('app-scroll');
+        const navEl = document.querySelector('nav[aria-label="Navigasi Bawah"]');
+        if (hdr) hdr.style.visibility = 'visible';
+        if (scr) scr.style.visibility = 'visible';
+        if (navEl) navEl.style.visibility = 'visible';
+      }
+    } catch (e) {}
+  }
+  setTimeout(forceRevealUI, 3600);
+  window.addEventListener('error', function() {
+    setTimeout(forceRevealUI, 120);
+  });
 })();
 </script>
 
