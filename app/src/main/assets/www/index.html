@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Welcome Japanese — Platform Belajar Bahasa Jepang Interaktif</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17" defer></script>
   <style>
     /* fonts loaded non-blocking */
     :root { color-scheme: dark; }
@@ -216,7 +215,7 @@
 
 <style id="wj-v33-perf">
   /* Disable heavy falling sakura petals completely for 60fps Android scrolling */
-  #petal-canvas, #petals, .petal, .sakura-petal, .sakura-layer, [class*="petal"] {
+  #petal-canvas, #petals, .petal, .sakura-petal, .sakura-layer {
     display: none !important;
     animation: none !important;
     pointer-events: none !important;
@@ -258,10 +257,11 @@
 </style>
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./tailwind.css" />
 </head>
 <body class="h-[100dvh] overflow-hidden flex flex-col">
   <!-- SPLASH PHASE 1: Smooth White Stage with Flush Edge-to-Edge Obsidian-Crimson Ribbon -->
-  <div id="splash-phase-1" class="fixed inset-0 z-[100] bg-white flex items-center justify-center overflow-hidden" style="position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;background: radial-gradient(circle at 75% 22%, #24193d 0%, #0b1428 52%, #060d1c 100%);">
+  <div id="splash-phase-1" class="fixed inset-0 z-[100] bg-white flex items-center justify-center overflow-hidden" style="background: radial-gradient(circle at 75% 22%, #24193d 0%, #0b1428 52%, #060d1c 100%);">
     <!-- Flush Left-Edge Diagonal Ribbon (anchored to screen edge, never floating) -->
     <div class="splash-ribbon absolute top-0 left-0 h-full w-[96px] sm:w-[116px] pointer-events-none select-none overflow-hidden shadow-2xl"
       style="background: linear-gradient(180deg, #0b1224 0%, #172038 56%, #be123c 100%); clip-path: polygon(0 0, 100% 0, 74% 100%, 0 100%);">
@@ -3778,7 +3778,7 @@
       p2.style.transform = 'scale(1.03)';
       p2.classList.add('pointer-events-none');
       splashTimers.push(setTimeout(() => {
-        p1.classList.add('hidden'); p2.classList.add('hidden');
+        p1.classList.add('hidden'); p1.style.display = 'none'; p2.classList.add('hidden'); p2.style.display = 'none';
         if (!state.authChosen) openAuthModal();
       }, 580));
     }
@@ -4018,7 +4018,7 @@
         bar.style.width = '100%';
         pctEl.textContent = '100%';
         lbl.textContent = 'Siap! 一緒に学ぼう！';
-        p1.classList.add('hidden');
+        p1.classList.add('hidden'); p1.style.display = 'none';
         if (showLoginAfter && !state.authChosen && authModal) {
           authModal.classList.remove('hidden');
           authModal.style.opacity = '1';
@@ -4034,7 +4034,7 @@
           p2.style.opacity = '0';
           p2.classList.add('pointer-events-none');
           splashTimers.push(setTimeout(() => {
-            p2.classList.add('hidden');
+            p2.classList.add('hidden'); p2.style.display = 'none';
           }, 300));
         }, 140));
       }
@@ -5156,6 +5156,7 @@
     if (_cab && _mab) _cab.addEventListener('click', () => _mab.classList.add('hidden'));
 
     playSplash(!state.authChosen);
+    try { if (window.AndroidBridge && window.AndroidBridge.notifyReady) window.AndroidBridge.notifyReady(); } catch (e) {}
   </script>
 
 <script>
@@ -6383,8 +6384,9 @@
     try {
       const p1 = document.getElementById('splash-phase-1');
       const p2 = document.getElementById('splash-phase-2');
-      if (p1) { p1.classList.add('hidden', 'pointer-events-none'); p1.style.opacity = '0'; }
-      if (p2) { p2.classList.add('hidden', 'pointer-events-none'); p2.style.opacity = '0'; }
+      if (p1) { p1.classList.add('hidden', 'pointer-events-none'); p1.style.opacity = '0'; p1.style.display = 'none'; }
+      if (p2) { p2.classList.add('hidden', 'pointer-events-none'); p2.style.opacity = '0'; p2.style.display = 'none'; }
+      if (window.AndroidBridge && window.AndroidBridge.notifyReady) window.AndroidBridge.notifyReady();
       const authModal = document.getElementById('modal-auth');
       const chosen = (typeof state === 'object' && state && !!state.authChosen);
       if (!chosen && authModal) {

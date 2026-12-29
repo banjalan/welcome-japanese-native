@@ -52,6 +52,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var tts: TtsManager
     private lateinit var store: SessionStore
     private lateinit var fb: FirebaseSyncManager
+    private var bootPill: TextView? = null
 
     private val statePrefs by lazy {
         getSharedPreferences("wj_persistent_state", Context.MODE_PRIVATE)
@@ -128,6 +129,14 @@ class MainActivity : ComponentActivity() {
         val root = FrameLayout(this).apply {
             setBackgroundColor(Color.parseColor("#060D1C"))
         }
+        val statusPill = TextView(this).apply {
+            text = "v3.9 • Memulai..."
+            setBackgroundColor(Color.parseColor("#CC0F172A"))
+            setTextColor(Color.parseColor("#7DD3FC"))
+            textSize = 10f
+            setPadding(20, 10, 20, 10)
+            visibility = View.VISIBLE
+        }
         val errLines = mutableListOf<String>()
         val debugOverlay = TextView(this).apply {
             visibility = View.GONE
@@ -169,6 +178,12 @@ class MainActivity : ComponentActivity() {
             }
 
             webViewClient = object : WebViewClient() {
+                override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
+                    runOnUiThread { if (statusPill.visibility == View.VISIBLE) statusPill.text = "v3.9 • Memuat halaman..." }
+                }
+                override fun onPageFinished(view: WebView?, url: String?) {
+                    runOnUiThread { if (statusPill.visibility == View.VISIBLE) statusPill.text = "v3.9 • Halaman selesai, menunggu UI..." }
+                }
                 override fun onReceivedError(
                     view: WebView?,
                     request: WebResourceRequest?,
@@ -248,6 +263,15 @@ class MainActivity : ComponentActivity() {
                 FrameLayout.LayoutParams.WRAP_CONTENT
             )
         )
+        root.addView(
+            statusPill,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                android.view.Gravity.BOTTOM or android.view.Gravity.START
+            ).apply { setMargins(24, 0, 0, 48) }
+        )
+        bootPill = statusPill
         setContentView(root)
 
         if (savedInstanceState != null) {
@@ -434,7 +458,12 @@ class MainActivity : ComponentActivity() {
         }
 
         @JavascriptInterface
-        fun appVersion(): String = "3.8.0-fixed"
+        fun appVersion(): String = "3.9.0-clean"
+
+        @JavascriptInterface
+        fun notifyReady() {
+            runOnUiThread { bootPill?.visibility = View.GONE }
+        }
 
         @JavascriptInterface
         fun fbSyncUser(wjId: String, name: String, email: String, xp: Int, streak: Int, country: String) {
