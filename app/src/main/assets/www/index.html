@@ -6835,6 +6835,7 @@
 </script>
 
 
+<script src="furi_dict_v46.js"></script>
 <script>
 (function(){
   // v4.3 Auto-Furigana Engine for CBT Exams (JFT, SSW, JLPT, Extra Banks)
@@ -6867,10 +6868,17 @@
   let builtDict = null;
   let sortedKeys = [];
   let kanjiRe = null;
+  let lastVocabCount = -1;
+  let lastExtDictCount = -1;
 
   function buildDict() {
-    if (builtDict) return;
-    const map = { ...CORE_FURI };
+    const curVocab = (typeof VOCAB_50 !== 'undefined' && Array.isArray(VOCAB_50)) ? VOCAB_50.length : 0;
+    const extDict = (typeof window.WJ_FURI_DICT === 'object' && window.WJ_FURI_DICT) ? window.WJ_FURI_DICT : null;
+    const curExt = extDict ? Object.keys(extDict).length : 0;
+    if (builtDict && curVocab === lastVocabCount && curExt === lastExtDictCount) return;
+    lastVocabCount = curVocab;
+    lastExtDictCount = curExt;
+    const map = { ...CORE_FURI, ...(extDict || {}) };
     // Pull all vocab from VOCAB_50 (includes merged v3.1 extra vocab!)
     if (typeof VOCAB_50 !== 'undefined' && Array.isArray(VOCAB_50)) {
       VOCAB_50.forEach((v) => {
@@ -6946,7 +6954,7 @@
   function annotateExamUI() {
     const q = (typeof exQs !== 'undefined' && typeof exI !== 'undefined') ? exQs[exI] : null;
     if (q && q.hideFuri) return;
-    ['q-prompt', 'q-context', 'q-opts'].forEach((id) => {
+    ['q-prompt', 'q-context', 'q-opts', 'q-exp'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) annotateNode(el);
     });
@@ -6958,9 +6966,15 @@
     renderQ = function() {
       const r = _origRenderQ43.apply(this, arguments);
       setTimeout(annotateExamUI, 0);
+      setTimeout(annotateExamUI, 120);
       return r;
     };
   }
+  document.addEventListener('click', (e) => {
+    if (e.target && (e.target.closest('#q-opts') || e.target.closest('#btn-exam-furi'))) {
+      setTimeout(annotateExamUI, 20);
+    }
+  });
 
   // Also ensure Furigana toggle immediately refreshes annotation + visibility
   document.getElementById('btn-exam-furi')?.addEventListener('click', () => {
