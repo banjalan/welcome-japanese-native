@@ -130,7 +130,7 @@ class MainActivity : ComponentActivity() {
             setBackgroundColor(Color.parseColor("#060D1C"))
         }
         val statusPill = TextView(this).apply {
-            text = "v3.9 • Memulai..."
+            text = "v4.2 • Memulai..."
             setBackgroundColor(Color.parseColor("#CC0F172A"))
             setTextColor(Color.parseColor("#7DD3FC"))
             textSize = 10f
@@ -179,10 +179,10 @@ class MainActivity : ComponentActivity() {
 
             webViewClient = object : WebViewClient() {
                 override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
-                    runOnUiThread { if (statusPill.visibility == View.VISIBLE) statusPill.text = "v3.9 • Memuat halaman..." }
+                    runOnUiThread { if (statusPill.visibility == View.VISIBLE) statusPill.text = "v4.2 • Memuat halaman..." }
                 }
                 override fun onPageFinished(view: WebView?, url: String?) {
-                    runOnUiThread { if (statusPill.visibility == View.VISIBLE) statusPill.text = "v3.9 • Halaman selesai, menunggu UI..." }
+                    runOnUiThread { if (statusPill.visibility == View.VISIBLE) statusPill.text = "v4.2 • Halaman selesai, menunggu UI..." }
                 }
                 override fun onReceivedError(
                     view: WebView?,
@@ -233,7 +233,7 @@ class MainActivity : ComponentActivity() {
                                 }
                                 else -> {
                                     type = "*/*"
-                                    putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("image/*", "video/*"))
+                                    putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("image/*", "video/*", "application/pdf", "*/*"))
                                 }
                             }
                         }
@@ -458,7 +458,7 @@ class MainActivity : ComponentActivity() {
         }
 
         @JavascriptInterface
-        fun appVersion(): String = "3.9.0-clean"
+        fun appVersion(): String = "4.2.0-friends"
 
         @JavascriptInterface
         fun notifyReady() {

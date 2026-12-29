@@ -1008,13 +1008,40 @@
           <div id="cm-panel-sticker" class="hidden grid grid-cols-2 gap-2 max-h-48 overflow-y-auto"></div>
           <div id="cm-panel-gif" class="hidden grid grid-cols-2 gap-2 max-h-48 overflow-y-auto"></div>
         </div>
-        <!-- WA-style Pill Composer -->
+        <!-- Frosted-blur Attachment Menu (Foto / Video / File) -->
+        <div id="chat-attach-menu" class="hidden wj-blur-attach space-y-1">
+          <button id="btn-att-photo" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-white/10 text-left text-xs font-bold text-slate-100">
+            <span class="w-7 h-7 rounded-lg bg-pink-500/20 text-pink-300 flex items-center justify-center">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            </span>
+            <span>Kirim Foto</span>
+          </button>
+          <button id="btn-att-video" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-white/10 text-left text-xs font-bold text-slate-100">
+            <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 9l5-3v12l-5-3"/></svg>
+            </span>
+            <span>Kirim Video</span>
+          </button>
+          <button id="btn-att-file" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-white/10 text-left text-xs font-bold text-slate-100">
+            <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 flex items-center justify-center">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </span>
+            <span>Kirim File</span>
+          </button>
+          <input id="chat-file-photo" type="file" accept="image/*" class="hidden" />
+          <input id="chat-file-video" type="file" accept="video/*" class="hidden" />
+          <input id="chat-file-doc" type="file" accept="*/*" class="hidden" />
+        </div>
+        <!-- WA-style Pill Composer (Emoji on opposite left, Attach menu next to Send!) -->
         <div class="flex items-center gap-2">
           <div class="flex-1 flex items-center gap-1.5 rounded-full bg-[#0e1c36] border border-white/15 px-2 py-1.5">
-            <button id="btn-chat-media-toggle" type="button" aria-label="Emoji, Stiker & GIF" class="w-8 h-8 rounded-full flex items-center justify-center text-sky-300 hover:bg-white/10 shrink-0">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/><circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
+            <button id="btn-chat-media-toggle" type="button" aria-label="Emoji, Stiker & GIF" class="w-8 h-8 rounded-full flex items-center justify-center text-amber-300 hover:bg-white/10 shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
             </button>
             <input id="chat-input" type="text" placeholder="Ketik pesan..." class="flex-1 bg-transparent text-xs text-white placeholder-slate-400 focus:outline-none py-1 pr-1" />
+            <button id="btn-chat-attach-toggle" type="button" aria-label="Kirim Foto, Video & File" class="w-8 h-8 rounded-full flex items-center justify-center text-sky-300 hover:bg-white/10 shrink-0">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            </button>
           </div>
           <button id="btn-chat-send" type="button" aria-label="Kirim pesan" class="w-11 h-11 rounded-full bg-gradient-to-br from-teal-400 to-sky-400 text-slate-950 flex items-center justify-center shadow-lg shrink-0">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
@@ -5311,12 +5338,18 @@
   }
 
   function shuffleQuestionOptions(q) {
-    const indexed = q.opts.map((opt, idx) => ({ opt, isAns: idx === q.answer }));
+    if (!q) return q;
+    const srcOpts = Array.isArray(q.opts) ? q.opts : (Array.isArray(q.options) ? q.options : []);
+    if (!srcOpts.length) return q;
+    const ansIdx = typeof q.answer === 'number' ? q.answer : (typeof q.ans === 'number' ? q.ans : 0);
+    const indexed = srcOpts.map((opt, idx) => ({ opt, isAns: idx === ansIdx }));
     const shuf = shuffleFY(indexed);
+    const outOpts = shuf.map((x) => x.opt);
     return {
       ...q,
-      opts: shuf.map((x) => x.opt),
-      answer: shuf.findIndex((x) => x.isAns)
+      opts: outOpts,
+      options: outOpts,
+      answer: Math.max(0, shuf.findIndex((x) => x.isAns))
     };
   }
 
@@ -6407,6 +6440,397 @@
   window.addEventListener('error', function() {
     setTimeout(forceRevealUI, 120);
   });
+})();
+</script>
+
+
+<script>
+(function(){
+  const hasFB = !!(window.AndroidBridge && typeof window.AndroidBridge.fbSyncUser === 'function');
+  let lastListenedPeer = '';
+  let syncDebounce = null;
+
+  function syncNow() {
+    if (!hasFB || typeof state !== 'object' || !state || !state.uid) return;
+    try {
+      window.AndroidBridge.fbSyncUser(
+        String(state.uid),
+        String(state.name || 'Pejuang Jepang'),
+        String(state.authEmail || ''),
+        Number(state.xp || 0),
+        Number(state.streak || 0),
+        String(state.country || 'ID')
+      );
+    } catch (e) {}
+  }
+
+  function scheduleSync() {
+    clearTimeout(syncDebounce);
+    syncDebounce = setTimeout(syncNow, 1800);
+  }
+
+  // Real Firestore Leaderboard callback — populates LB_BASE with ALL real online accounts!
+  window.__onFirebaseLeaderboard = function(arrStr) {
+    try {
+      const list = JSON.parse(arrStr);
+      if (!Array.isArray(list)) return;
+      if (typeof LB_BASE !== 'undefined' && Array.isArray(LB_BASE)) {
+        const myId = (typeof state === 'object' && state && state.uid) ? String(state.uid).toUpperCase() : '';
+        const others = list
+          .filter((u) => u && String(u.id || '').toUpperCase() !== myId)
+          .map((u) => ({
+            id: u.id,
+            name: u.name || u.id,
+            av: '🇯🇵',
+            xp: Number(u.xp || 0),
+            streak: Number(u.streak || 0),
+            tag: u.online ? '🟢 Online' : (u.country || 'ID'),
+            online: !!u.online,
+            me: false
+          }));
+        LB_BASE.length = 0;
+        LB_BASE.push(...others);
+      }
+      // Also update online status of friends in state.friends
+      if (typeof state === 'object' && state && Array.isArray(state.friends)) {
+        let changed = false;
+        state.friends.forEach((f) => {
+          if (f.id === 'WJ-OFFICIAL') return;
+          const match = list.find((u) => String(u.id || '').toUpperCase() === String(f.id || '').toUpperCase());
+          if (match) {
+            if (f.online !== !!match.online || f.name !== match.name) {
+              f.online = !!match.online;
+              f.name = match.name || f.name;
+              changed = true;
+            }
+          }
+        });
+        if (changed && typeof saveState === 'function') saveState();
+      }
+      if (typeof renderLeaderboard === 'function') renderLeaderboard();
+      if (typeof renderFriends === 'function') renderFriends();
+    } catch (e) {}
+  };
+
+  function requestLeaderboard() {
+    if (!hasFB || typeof window.AndroidBridge.fbLoadLeaderboard !== 'function') return;
+    try { window.AndroidBridge.fbLoadLeaderboard(); } catch (e) {}
+  }
+
+  function ensureListeningChatPeer() {
+    if (!hasFB || typeof window.AndroidBridge.fbListenChat !== 'function') return;
+    if (typeof activeChatPeer === 'undefined' || !activeChatPeer || !activeChatPeer.id) return;
+    const pid = String(activeChatPeer.id).toUpperCase();
+    if (pid === 'WJ-OFFICIAL') return;
+    if (pid !== lastListenedPeer) {
+      lastListenedPeer = pid;
+      try { window.AndroidBridge.fbListenChat(pid); } catch (e) {}
+    }
+  }
+
+  // Upgrade chat panel classes at runtime for clean full-screen bottom-docked composer + frosted blur drawer
+  function applyChatLayoutV40() {
+    const panel = document.getElementById('chat-panel');
+    if (panel) panel.classList.add('wj-chat-full');
+    const drawer = document.getElementById('chat-media-drawer');
+    if (drawer) drawer.classList.add('wj-blur-panel');
+    const headerRow = panel ? panel.firstElementChild : null;
+    if (headerRow) headerRow.classList.add('wj-chat-header-dock');
+    const composer = document.getElementById('btn-chat-send')?.parentElement;
+    if (composer) composer.classList.add('wj-chat-composer-dock');
+  }
+  applyChatLayoutV40();
+
+  // Hook renderChat to ALWAYS subscribe to Firestore real-time chat messages for active peer
+  const _origRC40 = window.renderChat;
+  window.renderChat = function() {
+    applyChatLayoutV40();
+    if (typeof _origRC40 === 'function') _origRC40();
+    ensureListeningChatPeer();
+  };
+
+  // Reset listener when closing chat so re-opening re-attaches cleanly
+  document.getElementById('btn-close-chat')?.addEventListener('click', () => {
+    lastListenedPeer = '';
+    document.getElementById('chat-media-drawer')?.classList.add('hidden');
+  });
+
+  // Hook nav() so switching to Leaderboard / Friends immediately syncs & fetches real server data
+  const _origNav40 = typeof nav === 'function' ? nav : null;
+  if (_origNav40) {
+    nav = function(v, skipPush) {
+      const r = _origNav40.apply(this, arguments);
+      if (v === 'rank' || v === 'leaderboard') {
+        syncNow();
+        requestLeaderboard();
+      } else if (v === 'friends') {
+        syncNow();
+        requestLeaderboard();
+      }
+      return r;
+    };
+  }
+
+  // Hook saveState (debounced) so XP/name/streak changes propagate to server quickly
+  const _origSave40 = typeof saveState === 'function' ? saveState : null;
+  if (_origSave40) {
+    saveState = function() {
+      const r = _origSave40.apply(this, arguments);
+      scheduleSync();
+      return r;
+    };
+  }
+
+  // Initial sync & leaderboard fetch after splash
+  setTimeout(() => { syncNow(); requestLeaderboard(); }, 4800);
+  setInterval(() => { syncNow(); requestLeaderboard(); }, 30000);
+})();
+</script>
+
+
+<script>
+(function(){
+  const btnAttach = document.getElementById('btn-chat-attach-toggle');
+  const menuAttach = document.getElementById('chat-attach-menu');
+  const mediaDrawer = document.getElementById('chat-media-drawer');
+  const inpPhoto = document.getElementById('chat-file-photo');
+  const inpVideo = document.getElementById('chat-file-video');
+  const inpDoc = document.getElementById('chat-file-doc');
+
+  function toggleAttachMenu(forceHide) {
+    if (!menuAttach) return;
+    if (forceHide) { menuAttach.classList.add('hidden'); return; }
+    if (mediaDrawer) mediaDrawer.classList.add('hidden');
+    menuAttach.classList.toggle('hidden');
+  }
+
+  btnAttach?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleAttachMenu(false);
+  });
+
+  document.getElementById('btn-chat-media-toggle')?.addEventListener('click', () => {
+    toggleAttachMenu(true);
+  }, true);
+
+  document.getElementById('btn-att-photo')?.addEventListener('click', () => {
+    toggleAttachMenu(true);
+    inpPhoto?.click();
+  });
+  document.getElementById('btn-att-video')?.addEventListener('click', () => {
+    toggleAttachMenu(true);
+    inpVideo?.click();
+  });
+  document.getElementById('btn-att-file')?.addEventListener('click', () => {
+    toggleAttachMenu(true);
+    inpDoc?.click();
+  });
+
+  function pushAttachmentMsg(msgObj) {
+    if (typeof activeChatPeer === 'undefined' || !activeChatPeer || !activeChatPeer.id) {
+      if (typeof toast === 'function') toast('Buka obrolan dulu sebelum mengirim media.');
+      return;
+    }
+    if (!state.chats) state.chats = {};
+    if (!Array.isArray(state.chats[activeChatPeer.id])) state.chats[activeChatPeer.id] = [];
+    state.chats[activeChatPeer.id].push({ ...msgObj, me: true, ts: Date.now() });
+    if (typeof saveState === 'function') saveState();
+    if (typeof renderChat === 'function') renderChat();
+    if (activeChatPeer.id !== 'WJ-OFFICIAL' && window.AndroidBridge && window.AndroidBridge.fbSendChat) {
+      window.AndroidBridge.fbSendChat(activeChatPeer.id, msgObj.txt || '[Lampiran]', String(state.name || state.uid));
+    }
+  }
+
+  function formatSize(bytes) {
+    if (!bytes) return '0 KB';
+    if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  inpPhoto?.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.size > 4 * 1024 * 1024) { if (typeof toast === 'function') toast('Foto terlalu besar (maks 4 MB).'); return; }
+    const reader = new FileReader();
+    reader.onload = () => pushAttachmentMsg({ mediaType: 'image', mediaUrl: String(reader.result || ''), mediaName: file.name, txt: '📷 Foto: ' + file.name });
+    reader.readAsDataURL(file);
+  });
+
+  inpVideo?.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    pushAttachmentMsg({ mediaType: 'video', mediaUrl: url, mediaName: file.name, mediaSize: formatSize(file.size), txt: '🎬 Video: ' + file.name + ' (' + formatSize(file.size) + ')' });
+  });
+
+  inpDoc?.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    pushAttachmentMsg({ mediaType: 'file', mediaName: file.name, mediaSize: formatSize(file.size), txt: '📎 File: ' + file.name + ' (' + formatSize(file.size) + ')' });
+  });
+
+  // Render image/video/file bubbles cleanly inside chat room
+  const _origRC41 = window.renderChat;
+  window.renderChat = function() {
+    if (typeof _origRC41 === 'function') _origRC41();
+    const box = document.getElementById('chat-messages');
+    if (!box || typeof activeChatPeer === 'undefined' || !activeChatPeer) return;
+    const msgs = (state.chats && Array.isArray(state.chats[activeChatPeer.id])) ? state.chats[activeChatPeer.id] : [];
+    if (!msgs.some((m) => m && m.mediaType)) return;
+    box.innerHTML = msgs.map((m) => {
+      const d = new Date(m.ts || Date.now());
+      const hm = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+      const isMe = !!m.me;
+      const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      let inner = '';
+      if (m.mediaType === 'image' && m.mediaUrl) {
+        inner = `<div class="rounded-2xl overflow-hidden border border-white/15 bg-black/40"><img src="${m.mediaUrl}" alt="${esc(m.mediaName)}" class="max-w-[220px] max-h-[260px] object-cover block" /></div>`;
+      } else if (m.mediaType === 'video' && m.mediaUrl) {
+        inner = `<div class="rounded-2xl overflow-hidden border border-white/15 bg-black/50 p-1 space-y-1"><video src="${m.mediaUrl}" controls playsinline class="max-w-[220px] max-h-[220px] rounded-xl block"></video><div class="text-[10px] text-slate-300 px-1.5 pb-0.5 truncate">${esc(m.mediaName)} • ${esc(m.mediaSize)}</div></div>`;
+      } else if (m.mediaType === 'file') {
+        inner = `<div class="flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-[#152442] border border-white/15 text-slate-100"><div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0">📄</div><div class="min-w-0"><div class="text-xs font-bold truncate">${esc(m.mediaName)}</div><div class="text-[10px] text-slate-400">${esc(m.mediaSize || 'File')}</div></div></div>`;
+      } else if (m.sticker && typeof renderStickerSvg === 'function') {
+        inner = `<div class="w-36">${renderStickerSvg(m.sticker, false)}</div>`;
+      } else if (m.gif && typeof renderStickerSvg === 'function') {
+        inner = `<div class="w-36">${renderStickerSvg(m.gif, true)}</div>`;
+      } else {
+        inner = `<div class="px-3 py-2 rounded-2xl text-xs leading-relaxed ${isMe ? 'bg-gradient-to-br from-teal-500/85 to-sky-500/85 text-white rounded-br-md' : 'bg-[#152442] text-slate-100 border border-white/10 rounded-bl-md'}">${esc(m.txt)}</div>`;
+      }
+      return `<div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+        <div class="max-w-[78%] space-y-0.5">
+          ${inner}
+          <div class="text-[9px] text-slate-400 px-1 ${isMe ? 'text-right' : 'text-left'}">${hm}${isMe ? ' ✓✓' : ''}</div>
+        </div>
+      </div>`;
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  };
+})();
+</script>
+
+
+<script>
+(function(){
+  // v4.2 Authoritative single Add Friend handler (replaces conflicting v3.4/v3.5 capture listeners!)
+  function showFriendStatus(msg, tone) {
+    let el = document.getElementById('friend-lookup-status');
+    const btn = document.getElementById('btn-add-friend');
+    if (!el && btn && btn.parentElement && btn.parentElement.parentElement) {
+      el = document.createElement('div');
+      el.id = 'friend-lookup-status';
+      el.className = 'text-[11px] font-bold px-3 py-2 rounded-xl border hidden';
+      btn.parentElement.insertAdjacentElement('afterend', el);
+    }
+    if (!el) return;
+    if (!msg) { el.classList.add('hidden'); el.textContent = ''; return; }
+    el.classList.remove('hidden');
+    if (tone === 'err') {
+      el.className = 'text-[11px] font-bold px-3 py-2 rounded-xl border bg-rose-500/15 border-rose-400/40 text-rose-200';
+    } else if (tone === 'ok') {
+      el.className = 'text-[11px] font-bold px-3 py-2 rounded-xl border bg-teal-500/15 border-teal-400/40 text-teal-200';
+    } else {
+      el.className = 'text-[11px] font-bold px-3 py-2 rounded-xl border bg-sky-500/15 border-sky-400/35 text-sky-200';
+    }
+    el.textContent = msg;
+  }
+
+  function handleLookupResult(jsonStr) {
+    try {
+      const res = JSON.parse(jsonStr);
+      if (!res || !res.found) {
+        const badId = (res && res.id) ? res.id : '';
+        const txt = badId ? `ID ${badId} tidak ditemukan.` : 'ID tidak ditemukan.';
+        showFriendStatus(txt, 'err');
+        if (typeof toast === 'function') toast(txt);
+        return;
+      }
+      if (!Array.isArray(state.friends)) state.friends = [];
+      const existing = state.friends.find((f) => String(f.id || '').toUpperCase() === String(res.id || '').toUpperCase());
+      if (existing) {
+        existing.name = res.name || existing.name;
+        existing.online = !!res.online;
+        const txt = `${res.name} (${res.id}) sudah ada di daftar teman.`;
+        showFriendStatus(txt, 'ok');
+        if (typeof toast === 'function') toast(txt);
+      } else {
+        state.friends.push({
+          id: res.id,
+          name: res.name || res.id,
+          country: res.country || 'ID',
+          online: !!res.online
+        });
+        const txt = `Terhubung dengan ${res.name} (${res.id})!`;
+        showFriendStatus(txt, 'ok');
+        if (typeof toast === 'function') toast(txt);
+      }
+      if (typeof saveState === 'function') saveState();
+      if (typeof renderFriends === 'function') renderFriends();
+      const inp = document.getElementById('inp-search-friend');
+      if (inp) inp.value = '';
+    } catch (e) {
+      showFriendStatus('ID tidak ditemukan.', 'err');
+      if (typeof toast === 'function') toast('ID tidak ditemukan.');
+    }
+  }
+
+  window.__onFirebaseUserLookup = handleLookupResult;
+
+  function rebindAddFriendBtn() {
+    const oldBtn = document.getElementById('btn-add-friend');
+    if (!oldBtn || !oldBtn.parentNode) return;
+    const newBtn = oldBtn.cloneNode(true);
+    oldBtn.parentNode.replaceChild(newBtn, oldBtn);
+
+    let lookupTimeout = null;
+    newBtn.addEventListener('click', () => {
+      const inp = document.getElementById('inp-search-friend');
+      const raw = (inp?.value || '').trim().toUpperCase();
+      if (!raw) {
+        showFriendStatus('Masukkan ID pemain (contoh: WJ-123456).', 'err');
+        if (typeof toast === 'function') toast('Masukkan ID pemain dulu.');
+        return;
+      }
+      if (raw === 'WJ-OFFICIAL') {
+        if (typeof renderFriends === 'function') renderFriends();
+        showFriendStatus('Kontak resmi Welcome Japanese sudah aktif!', 'ok');
+        if (inp) inp.value = '';
+        return;
+      }
+      if (!/^WJ-\d{6}$/.test(raw)) {
+        showFriendStatus('Format ID tidak valid. Gunakan WJ-XXXXXX (6 angka).', 'err');
+        if (typeof toast === 'function') toast('Format ID tidak valid.');
+        return;
+      }
+      if (state && state.uid && raw === String(state.uid).toUpperCase()) {
+        showFriendStatus('Itu adalah ID akunmu sendiri.', 'err');
+        return;
+      }
+      if (window.AndroidBridge && typeof window.AndroidBridge.fbLookupUserById === 'function') {
+        showFriendStatus(`Mencari ID ${raw} di server...`, 'info');
+        clearTimeout(lookupTimeout);
+        lookupTimeout = setTimeout(() => {
+          const el = document.getElementById('friend-lookup-status');
+          if (el && el.textContent.indexOf('Mencari ID') === 0) {
+            showFriendStatus(`ID ${raw} tidak ditemukan.`, 'err');
+          }
+        }, 7000);
+        try {
+          window.AndroidBridge.fbLookupUserById(raw);
+        } catch (e) {
+          showFriendStatus(`ID ${raw} tidak ditemukan.`, 'err');
+        }
+      } else {
+        showFriendStatus(`ID ${raw} tidak ditemukan.`, 'err');
+        if (typeof toast === 'function') toast(`ID ${raw} tidak ditemukan.`);
+      }
+    });
+  }
+
+  rebindAddFriendBtn();
+  document.getElementById('inp-search-friend')?.addEventListener('input', () => showFriendStatus('', ''));
 })();
 </script>
 
