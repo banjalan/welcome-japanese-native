@@ -27,6 +27,10 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import android.widget.TextView
+import android.webkit.ConsoleMessage
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
@@ -124,6 +128,22 @@ class MainActivity : ComponentActivity() {
         val root = FrameLayout(this).apply {
             setBackgroundColor(Color.parseColor("#060D1C"))
         }
+        val errLines = mutableListOf<String>()
+        val debugOverlay = TextView(this).apply {
+            visibility = View.GONE
+            setBackgroundColor(Color.parseColor("#E62A0B14"))
+            setTextColor(Color.parseColor("#FECDD3"))
+            textSize = 11f
+            setPadding(28, 84, 28, 28)
+            setOnClickListener { visibility = View.GONE }
+        }
+        fun reportErr(msg: String) {
+            runOnUiThread {
+                if (errLines.size < 8) errLines.add(msg.take(260))
+                debugOverlay.text = "WJ Debug (tap untuk tutup):\n" + errLines.joinToString("\n• ")
+                debugOverlay.visibility = View.VISIBLE
+            }
+        }
 
         webView = WebView(this).apply {
             setBackgroundColor(Color.parseColor("#060D1C"))
@@ -149,6 +169,15 @@ class MainActivity : ComponentActivity() {
             }
 
             webViewClient = object : WebViewClient() {
+                override fun onReceivedError(
+                    view: WebView?,
+                    request: WebResourceRequest?,
+                    error: WebResourceError?
+                ) {
+                    if (request?.isForMainFrame == true) {
+                        reportErr("MainFrame: ${error?.description ?: "error"} (${request.url})")
+                    }
+                }
                 override fun onRenderProcessGone(
                     view: WebView?,
                     detail: android.webkit.RenderProcessGoneDetail?
@@ -163,6 +192,12 @@ class MainActivity : ComponentActivity() {
                 }
             }
             webChromeClient = object : WebChromeClient() {
+                override fun onConsoleMessage(cm: ConsoleMessage?): Boolean {
+                    if (cm != null && cm.messageLevel() == ConsoleMessage.MessageLevel.ERROR) {
+                        reportErr("JS: ${cm.message()} [L${cm.lineNumber()}]")
+                    }
+                    return super.onConsoleMessage(cm)
+                }
                 override fun onShowFileChooser(
                     webView: WebView?,
                     filePathCallback: ValueCallback<Array<Uri>>?,
@@ -204,6 +239,13 @@ class MainActivity : ComponentActivity() {
             FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        )
+        root.addView(
+            debugOverlay,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT
             )
         )
         setContentView(root)
@@ -392,7 +434,7 @@ class MainActivity : ComponentActivity() {
         }
 
         @JavascriptInterface
-        fun appVersion(): String = "3.6.0-fix"
+        fun appVersion(): String = "3.7.0-fastboot"
 
         @JavascriptInterface
         fun fbSyncUser(wjId: String, name: String, email: String, xp: Int, streak: Int, country: String) {

@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Welcome Japanese — Platform Belajar Bahasa Jepang Interaktif</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" defer></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+    /* fonts loaded non-blocking */
     :root { color-scheme: dark; }
     html, body {
       font-family: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
@@ -257,10 +257,11 @@
   .wj-anim-wave { animation: wjWave 1.1s ease-in-out infinite; transform-origin: center bottom; }
 </style>
 
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
 </head>
 <body class="h-[100dvh] overflow-hidden flex flex-col">
   <!-- SPLASH PHASE 1: Smooth White Stage with Flush Edge-to-Edge Obsidian-Crimson Ribbon -->
-  <div id="splash-phase-1" class="fixed inset-0 z-[100] bg-white flex items-center justify-center overflow-hidden" style="background: radial-gradient(circle at 75% 22%, #24193d 0%, #0b1428 52%, #060d1c 100%);">
+  <div id="splash-phase-1" class="fixed inset-0 z-[100] bg-white flex items-center justify-center overflow-hidden" style="position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;background: radial-gradient(circle at 75% 22%, #24193d 0%, #0b1428 52%, #060d1c 100%);">
     <!-- Flush Left-Edge Diagonal Ribbon (anchored to screen edge, never floating) -->
     <div class="splash-ribbon absolute top-0 left-0 h-full w-[96px] sm:w-[116px] pointer-events-none select-none overflow-hidden shadow-2xl"
       style="background: linear-gradient(180deg, #0b1224 0%, #172038 56%, #be123c 100%); clip-path: polygon(0 0, 100% 0, 74% 100%, 0 100%);">
@@ -5586,7 +5587,7 @@
 
 
 <script src="./extra_banks_v31.js"></script>
-<script src="./stories_v31.js"></script>
+<!-- stories_v31.js lazy-loaded below -->
 <script>
 (function(){
   // 1) Merge 140 fresh Kotoba & Kanji (360 -> 500!) into VOCAB_50 safely
@@ -5606,7 +5607,8 @@
     }
   } catch (e) { console.error('V31 kotoba merge', e); }
 
-  // 2) Replace Story UI with 20 Volumes x 15 Chapters x 30 Lines reader
+  // 2) Replace Story UI with 20 Volumes x 15 Chapters x 30 Lines reader (lazy-safe)
+  function initStoriesV31() {
   try {
     const vols = window.STORIES_V31 || [];
     if (vols.length) {
@@ -5753,6 +5755,16 @@
       window.__renderStoryV31 = renderStoryVolumes;
     }
   } catch (e) { console.error('V31 story init', e); }
+  }
+  window.__initStoriesV31 = initStoriesV31;
+  setTimeout(function() {
+    if (window.STORIES_V31) { initStoriesV31(); return; }
+    var sc = document.createElement('script');
+    sc.src = './stories_v31.js';
+    sc.async = true;
+    sc.onload = function() { try { initStoriesV31(); } catch (e) {} };
+    document.body.appendChild(sc);
+  }, 2800);
 
   // 3) Expand v3.0 exam banks (JFT 12->40, SSW 12->30, JLPT 12->30!)
   // Expose merged pools via global override hook used by btn-exam-start
