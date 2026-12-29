@@ -20,3 +20,13 @@
 
 ## 4. Peringkat Real-Time & Reset Otomatis
 - `GET /api/v1/leaderboard?period=week|month|all` — Starts clean (0 mock players); resets automatically via server cron.
+
+
+## Cara Mengaktifkan Google Credential Manager (OAuth 2.0 ID Token)
+1. Buka Google Cloud Console → APIs & Services → Credentials → Create OAuth Client ID (tipe **Web application**).
+2. Buat juga OAuth Client ID tipe **Android** dengan package `com.welcomejapanese.app` dan SHA-1 keystore APK kamu.
+3. Salin **Web Client ID** (akhiran `.apps.googleusercontent.com`) lalu tempel di `app/build.gradle.kts` baris:
+   ```kotlin
+   buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"TEMPEL_CLIENT_ID_KAMU.apps.googleusercontent.com\"")
+   ```
+4. Sebelum diisi, tombol **Google** tetap berfungsi memakai dialog pemilih akun Google bawaan Android (`AccountManager.newChooseAccountIntent`) yang langsung menampilkan daftar akun Google di HP.

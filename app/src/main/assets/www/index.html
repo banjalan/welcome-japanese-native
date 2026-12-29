@@ -1432,7 +1432,7 @@
         </div>
         <div>
           <div class="text-base font-extrabold text-white">Welcome Japanese</div>
-          <div class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-pink-400/15 border border-pink-300/30 text-[10px] font-bold text-pink-200">v2.5 • Unified UI + Rust Core</div>
+          <div class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-pink-400/15 border border-pink-300/30 text-[10px] font-bold text-pink-200">v2.7 • Unified UI + Rust Core</div>
         </div>
         <div class="rounded-2xl p-3.5 bg-white/5 border border-white/10 text-left space-y-2 text-[11px] text-slate-300">
           <div class="flex justify-between gap-2"><span class="text-slate-400">Pengembang</span><strong class="text-white text-right">Triyanto • RakitWeb Studio</strong></div>
@@ -1669,7 +1669,7 @@
             <span>Google</span>
           </button>
           <div id="auth-google-panel" class="hidden rounded-2xl p-3 bg-slate-950/70 border border-sky-300/30 space-y-2">
-            <div class="text-[10px] font-bold text-sky-200">Mode Preview • Sync Cloud Google aktif saat build Kotlin/Rust</div>
+            <div class="text-[10px] font-bold text-sky-200">Login Google (Mode Cadangan Browser)</div>
             <input id="auth-google-name" type="text" maxlength="28" placeholder="Nama tampilan (mis. Yuki)" class="w-full px-3 py-2 rounded-xl bg-slate-950/80 border border-white/15 text-xs text-white focus:outline-none focus:border-sky-400" />
             <input id="auth-google-email" type="email" maxlength="60" placeholder="Email Google (opsional preview)" class="w-full px-3 py-2 rounded-xl bg-slate-950/80 border border-white/15 text-xs text-white focus:outline-none focus:border-sky-400" />
             <button id="btn-auth-google-save" type="button" class="w-full py-2 rounded-xl bg-sky-400 text-slate-950 font-extrabold text-xs">Simpan Sesi Google</button>
@@ -1681,7 +1681,7 @@
       </div>
 
       <p class="text-[10px] text-center text-slate-300/75 px-2">
-        Sesi disimpan lokal di perangkat (<em>localStorage</em>) • Sync server aktif saat build Kotlin/Rust
+        Sesi &amp; progres tersimpan otomatis di perangkat
       </p>
     </div>
     </div>
@@ -2323,7 +2323,20 @@
       xp: 0, streak: 0, lastActiveDate: '', totalAnswered: 0, bestCbt: null, mgBest: 0,
       masteredVocab: [], doneStories: [], doneSpeak: [], doneRenshu: [], petalsOn: true, furi: true, ttsRate: 0.9
     };
-    try { const raw = localStorage.getItem(SKEY); if (raw) state = { ...state, ...JSON.parse(raw) }; } catch (e) {}
+    try {
+      let raw = '';
+      if (window.AndroidBridge && typeof window.AndroidBridge.loadStateJson === 'function') {
+        raw = window.AndroidBridge.loadStateJson() || '';
+      }
+      if (!raw) raw = localStorage.getItem(SKEY) || '';
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state = { ...state, ...parsed };
+          try { localStorage.setItem(SKEY, JSON.stringify(state)); } catch (_) {}
+        }
+      }
+    } catch (e) {}
 
     function todayStr() {
       const d = new Date();
@@ -2339,7 +2352,13 @@
       }
     }
     function saveState() {
-      try { localStorage.setItem(SKEY, JSON.stringify(state)); } catch (e) {}
+      try {
+        const serialized = JSON.stringify(state);
+        try { localStorage.setItem(SKEY, serialized); } catch (e) {}
+        if (window.AndroidBridge && typeof window.AndroidBridge.saveStateJson === 'function') {
+          window.AndroidBridge.saveStateJson(serialized);
+        }
+      } catch (e) {}
       updateHUD();
     }
     function addXP(amt, msg) {
@@ -3574,8 +3593,34 @@
       playWelcomeJP();
     });
     document.getElementById('btn-auth-google').addEventListener('click', () => {
-      document.getElementById('auth-google-panel').classList.toggle('hidden');
+      if (window.AndroidBridge && typeof window.AndroidBridge.signInWithGoogle === 'function') {
+        window.AndroidBridge.signInWithGoogle();
+      } else {
+        document.getElementById('auth-google-panel').classList.toggle('hidden');
+      }
     });
+    window.__onNativeGoogleSignIn = function(email, name, idToken) {
+      const cleanEmail = (email || '').trim();
+      const cleanName = (name || '').trim() || (cleanEmail ? cleanEmail.split('@')[0] : 'Pejuang Jepang');
+      state.authEmail = cleanEmail;
+      state.name = cleanName;
+      state.authType = 'google';
+      state.authChosen = true;
+      state.googleIdToken = idToken || '';
+      saveState();
+      const ma = document.getElementById('modal-auth');
+      if (ma) ma.classList.add('hidden');
+      const gp = document.getElementById('auth-google-panel');
+      if (gp) gp.classList.add('hidden');
+      if (typeof setAppShellVisible === 'function') setAppShellVisible(true);
+      if (typeof syncAuthUI === 'function') syncAuthUI();
+      if (typeof renderProfileView === 'function') renderProfileView();
+      toast('Masuk dengan ' + (cleanEmail || cleanName));
+      if (typeof playWelcomeJP === 'function') playWelcomeJP();
+    };
+    window.__onNativeGoogleSignInCancelled = function(msg) {
+      if (msg) toast(msg);
+    };
     document.getElementById('btn-auth-google-save').addEventListener('click', () => {
       const nm = document.getElementById('auth-google-name').value.trim();
       const em = document.getElementById('auth-google-email').value.trim();
@@ -5010,6 +5055,26 @@
       window.__WJ_APP_VERSION = window.AndroidBridge.appVersion ? window.AndroidBridge.appVersion() : '2.5.0-hybrid';
     } catch(e){}
   }
+})();
+</script>
+
+
+<script>
+(function(){
+  try {
+    if (window.AndroidBridge && typeof window.AndroidBridge.loadStateJson === 'function') {
+      const r = window.AndroidBridge.loadStateJson();
+      if (r) {
+        const s = JSON.parse(r);
+        if (s && s.authChosen) {
+          document.addEventListener('DOMContentLoaded', function(){
+            const ma = document.getElementById('modal-auth');
+            if (ma) ma.classList.add('hidden');
+          });
+        }
+      }
+    }
+  } catch (e) {}
 })();
 </script>
 

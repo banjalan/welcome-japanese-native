@@ -3,6 +3,12 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+val ksPath = System.getenv("WJ_KEYSTORE_FILE") ?: ""
+val ksPass = System.getenv("WJ_KEYSTORE_PASS") ?: ""
+val ksAlias = System.getenv("WJ_KEY_ALIAS") ?: ""
+val ksKeyPass = System.getenv("WJ_KEY_PASS") ?: ksPass
+val hasPersistentKeystore = ksPath.isNotEmpty() && file(ksPath).exists() && ksPass.isNotEmpty() && ksAlias.isNotEmpty()
+
 android {
     namespace = "com.welcomejapanese.app"
     compileSdk = 34
@@ -11,14 +17,41 @@ android {
         applicationId = "com.welcomejapanese.app"
         minSdk = 24
         targetSdk = 34
-        versionCode = 7
-        versionName = "2.5.0-hybrid"
+        versionCode = 9
+        versionName = "2.7.0-hybrid"
 
         // Set your real backend API base URL here when deploying!
         buildConfigField("String", "API_BASE_URL", "\"https://api.welcomejapanese.example/v1\"")
+        // Tempel Web Client ID dari Google Cloud Console di sini saat sudah dibuat:
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"YOUR_GOOGLE_WEB_CLIENT_ID.apps.googleusercontent.com\"")
 
         ndk {
             abiFilters += listOf("arm64-v8a", "x86_64")
+        }
+    }
+
+    signingConfigs {
+        if (hasPersistentKeystore) {
+            create("persistent") {
+                storeFile = file(ksPath)
+                storePassword = ksPass
+                keyAlias = ksAlias
+                keyPassword = ksKeyPass
+            }
+        }
+    }
+
+    buildTypes {
+        getByName("debug") {
+            if (hasPersistentKeystore) {
+                signingConfig = signingConfigs.getByName("persistent")
+            }
+        }
+        getByName("release") {
+            isMinifyEnabled = false
+            if (hasPersistentKeystore) {
+                signingConfig = signingConfigs.getByName("persistent")
+            }
         }
     }
 
@@ -48,4 +81,7 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.foundation:foundation")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    implementation("androidx.credentials:credentials:1.2.2")
+    implementation("androidx.credentials:credentials-play-services-auth:1.2.2")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.0")
 }

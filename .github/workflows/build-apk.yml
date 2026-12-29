@@ -1,4 +1,4 @@
-name: Build Native Kotlin + Rust APK v2.2
+name: Build Welcome Japanese APK v2.7
 
 on:
   push:
@@ -45,14 +45,35 @@ jobs:
           cd rust_core
           cargo ndk -t arm64-v8a -t x86_64 -o ../app/src/main/jniLibs build --release
 
+      - name: Decode persistent keystore (if configured in Secrets)
+        env:
+          WJ_KEYSTORE_B64: ${{ secrets.WJ_KEYSTORE_B64 }}
+          WJ_KEYSTORE_PASS: ${{ secrets.WJ_KEYSTORE_PASS }}
+          WJ_KEY_ALIAS: ${{ secrets.WJ_KEY_ALIAS }}
+          WJ_KEY_PASS: ${{ secrets.WJ_KEY_PASS }}
+        run: |
+          if [ -n "$WJ_KEYSTORE_B64" ] && [ -n "$WJ_KEYSTORE_PASS" ] && [ -n "$WJ_KEY_ALIAS" ]; then
+            echo "$WJ_KEYSTORE_B64" | base64 -d > "$GITHUB_WORKSPACE/app/welcome-japanese.jks"
+            echo "WJ_KEYSTORE_FILE=$GITHUB_WORKSPACE/app/welcome-japanese.jks" >> "$GITHUB_ENV"
+            echo "WJ_KEYSTORE_PASS=$WJ_KEYSTORE_PASS" >> "$GITHUB_ENV"
+            echo "WJ_KEY_ALIAS=$WJ_KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "WJ_KEY_PASS=${WJ_KEY_PASS:-$WJ_KEYSTORE_PASS}" >> "$GITHUB_ENV"
+            echo "Persistent keystore ENABLED."
+          else
+            echo "Persistent keystore secrets not set; falling back to temporary debug keystore."
+          fi
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
 
-      - name: Build Native Debug APK
+      - name: Build APK
         run: gradle assembleDebug --no-daemon
+
+      - name: Print APK SHA-1 Fingerprint (for Google OAuth)
+        run: keytool -printcert -jarfile app/build/outputs/apk/debug/app-debug.apk | grep -E "Owner:|SHA1:|SHA256:" || true
 
       - uses: actions/upload-artifact@v4
         with:
-          name: WelcomeJapanese-Native-v2.2-APK
+          name: WelcomeJapanese-v2.7-APK
           path: app/build/outputs/apk/debug/app-debug.apk
