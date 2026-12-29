@@ -52,6 +52,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var tts: TtsManager
     private lateinit var store: SessionStore
     private lateinit var fb: FirebaseSyncManager
+    private lateinit var updater: AppUpdater
     private var bootPill: TextView? = null
 
     private val statePrefs by lazy {
@@ -130,7 +131,7 @@ class MainActivity : ComponentActivity() {
             setBackgroundColor(Color.parseColor("#060D1C"))
         }
         val statusPill = TextView(this).apply {
-            text = "v4.6 • Memulai..."
+            text = "v5.5 • Memulai..."
             setBackgroundColor(Color.parseColor("#CC0F172A"))
             setTextColor(Color.parseColor("#7DD3FC"))
             textSize = 10f
@@ -179,10 +180,10 @@ class MainActivity : ComponentActivity() {
 
             webViewClient = object : WebViewClient() {
                 override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
-                    runOnUiThread { if (statusPill.visibility == View.VISIBLE) statusPill.text = "v4.6 • Memuat halaman..." }
+                    runOnUiThread { if (statusPill.visibility == View.VISIBLE) statusPill.text = "v5.5 • Memuat halaman..." }
                 }
                 override fun onPageFinished(view: WebView?, url: String?) {
-                    runOnUiThread { if (statusPill.visibility == View.VISIBLE) statusPill.text = "v4.6 • Halaman selesai, menunggu UI..." }
+                    runOnUiThread { if (statusPill.visibility == View.VISIBLE) statusPill.text = "v5.5 • Halaman selesai, menunggu UI..." }
                 }
                 override fun onReceivedError(
                     view: WebView?,
@@ -277,7 +278,14 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState)
         } else {
-            webView.loadUrl("file:///android_asset/www/index.html")
+            updater = AppUpdater(this) { fnName, json ->
+            webView.post {
+                val safe = json.replace("\\", "\\\\").replace("'", "\\'")
+                webView.evaluateJavascript("if(window.$fnName){try{window.$fnName(JSON.parse('$safe'));}catch(e){}}", null)
+            }
+        }
+        webView.postDelayed({ updater.checkForUpdates(false) }, 3500L)
+        webView.loadUrl("file:///android_asset/www/index.html")
         }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -458,7 +466,7 @@ class MainActivity : ComponentActivity() {
         }
 
         @JavascriptInterface
-        fun appVersion(): String = "4.6.0-furi100"
+        fun appVersion(): String = "5.5.0-ux"
 
         @JavascriptInterface
         fun notifyReady() {
@@ -535,6 +543,46 @@ class MainActivity : ComponentActivity() {
                 contentResolver.openOutputStream(uri)?.use { it.write(bytes) } ?: return false
                 true
             }.getOrDefault(false)
+        }
+
+        @JavascriptInterface
+        fun checkForUpdates(manual: Boolean) {
+            if (::updater.isInitialized) updater.checkForUpdates(manual)
+        }
+
+        @JavascriptInterface
+        fun downloadAndInstallUpdate(apkUrl: String, fileName: String) {
+            if (::updater.isInitialized) updater.downloadAndInstall(apkUrl, fileName)
+        }
+
+        @JavascriptInterface
+        fun getAppVersionInfo(): String {
+            return if (::updater.isInitialized) updater.getCurrentVersionJson() else "{}"
+        }
+
+        @JavascriptInterface
+        fun fbAuthRegister(email: String, password: String, displayName: String) {
+            fb.registerWithEmail(email, password, displayName)
+        }
+
+        @JavascriptInterface
+        fun fbAuthLogin(email: String, password: String) {
+            fb.loginWithEmail(email, password)
+        }
+
+        @JavascriptInterface
+        fun fbAuthResendVerify() {
+            fb.resendVerificationEmail()
+        }
+
+        @JavascriptInterface
+        fun fbAuthSignOut() {
+            fb.signOutAuth()
+        }
+
+        @JavascriptInterface
+        fun fbBackupState(stateJson: String) {
+            fb.backupFullState(stateJson)
         }
     }
 }

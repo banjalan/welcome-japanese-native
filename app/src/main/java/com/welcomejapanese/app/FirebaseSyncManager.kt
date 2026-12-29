@@ -256,6 +256,199 @@ class FirebaseSyncManager(
         }
     }
 
+
+    // === v5.0 Real Firebase Auth (Email/Password + Gmail Verification) & Full Cloud Backup/Restore ===
+    fun registerWithEmail(email: String, password: String, displayName: String) {
+        executor.execute {
+            runCatching {
+                val (d, a) = ensureInstances() ?: run {
+                    emitAuthResult(false, "register", "Firebase belum siap. Periksa koneksi internet.")
+                    return@execute
+                }
+                val cleanEmail = email.trim().lowercase()
+                if (!cleanEmail.contains("@") || !cleanEmail.contains(".")) {
+                    emitAuthResult(false, "register", "Gunakan alamat email Google/Gmail yang valid.")
+                    return@execute
+                }
+                if (password.length < 6) {
+                    emitAuthResult(false, "register", "Password minimal 6 karakter.")
+                    return@execute
+                }
+                a.createUserWithEmailAndPassword(cleanEmail, password)
+                    .addOnSuccessListener { res ->
+                        val u = res.user
+                        if (u == null) {
+                            emitAuthResult(false, "register", "Gagal membuat akun.")
+                            return@addOnSuccessListener
+                        }
+                        u.sendEmailVerification()
+                        val safeName = displayName.trim().ifEmpty { cleanEmail.substringBefore("@") }
+                        val doc = hashMapOf<String, Any>(
+                            "uid" to u.uid,
+                            "email" to cleanEmail,
+                            "name" to safeName,
+                            "emailVerified" to false,
+                            "createdAt" to FieldValue.serverTimestamp(),
+                            "updatedAt" to FieldValue.serverTimestamp()
+                        )
+                        d.collection("users").document(u.uid).set(doc, SetOptions.merge())
+                        val payload = JSONObject().apply {
+                            put("ok", true)
+                            put("mode", "register")
+                            put("uid", u.uid)
+                            put("email", cleanEmail)
+                            put("name", safeName)
+                            put("emailVerified", false)
+                            put("message", "Akun terdaftar! Link verifikasi sudah dikirim ke Gmail kamu.")
+                        }
+                        onEvent("if(window.__onFirebaseAuthResult){window.__onFirebaseAuthResult(${JSONObject.quote(payload.toString())});}")
+                    }
+                    .addOnFailureListener { err ->
+                        val msg = mapAuthError(err.message ?: "")
+                        emitAuthResult(false, "register", msg)
+                    }
+            }.onFailure { err ->
+                emitAuthResult(false, "register", err.message ?: "Gagal mendaftar.")
+            }
+        }
+    }
+
+    fun loginWithEmail(email: String, password: String) {
+        executor.execute {
+            runCatching {
+                val (d, a) = ensureInstances() ?: run {
+                    emitAuthResult(false, "login", "Firebase belum siap. Periksa koneksi internet.")
+                    return@execute
+                }
+                val cleanEmail = email.trim().lowercase()
+                if (!cleanEmail.contains("@") || password.isEmpty()) {
+                    emitAuthResult(false, "login", "Masukkan email Gmail dan password yang valid.")
+                    return@execute
+                }
+                a.signInWithEmailAndPassword(cleanEmail, password)
+                    .addOnSuccessListener { res ->
+                        val u = res.user
+                        if (u == null) {
+                            emitAuthResult(false, "login", "Gagal masuk ke akun.")
+                            return@addOnSuccessListener
+                        }
+                        u.reload().addOnCompleteListener {
+                            val verified = u.isEmailVerified
+                            d.collection("users").document(u.uid).get()
+                                .addOnSuccessListener { snap ->
+                                    val savedState = snap.getString("stateJson") ?: ""
+                                    val savedName = snap.getString("name") ?: cleanEmail.substringBefore("@")
+                                    val payload = JSONObject().apply {
+                                        put("ok", true)
+                                        put("mode", "login")
+                                        put("uid", u.uid)
+                                        put("email", cleanEmail)
+                                        put("name", savedName)
+                                        put("emailVerified", verified)
+                                        put("stateJson", savedState)
+                                        put("message", if (verified) "Berhasil masuk! Progres dipulihkan." else "Berhasil masuk, namun email belum diverifikasi di Gmail.")
+                                    }
+                                    onEvent("if(window.__onFirebaseAuthResult){window.__onFirebaseAuthResult(${JSONObject.quote(payload.toString())});}")
+                                }
+                                .addOnFailureListener {
+                                    val payload = JSONObject().apply {
+                                        put("ok", true)
+                                        put("mode", "login")
+                                        put("uid", u.uid)
+                                        put("email", cleanEmail)
+                                        put("name", cleanEmail.substringBefore("@"))
+                                        put("emailVerified", verified)
+                                        put("stateJson", "")
+                                        put("message", "Berhasil masuk!")
+                                    }
+                                    onEvent("if(window.__onFirebaseAuthResult){window.__onFirebaseAuthResult(${JSONObject.quote(payload.toString())});}")
+                                }
+                        }
+                    }
+                    .addOnFailureListener { err ->
+                        val msg = mapAuthError(err.message ?: "")
+                        emitAuthResult(false, "login", msg)
+                    }
+            }.onFailure { err ->
+                emitAuthResult(false, "login", err.message ?: "Gagal masuk.")
+            }
+        }
+    }
+
+    fun resendVerificationEmail() {
+        executor.execute {
+            runCatching {
+                val (_, a) = ensureInstances() ?: return@execute
+                val u = a.currentUser
+                if (u == null) {
+                    emitAuthResult(false, "verify", "Tidak ada akun yang sedang login.")
+                    return@execute
+                }
+                u.sendEmailVerification()
+                    .addOnSuccessListener {
+                        val payload = JSONObject().apply {
+                            put("ok", true)
+                            put("mode", "verify")
+                            put("message", "Email verifikasi baru sudah dikirim ke ${u.email}.")
+                        }
+                        onEvent("if(window.__onFirebaseAuthResult){window.__onFirebaseAuthResult(${JSONObject.quote(payload.toString())});}")
+                    }
+                    .addOnFailureListener { err ->
+                        emitAuthResult(false, "verify", err.message ?: "Gagal mengirim ulang email verifikasi.")
+                    }
+            }
+        }
+    }
+
+    fun backupFullState(stateJson: String) {
+        if (stateJson.isBlank() || stateJson.length > 450_000) return
+        executor.execute {
+            runCatching {
+                val (d, a) = ensureInstances() ?: return@execute
+                val u = a.currentUser ?: return@execute
+                if (u.isAnonymous) return@execute
+                val doc = hashMapOf<String, Any>(
+                    "stateJson" to stateJson,
+                    "emailVerified" to u.isEmailVerified,
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+                d.collection("users").document(u.uid).set(doc, SetOptions.merge())
+            }.onFailure { Log.e("WJ-FB", "backupFullState error", it) }
+        }
+    }
+
+    fun signOutAuth() {
+        executor.execute {
+            runCatching {
+                val (_, a) = ensureInstances() ?: return@execute
+                a.signOut()
+            }
+        }
+    }
+
+    private fun mapAuthError(raw: String): String {
+        val low = raw.lowercase()
+        return when {
+            "no user record" in low || "user-not-found" in low -> "Akun tidak ditemukan. Silakan daftar terlebih dulu."
+            "password is invalid" in low || "wrong-password" in low || "invalid_login_credentials" in low || "supplied auth credential is incorrect" in low -> "Email atau password tidak sesuai."
+            "already in use" in low || "email-already-in-use" in low -> "Email ini sudah terdaftar. Silakan masuk."
+            "badly formatted" in low || "invalid-email" in low -> "Format alamat email tidak valid."
+            "weak password" in low -> "Password minimal 6 karakter."
+            "network" in low -> "Tidak ada koneksi internet. Coba lagi."
+            "too many requests" in low -> "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi."
+            else -> if (raw.isNotBlank()) raw else "Autentikasi gagal. Periksa email & password."
+        }
+    }
+
+    private fun emitAuthResult(ok: Boolean, mode: String, message: String) {
+        val payload = JSONObject().apply {
+            put("ok", ok)
+            put("mode", mode)
+            put("message", message)
+        }
+        onEvent("if(window.__onFirebaseAuthResult){window.__onFirebaseAuthResult(${JSONObject.quote(payload.toString())});}")
+    }
+
     fun release() {
         runCatching {
             chatListener?.remove()

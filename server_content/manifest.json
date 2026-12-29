@@ -1,0 +1,13 @@
+{
+  "contentVersion": "5.2.0-20261230",
+  "updatedAt": "2026-12-29T22:04:55Z",
+  "banksUrl": "https://raw.githubusercontent.com/banjalan/welcome-japanese-native/main/server_content/extra_banks.json",
+  "furiUrl": "https://raw.githubusercontent.com/banjalan/welcome-japanese-native/main/server_content/furi_dict.json",
+  "stats": {
+    "kotobaExtra": 555,
+    "jft": 284,
+    "ssw": 272,
+    "jlpt": 278,
+    "furiEntries": 2064
+  }
+}
