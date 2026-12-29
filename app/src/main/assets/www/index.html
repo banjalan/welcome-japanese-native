@@ -1710,10 +1710,6 @@
     </section>
 
   </main>
-
-  <footer class="relative z-10 text-center text-[11px] text-slate-400 pt-4 pb-6 px-4">
-    Welcome Japanese • Learn · Practice · Pass Together • <span class="jp-text text-pink-200/100">一緒に頑張ろう！</span>
-  </footer>
   </div><!-- /#app-scroll -->
 
   <!-- DOCKED GLASS BOTTOM NAVIGATION BAR (5 Core Tabs incl. Teman) -->
@@ -7763,9 +7759,16 @@
   if (logoutConfirmBtn) {
     logoutConfirmBtn.addEventListener('click', () => {
       try {
-        if (window.AndroidBridge && typeof window.AndroidBridge.fbAuthSignOut === 'function') {
-          window.AndroidBridge.fbAuthSignOut();
+        if (window.AndroidBridge && typeof window.AndroidBridge.fbBackupState === 'function' && state && state.authType === 'google') {
+          window.AndroidBridge.fbBackupState(JSON.stringify(state));
         }
+        setTimeout(() => {
+          try {
+            if (window.AndroidBridge && typeof window.AndroidBridge.fbAuthSignOut === 'function') {
+              window.AndroidBridge.fbAuthSignOut();
+            }
+          } catch (_) {}
+        }, 350);
       } catch (_) {}
     }, true);
   }
