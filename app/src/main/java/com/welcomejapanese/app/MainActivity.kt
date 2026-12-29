@@ -5,12 +5,15 @@ import android.accounts.AccountManager
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.webkit.JavascriptInterface
+import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -39,6 +42,25 @@ class MainActivity : ComponentActivity() {
 
     private val statePrefs by lazy {
         getSharedPreferences("wj_persistent_state", Context.MODE_PRIVATE)
+    }
+
+    private var fileUploadCallback: ValueCallback<Array<Uri>>? = null
+
+    private val filePickerLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val callback = fileUploadCallback
+        fileUploadCallback = null
+        if (callback == null) return@registerForActivityResult
+        val results: Array<Uri>? = try {
+            WebChromeClient.FileChooserParams.parseResult(result.resultCode, result.data)
+                ?: if (result.resultCode == Activity.RESULT_OK && result.data?.data != null) {
+                    arrayOf(result.data!!.data!!)
+                } else null
+        } catch (_: Exception) {
+            null
+        }
+        callback.onReceiveValue(results)
     }
 
     // Native Android System Google Account Picker (works immediately even before OAuth Web Client ID is configured!)
@@ -111,7 +133,40 @@ class MainActivity : ComponentActivity() {
             }
 
             webViewClient = object : WebViewClient() {}
-            webChromeClient = WebChromeClient()
+            webChromeClient = object : WebChromeClient() {
+                override fun onShowFileChooser(
+                    webView: WebView?,
+                    filePathCallback: ValueCallback<Array<Uri>>?,
+                    fileChooserParams: FileChooserParams?
+                ): Boolean {
+                    fileUploadCallback?.onReceiveValue(null)
+                    fileUploadCallback = filePathCallback
+                    return try {
+                        val accept = fileChooserParams?.acceptTypes?.filter { it.isNotBlank() } ?: emptyList()
+                        val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
+                            addCategory(Intent.CATEGORY_OPENABLE)
+                            when {
+                                accept.any { it.contains("video") } && accept.none { it.contains("image") } -> {
+                                    type = "video/*"
+                                }
+                                accept.any { it.contains("image") } && accept.none { it.contains("video") } -> {
+                                    type = "image/*"
+                                }
+                                else -> {
+                                    type = "*/*"
+                                    putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("image/*", "video/*"))
+                                }
+                            }
+                        }
+                        filePickerLauncher.launch(Intent.createChooser(intent, "Pilih Foto atau Video"))
+                        true
+                    } catch (_: Exception) {
+                        fileUploadCallback?.onReceiveValue(null)
+                        fileUploadCallback = null
+                        false
+                    }
+                }
+            }
             addJavascriptInterface(AndroidBridge(), "AndroidBridge")
         }
 
@@ -297,6 +352,6 @@ class MainActivity : ComponentActivity() {
         }
 
         @JavascriptInterface
-        fun appVersion(): String = "2.6.0-hybrid"
+        fun appVersion(): String = "3.1.0-hybrid"
     }
 }
