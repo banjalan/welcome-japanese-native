@@ -30,3 +30,13 @@
    buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"TEMPEL_CLIENT_ID_KAMU.apps.googleusercontent.com\"")
    ```
 4. Sebelum diisi, tombol **Google** tetap berfungsi memakai dialog pemilih akun Google bawaan Android (`AccountManager.newChooseAccountIntent`) yang langsung menampilkan daftar akun Google di HP.
+
+
+## Arsitektur Chat Real-Time, Validasi ID Server, Presence & Notifikasi (FCM)
+Project Google Cloud `welcome-japanese` milikmu bisa langsung diaktifkan menjadi **Firebase** (gratis paket Spark):
+1. **Cloud Firestore** collections:
+   - `users/{uid}`: `{ wjId: "WJ-123456", name, email, online: true/false, lastSeen, fcmToken }`
+   - `official_events/{eventId}`: pesan/event broadcast dari **`WJ-OFFICIAL`** yang otomatis dibaca semua akun.
+   - `chats/{pairId}/messages/{msgId}`: `{ fromUid, toUid, text, stickerId, gifId, createdAt }`
+2. **Validasi Contact ID**: `users` di-query dengan `where("wjId", "==", inputId)`. Jika dokumen tidak ada, kontak **ditolak**.
+3. **Notifikasi Berbunyi Saat Aplikasi Ditutup**: **Firebase Cloud Messaging (FCM)** + Cloud Function trigger `onCreate` pada `chats/{pairId}/messages` dan `official_events/{eventId}` mengirim push ke `fcmToken` tujuan (channel `wj_chat_messages`, `IMPORTANCE_HIGH`, suara default).

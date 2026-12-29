@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "519297594194",
+    "project_id": "welcome-japanese-54baf",
+    "storage_bucket": "welcome-japanese-54baf.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:519297594194:android:332878b941e7cea5a6008b",
+        "android_client_info": {
+          "package_name": "com.welcomejapanese.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCLi0dpEhlp4Qy1s0YVFTJSse5Ah16n6u8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

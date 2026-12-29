@@ -5,9 +5,17 @@ import android.accounts.AccountManager
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.ContentValues
+import androidx.core.app.NotificationCompat
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Environment
+import android.provider.MediaStore
+import android.util.Base64
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -39,6 +47,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var webView: WebView
     private lateinit var tts: TtsManager
     private lateinit var store: SessionStore
+    private lateinit var fb: FirebaseSyncManager
 
     private val statePrefs by lazy {
         getSharedPreferences("wj_persistent_state", Context.MODE_PRIVATE)
@@ -106,6 +115,11 @@ class MainActivity : ComponentActivity() {
 
         tts = TtsManager(this)
         store = SessionStore(this)
+        fb = FirebaseSyncManager(this) { js ->
+            runOnUiThread {
+                if (::webView.isInitialized) webView.evaluateJavascript(js, null)
+            }
+        }
 
         val root = FrameLayout(this).apply {
             setBackgroundColor(Color.parseColor("#060D1C"))
@@ -117,6 +131,8 @@ class MainActivity : ComponentActivity() {
             isVerticalScrollBarEnabled = false
             isHorizontalScrollBarEnabled = false
             overScrollMode = View.OVER_SCROLL_NEVER
+            isLongClickable = false
+            setOnLongClickListener { true }
 
             settings.apply {
                 javaScriptEnabled = true
@@ -289,7 +305,18 @@ class MainActivity : ComponentActivity() {
         webView.saveState(outState)
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (::fb.isInitialized) runCatching { fb.setOnline(true) }
+    }
+
+    override fun onPause() {
+        if (::fb.isInitialized) runCatching { fb.setOnline(false) }
+        super.onPause()
+    }
+
     override fun onDestroy() {
+        if (::fb.isInitialized) runCatching { fb.setOnline(false); fb.release() }
         runCatching { tts.shutdown() }
         runCatching { webView.destroy() }
         super.onDestroy()
@@ -352,6 +379,78 @@ class MainActivity : ComponentActivity() {
         }
 
         @JavascriptInterface
-        fun appVersion(): String = "3.1.0-hybrid"
+        fun appVersion(): String = "3.5.0-firebase"
+
+        @JavascriptInterface
+        fun fbSyncUser(wjId: String, name: String, email: String, xp: Int, streak: Int, country: String) {
+            runOnUiThread { runCatching { fb.syncUser(wjId, name, email, xp, streak, country) } }
+        }
+
+        @JavascriptInterface
+        fun fbLookupUserById(targetWjId: String) {
+            runOnUiThread { runCatching { fb.lookupUserById(targetWjId) } }
+        }
+
+        @JavascriptInterface
+        fun fbSendChat(peerWjId: String, text: String, senderName: String) {
+            runOnUiThread { runCatching { fb.sendChat(peerWjId, text, senderName) } }
+        }
+
+        @JavascriptInterface
+        fun fbListenChat(peerWjId: String) {
+            runOnUiThread { runCatching { fb.listenChat(peerWjId) } }
+        }
+
+        @JavascriptInterface
+        fun fbLoadLeaderboard() {
+            runOnUiThread { runCatching { fb.loadLeaderboard() } }
+        }
+
+        @JavascriptInterface
+        fun showMessageNotification(sender: String, body: String): Boolean {
+            return runCatching {
+                val chId = "wj_chat_messages"
+                val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    val ch = NotificationChannel(chId, "Pesan & Event Welcome Japanese", NotificationManager.IMPORTANCE_HIGH).apply {
+                        enableVibration(true)
+                        description = "Notifikasi berbunyi untuk pesan masuk dan pengumuman resmi."
+                    }
+                    nm.createNotificationChannel(ch)
+                }
+                val openIntent = Intent(this@MainActivity, MainActivity::class.java)
+                val pi = PendingIntent.getActivity(this@MainActivity, 202, openIntent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+                val n = NotificationCompat.Builder(this@MainActivity, chId)
+                    .setSmallIcon(R.mipmap.ic_launcher)
+                    .setContentTitle(sender.take(40))
+                    .setContentText(body.take(160))
+                    .setPriority(NotificationCompat.PRIORITY_HIGH)
+                    .setDefaults(NotificationCompat.DEFAULT_SOUND or NotificationCompat.DEFAULT_VIBRATE)
+                    .setAutoCancel(true)
+                    .setContentIntent(pi)
+                    .build()
+                nm.notify((System.currentTimeMillis() % 100000).toInt(), n)
+                true
+            }.getOrDefault(false)
+        }
+
+        @JavascriptInterface
+        fun saveImageBase64(dataUrl: String, fileName: String): Boolean {
+            return runCatching {
+                val b64 = if (dataUrl.contains(",")) dataUrl.substringAfter(",") else dataUrl
+                val bytes = Base64.decode(b64, Base64.DEFAULT)
+                val safeName = fileName.replace(Regex("[^A-Za-z0-9._-]"), "_")
+                val values = ContentValues().apply {
+                    put(MediaStore.Images.Media.DISPLAY_NAME, safeName)
+                    put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/WelcomeJapanese")
+                    }
+                }
+                val uri = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: return false
+                contentResolver.openOutputStream(uri)?.use { it.write(bytes) } ?: return false
+                true
+            }.getOrDefault(false)
+        }
     }
 }

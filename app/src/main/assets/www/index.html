@@ -199,6 +199,64 @@
     }
     .guide-dash-anim { animation: guideDash 1.1s linear infinite; }
   </style>
+
+<style>
+  html, body, body * {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  input, textarea, [contenteditable="true"] {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+    -webkit-touch-callout: default !important;
+  }
+</style>
+
+
+<style id="wj-v33-perf">
+  /* Disable heavy falling sakura petals completely for 60fps Android scrolling */
+  #petal-canvas, #petals, .petal, .sakura-petal, .sakura-layer, [class*="petal"] {
+    display: none !important;
+    animation: none !important;
+    pointer-events: none !important;
+  }
+  /* Fast crisp dark-glass surfaces (eliminates costly stacked backdrop-filter redraw jank) */
+  .glass {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: linear-gradient(155deg, rgba(16, 28, 54, 0.94), rgba(10, 18, 36, 0.96)) !important;
+    border-color: rgba(255, 255, 255, 0.13) !important;
+  }
+  .glass-tile {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(18, 32, 60, 0.92) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
+  #app-scroll {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: auto;
+    overscroll-behavior-y: contain;
+  }
+  /* Subtle WA-style chat wallpaper */
+  .wa-chat-bg {
+    background-color: #071022;
+    background-image:
+      radial-gradient(rgba(56,189,248,0.06) 1px, transparent 1px),
+      radial-gradient(rgba(244,114,182,0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+  }
+  /* Lightweight GPU animations for custom GIF mini-cards */
+  @keyframes wjFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+  @keyframes wjPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+  @keyframes wjWave { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+  .wj-anim-float { animation: wjFloat 1.8s ease-in-out infinite; }
+  .wj-anim-pulse { animation: wjPulse 1.4s ease-in-out infinite; }
+  .wj-anim-wave { animation: wjWave 1.1s ease-in-out infinite; transform-origin: center bottom; }
+</style>
+
 </head>
 <body class="h-[100dvh] overflow-hidden flex flex-col">
   <!-- SPLASH PHASE 1: Smooth White Stage with Flush Edge-to-Edge Obsidian-Crimson Ribbon -->
@@ -398,32 +456,32 @@
           <!-- 6 Module Quick Access Tiles -->
           <div class="grid grid-cols-3 gap-2">
             <button data-nav="story" type="button" class="glass-tile rounded-2xl p-3 text-center">
-              <div class="text-xl mb-1">📖</div>
+              <div class="flex justify-center mb-1.5 text-pink-300"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></div>
               <div class="text-xs font-bold text-white">Story</div>
               <div class="text-[10px] text-slate-300 mt-0.5">20 Vol • 300 Bab</div>
             </button>
             <button data-nav="renshu" type="button" class="glass-tile rounded-2xl p-3 text-center">
-              <div class="text-xl mb-1">🧩</div>
+              <div class="flex justify-center mb-1.5 text-teal-300"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/></svg></div>
               <div class="text-xs font-bold text-white">Renshu</div>
               <div class="text-[10px] text-slate-300 mt-0.5">4 Kategori</div>
             </button>
             <button data-nav="exam" type="button" class="glass-tile rounded-2xl p-3 text-center">
-              <div class="text-xl mb-1">📝</div>
+              <div class="flex justify-center mb-1.5 text-sky-300"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg></div>
               <div class="text-xs font-bold text-white">Ujian CBT</div>
               <div class="text-[10px] text-slate-300 mt-0.5">5 Mode Tes</div>
             </button>
             <button data-nav="game" type="button" class="glass-tile rounded-2xl p-3 text-center">
-              <div class="text-xl mb-1">🎮</div>
+              <div class="flex justify-center mb-1.5 text-amber-300"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="18" cy="13" r="1" fill="currentColor" stroke="none"/></svg></div>
               <div class="text-xs font-bold text-white">Mini Game</div>
               <div class="text-[10px] text-slate-300 mt-0.5">Tebak + Combo</div>
             </button>
             <button data-nav="speak" type="button" class="glass-tile rounded-2xl p-3 text-center">
-              <div class="text-xl mb-1">🎙️</div>
+              <div class="flex justify-center mb-1.5 text-rose-300"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5M9 22h6"/></svg></div>
               <div class="text-xs font-bold text-white">Bicara</div>
               <div class="text-[10px] text-slate-300 mt-0.5">Shadowing</div>
             </button>
             <button data-nav="study" type="button" class="glass-tile rounded-2xl p-3 text-center">
-              <div class="text-xl mb-1">📚</div>
+              <div class="flex justify-center mb-1.5 text-purple-300"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H11v20H6.5A2.5 2.5 0 0 1 4 19.5z"/><path d="M13 2h4.5A2.5 2.5 0 0 1 20 4.5v15a2.5 2.5 0 0 1-2.5 2.5H13V2z"/></svg></div>
               <div class="text-xs font-bold text-white">Kotoba</div>
               <div class="text-[10px] text-slate-300 mt-0.5">500+ Kata & Kanji</div>
             </button>
@@ -798,14 +856,21 @@
             </div>
             <div class="w-16 h-16 rounded-2xl bg-sky-500/20 border border-sky-300/40 flex items-center justify-center text-xl font-extrabold text-sky-200" id="res-pct">0%</div>
           </div>
-          <div id="res-bars" class="space-y-2"></div>
-          <div id="res-matrix-box" class="rounded-2xl bg-black/25 border border-white/10 p-3 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-extrabold text-sky-200">⚖️ Matriks Penimbangan Bidang</span>
-              <span id="res-weighted-total" class="text-[11px] font-extrabold text-amber-300 tabular-nums">Skor Akhir: 0%</span>
+          <div id="res-bars" class="hidden"></div>
+          <div id="res-rank-banner" class="rounded-2xl bg-gradient-to-r from-amber-500/20 via-pink-500/20 to-sky-500/20 border border-amber-300/35 px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-200">Estimasi Peringkat Simulasi</div>
+              <div id="res-rank-text" class="text-sm font-extrabold text-white">Top 10% Peserta</div>
             </div>
-            <div id="res-matrix-table" class="space-y-1 text-[11px]"></div>
-            <div id="res-weakest-tip" class="text-[10px] text-slate-300 pt-1 border-t border-white/10"></div>
+            <span id="res-rank-icon" class="text-2xl">🏆</span>
+          </div>
+          <div id="res-matrix-box" class="rounded-2xl bg-black/25 border border-white/10 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold text-sky-200">Rincian Kemampuan per Bagian</span>
+              <span id="res-weighted-total" class="text-[11px] font-extrabold text-amber-300 tabular-nums">Skor: 0%</span>
+            </div>
+            <div id="res-matrix-table" class="space-y-2.5 text-[11px]"></div>
+            <div id="res-weakest-tip" class="text-[11px] text-slate-200 pt-2 border-t border-white/10 leading-relaxed"></div>
           </div>
           <div id="res-trend-box" class="rounded-2xl bg-black/25 border border-white/10 p-3 space-y-2">
             <div class="flex items-center justify-between">
@@ -814,13 +879,9 @@
             </div>
             <div id="res-trend-chart" class="w-full h-24"></div>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button id="btn-back-exam-lobby" type="button" class="py-2.5 px-3 rounded-xl bg-white/12 border border-white/20 text-white font-extrabold text-xs hover:bg-white/20">← Pilih Ujian Lain</button>
-            <button id="btn-new-exam" type="button" class="py-2.5 px-3 rounded-xl bg-pink-400 text-slate-950 font-extrabold text-xs">🎲 Ujian Baru Acak</button>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button id="btn-copy-rep" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-sky-400 text-slate-950 font-extrabold text-xs">Salin Ringkasan Hasil</button>
-            <button id="btn-retry-w" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-teal-400 text-slate-950 font-extrabold text-xs">Ulangi yang Salah</button>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="btn-back-exam-lobby" type="button" class="py-3 px-3 rounded-2xl bg-white/12 border border-white/25 text-white font-extrabold text-xs hover:bg-white/20">← Kembali</button>
+            <button id="btn-save-result-img" type="button" class="py-3 px-3 rounded-2xl bg-gradient-to-r from-sky-400 to-teal-300 text-slate-950 font-extrabold text-xs">💾 Simpan Hasil</button>
           </div>
         </div>
         <div id="review-list" class="space-y-2"></div>
@@ -930,14 +991,33 @@
             <div class="w-9 h-9 rounded-full bg-sky-400/20 flex items-center justify-center text-base shrink-0">👤</div>
             <div class="min-w-0">
               <div id="chat-peer-name" class="text-xs font-extrabold text-white truncate">—</div>
-              <div class="text-[10px] text-teal-300 flex items-center gap-1.5"><span>Online</span><span>•</span><span id="chat-streak-badge" class="text-amber-300 font-bold">🔥 0 Hari • 0 Poin</span></div>
+              <div class="text-[10px] text-teal-300 flex items-center gap-1.5"><span>Offline • Sync Server</span><span>•</span><span id="chat-streak-badge" class="text-amber-300 font-bold">🔥 0 Hari • 0 Poin</span></div>
             </div>
           </div>
         </div>
-        <div id="chat-messages" class="min-h-[180px] max-h-64 overflow-y-auto space-y-2 p-2.5 rounded-2xl bg-slate-950/65 border border-white/10 text-xs"></div>
-        <div class="flex gap-2">
-          <input id="chat-input" type="text" placeholder="Tulis pesan..." class="flex-1 px-3.5 py-2.5 rounded-2xl bg-slate-950/75 border border-white/15 text-xs text-white focus:outline-none focus:border-pink-400" />
-          <button id="btn-chat-send" type="button" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sky-400 to-pink-400 text-slate-950 font-extrabold text-xs">Kirim</button>
+        <div id="chat-messages" class="wa-chat-bg min-h-[280px] max-h-[52vh] overflow-y-auto space-y-2 p-3 rounded-2xl border border-white/10 text-xs"></div>
+        <!-- WA-style Emoji / Custom Sticker / GIF Picker Drawer -->
+        <div id="chat-media-drawer" class="hidden rounded-2xl bg-[#0c1830] border border-white/15 p-2.5 space-y-2">
+          <div class="flex items-center gap-1.5 border-b border-white/10 pb-2 text-[11px]">
+            <button type="button" data-cmt="emoji" class="cm-tab flex-1 py-1.5 rounded-xl bg-sky-400 text-slate-950 font-extrabold">Emoji</button>
+            <button type="button" data-cmt="sticker" class="cm-tab flex-1 py-1.5 rounded-xl bg-white/10 text-slate-200 font-bold">Stiker WJ</button>
+            <button type="button" data-cmt="gif" class="cm-tab flex-1 py-1.5 rounded-xl bg-white/10 text-slate-200 font-bold">GIF Animasi</button>
+          </div>
+          <div id="cm-panel-emoji" class="grid grid-cols-7 gap-1.5 max-h-40 overflow-y-auto text-lg text-center"></div>
+          <div id="cm-panel-sticker" class="hidden grid grid-cols-2 gap-2 max-h-48 overflow-y-auto"></div>
+          <div id="cm-panel-gif" class="hidden grid grid-cols-2 gap-2 max-h-48 overflow-y-auto"></div>
+        </div>
+        <!-- WA-style Pill Composer -->
+        <div class="flex items-center gap-2">
+          <div class="flex-1 flex items-center gap-1.5 rounded-full bg-[#0e1c36] border border-white/15 px-2 py-1.5">
+            <button id="btn-chat-media-toggle" type="button" aria-label="Emoji, Stiker & GIF" class="w-8 h-8 rounded-full flex items-center justify-center text-sky-300 hover:bg-white/10 shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/><circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <input id="chat-input" type="text" placeholder="Ketik pesan..." class="flex-1 bg-transparent text-xs text-white placeholder-slate-400 focus:outline-none py-1 pr-1" />
+          </div>
+          <button id="btn-chat-send" type="button" aria-label="Kirim pesan" class="w-11 h-11 rounded-full bg-gradient-to-br from-teal-400 to-sky-400 text-slate-950 flex items-center justify-center shadow-lg shrink-0">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+          </button>
         </div>
       </div>
 
@@ -957,7 +1037,7 @@
       </div>
 
       <!-- Add Friend Modal (Triggered from '+' FAB) -->
-      <div id="modal-add-friend" class="hidden fixed inset-0 z-[80] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div id="modal-add-friend" class="hidden fixed inset-0 z-[80] bg-slate-950/80  flex items-center justify-center p-4">
         <div class="glass w-full max-w-sm rounded-3xl p-5 space-y-3.5 border border-sky-300/25">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-white">➕ Tambah Teman Baru</h3>
@@ -1023,7 +1103,7 @@
         <div id="vp-banner-box" class="relative h-24 sm:h-28 bg-gradient-to-br from-[#0e1a33] via-[#17213d] to-[#1e1633] overflow-hidden">
           <img id="vp-banner-img" src="" alt="Banner Profil" class="hidden absolute inset-0 w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-[#060d1c]/90 via-transparent to-transparent"></div>
-          <button id="btn-open-settings" type="button" title="Pengaturan" class="absolute top-2.5 right-2.5 w-9 h-9 rounded-xl bg-black/45 hover:bg-black/65 border border-white/20 flex items-center justify-center text-white backdrop-blur-md shadow">
+          <button id="btn-open-settings" type="button" title="Pengaturan" class="absolute top-2.5 right-2.5 w-9 h-9 rounded-xl bg-black/45 hover:bg-black/65 border border-white/20 flex items-center justify-center text-white  shadow">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
           </button>
         </div>
@@ -1099,7 +1179,7 @@
       <div id="vp-posts-grid" class="grid grid-cols-3 gap-1.5"></div>
 
       <!-- Dedicated New Post Modal/Screen (Triggered ONLY by '+ Buat Post') -->
-      <div id="modal-new-post" class="hidden fixed inset-0 z-[85] bg-[#060d1c]/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+      <div id="modal-new-post" class="hidden fixed inset-0 z-[85] bg-[#060d1c]/95  flex items-center justify-center p-4 overflow-y-auto">
         <div class="glass w-full max-w-sm rounded-3xl p-5 space-y-3.5 border border-pink-300/25 shadow-2xl">
           <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
             <h3 class="text-sm font-extrabold text-white">Buat Postingan Baru</h3>
@@ -1470,7 +1550,7 @@
         </div>
         <div>
           <div class="text-base font-extrabold text-white">Welcome Japanese</div>
-          <div class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-pink-400/15 border border-pink-300/30 text-[10px] font-bold text-pink-200">v3.1 • Unified UI + Rust Core</div>
+          <div class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-pink-400/15 border border-pink-300/30 text-[10px] font-bold text-pink-200">v3.5 • Firebase Online + Rust Core</div>
         </div>
         <div class="rounded-2xl p-3.5 bg-white/5 border border-white/10 text-left space-y-2 text-[11px] text-slate-300">
           <div class="flex justify-between gap-2"><span class="text-slate-400">Pengembang</span><strong class="text-white text-right">Triyanto • RakitWeb Studio</strong></div>
@@ -1496,7 +1576,7 @@
   </div><!-- /#app-scroll -->
 
   <!-- DOCKED GLASS BOTTOM NAVIGATION BAR (5 Core Tabs incl. Teman) -->
-  <nav aria-label="Navigasi Bawah" class="fixed bottom-0 left-0 right-0 z-40 w-full rounded-none border-t border-white/15 bg-[#080f21]/95 backdrop-blur-xl px-1.5 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center justify-around gap-0.5 shadow-[0_-8px_28px_rgba(2,6,23,0.6)]">
+  <nav aria-label="Navigasi Bawah" class="fixed bottom-0 left-0 right-0 z-40 w-full rounded-none border-t border-white/15 bg-[#080f21]/95  px-1.5 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center justify-around gap-0.5 shadow-[0_-8px_28px_rgba(2,6,23,0.6)]">
     <button data-fnav="home" type="button" class="fnav-btn active flex-1 py-1.5 px-1 rounded-xl flex flex-col items-center gap-1 text-slate-300 transition">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-5h6v5"/></svg>
       <span class="text-[10px] font-bold">Beranda</span>
@@ -1520,7 +1600,7 @@
   </nav>
 
   <!-- MODAL: ANALYTICS (STUHON style) -->
-  <div id="modal-analytics" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="modal-analytics" class="hidden fixed inset-0 z-50 bg-slate-950/75  flex items-center justify-center p-4">
     <div class="glass w-full max-w-md rounded-3xl p-5 space-y-3.5">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-lg text-white">Analisis Belajar</h3>
@@ -1552,7 +1632,7 @@
   </div>
 
   <!-- MODAL: PROFILE (Rich Glass Player Card) -->
-  <div id="modal-profile" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="modal-profile" class="hidden fixed inset-0 z-50 bg-slate-950/75  flex items-center justify-center p-4">
     <div class="glass w-full max-w-md rounded-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <div>
@@ -1656,7 +1736,7 @@
     <div class="relative z-10 min-h-[100dvh] w-full flex flex-col items-center justify-center p-6 sm:p-8">
     <div class="w-full max-w-[360px] mx-auto flex flex-col items-center gap-4 my-auto">
       <div class="flex items-center gap-2">
-        <span class="w-8 h-8 rounded-xl bg-white/15 border border-white/25 backdrop-blur-md flex items-center justify-center text-base">🌸</span>
+        <span class="w-8 h-8 rounded-xl bg-white/15 border border-white/25  flex items-center justify-center text-base">🌸</span>
         <span class="font-extrabold text-sm tracking-wide text-white">Welcome Japanese</span>
       </div>
 
@@ -1712,7 +1792,7 @@
             <input id="auth-google-email" type="email" maxlength="60" placeholder="Email Google (opsional preview)" class="w-full px-3 py-2 rounded-xl bg-slate-950/80 border border-white/15 text-xs text-white focus:outline-none focus:border-sky-400" />
             <button id="btn-auth-google-save" type="button" class="w-full py-2 rounded-xl bg-sky-400 text-slate-950 font-extrabold text-xs">Simpan Sesi Google</button>
           </div>
-          <button id="btn-auth-guest" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-white/12 hover:bg-white/20 border border-white/25 text-white font-bold text-xs backdrop-blur-md transition">
+          <button id="btn-auth-guest" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-white/12 hover:bg-white/20 border border-white/25 text-white font-bold text-xs  transition">
             Masuk sebagai Guest
           </button>
         </div>
@@ -1727,7 +1807,7 @@
 
 
   <!-- MODAL: ONBOARDING AFTER REGISTER (3 Langkah: Umur -> Jadwal -> Tentang Aplikasi) -->
-  <div id="modal-onboarding" class="hidden fixed inset-0 z-[92] bg-[#060d1c]/95 backdrop-blur-md flex items-center justify-center p-5 overflow-y-auto">
+  <div id="modal-onboarding" class="hidden fixed inset-0 z-[92] bg-[#060d1c]/95  flex items-center justify-center p-5 overflow-y-auto">
     <div class="glass-bubble w-full max-w-sm p-5 space-y-4">
       <div class="text-center space-y-1">
         <div class="text-[10px] font-extrabold uppercase tracking-widest text-pink-200" id="ob-step-lbl">Langkah 1 dari 3</div>
@@ -1803,7 +1883,7 @@
 
 
   <!-- MODAL: POST LONG-PRESS ACTIONS (IG-STYLE) -->
-  <div id="modal-post-actions" class="hidden fixed inset-0 z-[94] bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+  <div id="modal-post-actions" class="hidden fixed inset-0 z-[94] bg-slate-950/75  flex items-end sm:items-center justify-center p-4">
     <div class="glass w-full max-w-sm rounded-3xl p-4 space-y-2 border border-white/15">
       <div class="text-xs font-extrabold text-center text-slate-300 pb-1 border-b border-white/10">Opsi Postingan</div>
       <button id="pa-btn-pin" type="button" class="w-full py-2.5 px-3 rounded-xl hover:bg-white/10 text-left text-xs font-bold text-amber-200">📌 Sematkan di Profil</button>
@@ -1814,7 +1894,7 @@
   </div>
 
   <!-- MODAL: DEDICATED COMMENTS & REPLIES (TIKTOK/IG COLLAPSIBLE) -->
-  <div id="modal-comments" class="hidden fixed inset-0 z-[93] bg-slate-950/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+  <div id="modal-comments" class="hidden fixed inset-0 z-[93] bg-slate-950/80  flex items-end sm:items-center justify-center p-3">
     <div class="glass w-full max-w-md rounded-3xl p-4 space-y-3 border border-pink-300/25 max-h-[80vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-white/10 pb-2 shrink-0">
         <div class="text-xs font-extrabold text-white">Komentar (<span id="cm-count">0</span>)</div>
@@ -1833,7 +1913,7 @@
   </div>
 
   <!-- MODAL: MINI USER PROFILE & FOLLOW -->
-  <div id="modal-user-preview" class="hidden fixed inset-0 z-[94] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="modal-user-preview" class="hidden fixed inset-0 z-[94] bg-slate-950/80  flex items-center justify-center p-4">
     <div class="glass w-full max-w-sm rounded-3xl p-5 space-y-3.5 border border-sky-300/25 text-center">
       <div class="flex justify-end"><button id="btn-close-uprev" type="button" class="w-7 h-7 rounded-lg glass-tile text-xs font-bold text-slate-200">✕</button></div>
       <div id="uprev-flag" class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-sky-400/25 to-pink-400/25 border border-white/15 flex items-center justify-center text-3xl">🌍</div>
@@ -1851,7 +1931,7 @@
   </div>
 
   <!-- MODAL: DEDICATED ACHIEVEMENTS, STAMPS & CHARISMA PAGE -->
-  <div id="modal-achievements" class="hidden fixed inset-0 z-[92] bg-[#060d1c]/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+  <div id="modal-achievements" class="hidden fixed inset-0 z-[92] bg-[#060d1c]/95  flex items-center justify-center p-4 overflow-y-auto">
     <div class="glass w-full max-w-md rounded-3xl p-5 space-y-3 border border-amber-300/25 max-h-[85vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-white/10 pb-2.5 shrink-0">
         <div>
@@ -1872,7 +1952,7 @@
   </div>
 
   <!-- MODAL: QUESTION MAP -->
-  <div id="modal-map" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="modal-map" class="hidden fixed inset-0 z-50 bg-slate-950/75  flex items-center justify-center p-4">
     <div class="glass w-full max-w-sm rounded-3xl p-5 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-white">Peta Soal</h3>
@@ -2359,7 +2439,7 @@
     let state = {
       name: 'Pejuang Jepang', target: 'JLPT N5', avatar: '🎓',
       xp: 0, streak: 0, lastActiveDate: '', totalAnswered: 0, bestCbt: null, mgBest: 0,
-      masteredVocab: [], doneStories: [], doneSpeak: [], doneRenshu: [], petalsOn: true, furi: true, ttsRate: 0.9
+      masteredVocab: [], doneStories: [], doneSpeak: [], doneRenshu: [], petalsOn: false, furi: true, ttsRate: 0.9
     };
     try {
       let raw = '';
@@ -3577,7 +3657,7 @@
     // TTS rate handled via custom .tr-chip controls
     document.getElementById('btn-reset-cancel').addEventListener('click', () => document.getElementById('reset-confirm-box').classList.add('hidden'));
     document.getElementById('btn-reset-yes').addEventListener('click', () => {
-      state = { name: 'Pejuang Jepang', target: 'JLPT N5', avatar: '🎓', xp: 0, streak: 0, lastActiveDate: '', totalAnswered: 0, bestCbt: null, mgBest: 0, masteredVocab: [], doneStories: [], doneSpeak: [], doneRenshu: [], petalsOn: true, furi: true, ttsRate: 0.9 };
+      state = { name: 'Pejuang Jepang', target: 'JLPT N5', avatar: '🎓', xp: 0, streak: 0, lastActiveDate: '', totalAnswered: 0, bestCbt: null, mgBest: 0, masteredVocab: [], doneStories: [], doneSpeak: [], doneRenshu: [], petalsOn: false, furi: true, ttsRate: 0.9 };
       saveState();
       document.getElementById('reset-confirm-box').classList.add('hidden');
       nav('profile');
@@ -5682,6 +5762,604 @@
       window.__V31_EXTRA_Q = ext;
     }
   } catch (e) {}
+})();
+</script>
+
+
+<script>
+(function(){
+  function normalizeQ(q) {
+    if (!q) return q;
+    const opts = Array.isArray(q.options) ? q.options : (Array.isArray(q.opts) ? q.opts : []);
+    const prompt = q.prompt || q.q || '';
+    const exp = q.exp || q.explain || '';
+    let ctx = q.context || '';
+    if (q.audioJp) {
+      const safe = String(q.audioJp).replace(/"/g, '&quot;');
+      ctx = `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-sky-500/15 border border-sky-300/35">
+        <span class="text-[11px] font-bold text-sky-200">🎧 Soal Audio Choukai / Kaiwa</span>
+        <button type="button" data-audiojp="${safe}" class="btn-play-choukai px-3 py-1.5 rounded-lg bg-sky-400 text-slate-950 font-extrabold text-[11px]">🔊 Putar Audio</button>
+      </div>` + (ctx ? `<div class="mt-2">${ctx}</div>` : '');
+    }
+    return { ...q, prompt, options: opts, opts, exp, explain: exp, context: ctx };
+  }
+
+  function shuffleFY(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function shuffleOpts(q) {
+    const nq = normalizeQ(q);
+    if (!nq.options || !nq.options.length) return nq;
+    const idx = nq.options.map((t, i) => ({ t, ok: i === nq.answer }));
+    const sh = shuffleFY(idx);
+    const opts = sh.map((x) => x.t);
+    return { ...nq, options: opts, opts, answer: sh.findIndex((x) => x.ok) };
+  }
+
+  // Official curriculum meta (hides manual count/timer for JFT, SSW, JLPT!)
+  const CURRICULUM_META = {
+    JFT: { label: 'Kurikulum Resmi JFT-Basic (4 Sesi: 文字語彙・会話表現・聴解・読解)', timeSec: 60 * 60, info: 'Simulasi terstruktur 4 sesi resmi JFT-Basic A2 (timer otomatis). Passing: 200/250.' },
+    SSW: { label: 'Kurikulum Resmi SSW / Ginou (K3, 5S, Horenso, SOP, Choukai)', timeSec: 45 * 60, info: 'Fokus dunia kerja Jepang & keselamatan (timer otomatis). Passing: 70%.' },
+    JLPT: { label: 'Kurikulum Resmi JLPT (Mojigoi・Bunpou・Dokkai・Choukai)', timeSec: 60 * 60, info: 'Ujian seimbang sesuai level N5–N1 (timer otomatis). Passing: 108/180.' }
+  };
+
+  function toggleCustomCfgForTrack(track) {
+    const isOfficial = ['JFT', 'SSW', 'JLPT'].includes(track);
+    const cntBox = document.getElementById('ex-cfg-count')?.parentElement;
+    const timeBox = document.getElementById('ex-cfg-time')?.parentElement;
+    if (cntBox) cntBox.classList.toggle('hidden', isOfficial);
+    if (timeBox) timeBox.classList.toggle('hidden', isOfficial);
+    let badge = document.getElementById('ex-official-note');
+    if (!badge) {
+      badge = document.createElement('div');
+      badge.id = 'ex-official-note';
+      badge.className = 'rounded-xl bg-sky-500/12 border border-sky-300/30 px-3 py-2 text-[11px] text-sky-100 leading-relaxed';
+      const parent = document.getElementById('ex-cfg-track')?.parentElement?.parentElement;
+      if (parent) parent.appendChild(badge);
+    }
+    if (isOfficial) {
+      badge.classList.remove('hidden');
+      badge.innerHTML = `<strong>${CURRICULUM_META[track].label}</strong><br/><span class="text-slate-300">${CURRICULUM_META[track].info}</span>`;
+    } else {
+      badge.classList.add('hidden');
+    }
+  }
+
+  // Bind track chips to toggle official curriculum view automatically
+  document.querySelectorAll('.ex-tk').forEach((b) => {
+    b.addEventListener('click', () => {
+      const tr = b.dataset.extk || 'JLPT';
+      window.__activeExamTrack = tr;
+      toggleCustomCfgForTrack(tr);
+    });
+  });
+  setTimeout(() => toggleCustomCfgForTrack(window.__activeExamTrack || 'JLPT'), 200);
+
+  // Wrap startExam so EVERY exam (incl. per-category!) is normalized + auto-shuffled (zero undefined!)
+  const _origStartExamV32 = window.startExam;
+  window.startExam = function(set, customSec) {
+    const clean = shuffleFY(Array.isArray(set) ? set : []).map(shuffleOpts).filter((q) => q.prompt && q.options.length >= 2);
+    if (!clean.length) {
+      if (typeof toast === 'function') toast('Soal untuk kategori ini belum tersedia.');
+      return;
+    }
+    _origStartExamV32(clean);
+    if (typeof customSec === 'number' && customSec > 0) {
+      exSec = customSec;
+    }
+  };
+
+  // Delegate audio Choukai play button inside #exam-active
+  document.getElementById('exam-active')?.addEventListener('click', (e) => {
+    const btn = e.target.closest?.('.btn-play-choukai');
+    if (btn && btn.dataset.audiojp) {
+      if (typeof speakJP === 'function') speakJP(btn.dataset.audiojp, state.ttsRate || 0.88, true);
+    }
+  });
+
+  // Override btn-exam-start to ALWAYS pull normalized, domain-focused curriculum pool
+  const btnStart = document.getElementById('btn-exam-start');
+  if (btnStart) {
+    btnStart.addEventListener('click', (ev) => {
+      ev.stopImmediatePropagation();
+      const tr = window.__activeExamTrack || 'JLPT';
+      const lv = window.__activeExamLevel || 'Semua';
+      const ex = window.EXTRA_BANKS_V31 || { jft: [], ssw: [], jlpt: [] };
+      const base = (typeof QUESTION_BANK !== 'undefined' ? QUESTION_BANK : []).map(normalizeQ);
+      let pool = [];
+      let sec = 0;
+      if (tr === 'JFT') {
+        pool = [...ex.jft, ...base.filter((q) => /kosakata|dokkai|bunpou|tata|kaiwa|kanji/i.test(q.cat || '')).slice(0, 12)];
+        sec = CURRICULUM_META.JFT.timeSec;
+      } else if (tr === 'SSW') {
+        pool = [...ex.ssw];
+        sec = CURRICULUM_META.SSW.timeSec;
+      } else if (tr === 'JLPT') {
+        const jPool = lv && lv !== 'Semua' ? ex.jlpt.filter((q) => q.level === lv) : ex.jlpt;
+        pool = [...(jPool.length >= 6 ? jPool : ex.jlpt), ...base.slice(0, 10)];
+        sec = CURRICULUM_META.JLPT.timeSec;
+      } else if (tr === 'Kanji') {
+        pool = [...base.filter((q) => /kanji|mojigoi/i.test(q.cat || '')), ...ex.jlpt.filter((q) => q.cat === 'Mojigoi'), ...ex.jft.filter((q) => q.cat === 'Kosakata & Kanji')];
+        sec = (window.__activeExamCount || 15) * 35;
+      } else {
+        pool = [...ex.jft, ...ex.ssw, ...ex.jlpt, ...base];
+        sec = (window.__activeExamCount || 20) * 40;
+      }
+      window.startExam(pool, sec);
+    }, true);
+  }
+
+  // Override per-category exam buttons to auto-shuffle & never show same order
+  document.querySelectorAll('.excat-btn').forEach((btn) => {
+    btn.addEventListener('click', (ev) => {
+      ev.stopImmediatePropagation();
+      const cat = btn.dataset.examcat || '';
+      const base = (typeof QUESTION_BANK !== 'undefined' ? QUESTION_BANK : []).filter((q) => q.cat === cat);
+      const ex = window.EXTRA_BANKS_V31 || { jft: [], ssw: [], jlpt: [] };
+      const allEx = [...ex.jft, ...ex.ssw, ...ex.jlpt];
+      const match = /kanji/i.test(cat)
+        ? allEx.filter((q) => /kanji|mojigoi/i.test(q.cat || ''))
+        : /bunpou|tata/i.test(cat)
+          ? allEx.filter((q) => /bunpou|tata/i.test(q.cat || ''))
+          : /dokkai|baca/i.test(cat)
+            ? allEx.filter((q) => /dokkai/i.test(q.cat || ''))
+            : [];
+      window.startExam([...base, ...match]);
+    }, true);
+  });
+
+  // Clean specific result breakdown + Percentile estimate ("Top 4% Peserta", etc.)
+  const _origFinV32 = window.finishExam;
+  window.finishExam = function() {
+    if (typeof _origFinV32 === 'function') _origFinV32();
+    try {
+      const qs = Array.isArray(exQs) ? exQs : [];
+      if (!qs.length) return;
+      const cats = {};
+      let okTot = 0;
+      qs.forEach((q) => {
+        const c = q.cat || 'Umum';
+        if (!cats[c]) cats[c] = { ok: 0, tot: 0 };
+        cats[c].tot += 1;
+        if (exAns[q.id] === q.answer) { okTot += 1; cats[c].ok += 1; }
+      });
+      const pct = Math.round((okTot / qs.length) * 100);
+      window.__lastExamResult = { pct, okTot, total: qs.length, track: window.__activeExamTrack || 'JLPT', cats, date: new Date().toLocaleString('id-ID') };
+
+      // Percentile estimate badge
+      let rankTxt = 'Top 50% Peserta', rankIcon = '📘';
+      if (pct >= 96) { rankTxt = 'Top 2% Peserta (Sangat Unggul)'; rankIcon = '👑'; }
+      else if (pct >= 90) { rankTxt = 'Top 4% Peserta (Unggul)'; rankIcon = '🏆'; }
+      else if (pct >= 80) { rankTxt = 'Top 10% Peserta (Sangat Baik)'; rankIcon = '🥇'; }
+      else if (pct >= 70) { rankTxt = 'Top 25% Peserta (Lulus Baik)'; rankIcon = '🥈'; }
+      else if (pct >= 55) { rankTxt = 'Top 50% Peserta (Cukup)'; rankIcon = '🥉'; }
+      else { rankTxt = 'Perlu Penguatan Materi Dasar'; rankIcon = '💪'; }
+      const rt = document.getElementById('res-rank-text');
+      const ri = document.getElementById('res-rank-icon');
+      if (rt) rt.textContent = rankTxt;
+      if (ri) ri.textContent = rankIcon;
+
+      // Replace compact matrix rows with clear visual progress cards per section
+      const mat = document.getElementById('res-matrix-table');
+      let weakest = null, weakPct = 101;
+      if (mat) {
+        mat.innerHTML = Object.entries(cats).map(([name, st]) => {
+          const p = Math.round((st.ok / st.tot) * 100);
+          if (p < weakPct) { weakPct = p; weakest = name; }
+          const barCol = p >= 80 ? 'bg-teal-400' : (p >= 60 ? 'bg-sky-400' : 'bg-rose-400');
+          const advice = p >= 80 ? 'Sudah kuat & konsisten.' : (p >= 60 ? 'Cukup baik, tingkatkan ketelitian.' : 'Prioritas latihan berikutnya.');
+          return `<div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-white truncate">${name}</span>
+              <span class="font-extrabold text-sky-200 tabular-nums shrink-0">${st.ok}/${st.tot} (${p}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full ${barCol}" style="width:${p}%"></div></div>
+            <div class="text-[10px] text-slate-400">${advice}</div>
+          </div>`;
+        }).join('');
+      }
+      const wt = document.getElementById('res-weighted-total');
+      if (wt) wt.textContent = `Nilai Akhir: ${pct}%`;
+      const tip = document.getElementById('res-weakest-tip');
+      if (tip) tip.textContent = weakest ? `Saran fokus: Perdalam bagian "${weakest}" (${weakPct}%). Soal & urutan jawaban otomatis diacak ulang di sesi berikutnya.` : '';
+    } catch (e) { console.error('V32 result polish error', e); }
+  };
+
+  // Save Result as crisp PNG Image via Canvas + AndroidBridge.saveImageBase64()
+  document.getElementById('btn-save-result-img')?.addEventListener('click', () => {
+    try {
+      const r = window.__lastExamResult;
+      if (!r) { toast('Belum ada hasil ujian untuk disimpan.'); return; }
+      const cv = document.createElement('canvas');
+      cv.width = 900; cv.height = 1120;
+      const ctx = cv.getContext('2d');
+      // Midnight-sakura background
+      const grad = ctx.createLinearGradient(0, 0, 900, 1120);
+      grad.addColorStop(0, '#060d1c'); grad.addColorStop(0.6, '#141a35'); grad.addColorStop(1, '#281228');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 900, 1120);
+      // Card border
+      ctx.strokeStyle = 'rgba(244,114,182,0.55)'; ctx.lineWidth = 4;
+      ctx.strokeRect(36, 36, 828, 1048);
+      // Title
+      ctx.fillStyle = '#f472b6'; ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('WELCOME JAPANESE • HASIL UJIAN CBT', 76, 110);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 54px sans-serif';
+      ctx.fillText(`${r.track} — ${r.pct}%`, 76, 190);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '26px sans-serif';
+      ctx.fillText(`Benar: ${r.okTot} / ${r.total} soal   •   ${r.date}`, 76, 240);
+      ctx.fillStyle = '#fde68a'; ctx.font = 'bold 30px sans-serif';
+      const rankTxt = document.getElementById('res-rank-text')?.textContent || '';
+      ctx.fillText(rankTxt, 76, 300);
+      // Section breakdown bars
+      let y = 390;
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 24px sans-serif';
+      ctx.fillText('Rincian per Bagian:', 76, 355);
+      Object.entries(r.cats).forEach(([k, st]) => {
+        const p = Math.round((st.ok / st.tot) * 100);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 24px sans-serif';
+        ctx.fillText(`${k}`, 76, y);
+        ctx.fillStyle = '#94a3b8'; ctx.fillText(`${st.ok}/${st.tot} (${p}%)`, 650, y);
+        ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(76, y + 14, 748, 22);
+        ctx.fillStyle = p >= 80 ? '#2dd4bf' : (p >= 60 ? '#38bdf8' : '#fb7185');
+        ctx.fillRect(76, y + 14, Math.round(7.48 * p), 22);
+        y += 88;
+      });
+      // Footer
+      ctx.fillStyle = '#94a3b8'; ctx.font = '22px sans-serif';
+      ctx.fillText('Nama: ' + (state.name || 'Pejuang Jepang') + ' • ' + (state.uid || ''), 76, 1020);
+      ctx.fillStyle = '#f472b6'; ctx.fillText('Welcome Japanese • RakitWeb Studio', 76, 1056);
+
+      const dataUrl = cv.toDataURL('image/png');
+      const fname = `Hasil_${r.track}_${Date.now()}.png`;
+      if (window.AndroidBridge && typeof window.AndroidBridge.saveImageBase64 === 'function') {
+        const ok = window.AndroidBridge.saveImageBase64(dataUrl, fname);
+        toast(ok ? 'Hasil ujian tersimpan di Galeri (Pictures/WelcomeJapanese)!' : 'Gagal menyimpan gambar.');
+      } else {
+        const a = document.createElement('a'); a.href = dataUrl; a.download = fname; a.click();
+        toast('Hasil ujian diunduh sebagai gambar PNG!');
+      }
+    } catch (e) { toast('Gagal membuat gambar hasil.'); }
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  // Stop sakura petal animation loop completely if running
+  try {
+    state.petalsOn = false;
+    document.querySelectorAll('#petal-canvas, #petals, .petal, .sakura-layer').forEach((el) => el.remove());
+  } catch (e) {}
+
+  // Custom Welcome Japanese SVG Stickers (100% original lightweight vector art!)
+  const WJ_STICKERS = [
+    { id:'s_ganba', jp:'がんばって!', sub:'Semangat!', bg:'#2d1438', acc:'#f472b6' },
+    { id:'s_arigato', jp:'ありがとう!', sub:'Terima kasih!', bg:'#0f2c3f', acc:'#38bdf8' },
+    { id:'s_ohayo', jp:'おはよう!', sub:'Selamat pagi!', bg:'#2e2410', acc:'#fbbf24' },
+    { id:'s_sugoi', jp:'すごい!', sub:'Keren banget!', bg:'#0f2e2b', acc:'#2dd4bf' },
+    { id:'s_otsu', jp:'おつかれ!', sub:'Kerja bagus!', bg:'#1e1b4b', acc:'#a78bfa' },
+    { id:'s_fight', jp:'ファイト!', sub:'Ayo bisa!', bg:'#3b1523', acc:'#fb7185' },
+    { id:'s_yoroshiku', jp:'よろしく!', sub:'Mohon bantuannya', bg:'#132a3e', acc:'#60a5fa' },
+    { id:'s_iine', jp:'いいね!', sub:'Mantap!', bg:'#102a24', acc:'#34d399' }
+  ];
+
+  // Lightweight CSS-animated Vector GIF Mini-Cards (60fps GPU transform, 0KB external files!)
+  const WJ_GIFS = [
+    { id:'g_clap', jp:'パチパチ!', sub:'Tepuk tangan', cls:'wj-anim-pulse', bg:'#1d264f', acc:'#38bdf8' },
+    { id:'g_wave', jp:'またね〜!', sub:'Sampai jumpa', cls:'wj-anim-wave', bg:'#35193d', acc:'#f472b6' },
+    { id:'g_study', jp:'べんきょう中', sub:'Lagi belajar', cls:'wj-anim-float', bg:'#12322d', acc:'#2dd4bf' },
+    { id:'g_win', jp:'ごうかく!!', sub:'LULUS!', cls:'wj-anim-pulse', bg:'#33250e', acc:'#fbbf24' },
+    { id:'g_bow', jp:'おねがい!', sub:'Mohon ya', cls:'wj-anim-wave', bg:'#231d47', acc:'#a78bfa' },
+    { id:'g_fire', jp:'もえるぞ!', sub:'Gas terus!', cls:'wj-anim-float', bg:'#3b1620', acc:'#fb7185' }
+  ];
+
+  function renderStickerSvg(item, animated) {
+    return `<div class="rounded-2xl p-2.5 border text-center select-none ${animated ? item.cls : ''}" style="background:${item.bg};border-color:${item.acc}66;">
+      <svg width="26" height="26" viewBox="0 0 24 24" class="mx-auto mb-1" fill="none" stroke="${item.acc}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><circle cx="9" cy="10" r="1.1" fill="${item.acc}" stroke="none"/><circle cx="15" cy="10" r="1.1" fill="${item.acc}" stroke="none"/></svg>
+      <div class="text-xs font-extrabold text-white leading-tight">${item.jp}</div>
+      <div class="text-[9px] mt-0.5" style="color:${item.acc};">${item.sub}</div>
+    </div>`;
+  }
+
+  // Populate custom drawer panels
+  const ePanel = document.getElementById('cm-panel-emoji');
+  const sPanel = document.getElementById('cm-panel-sticker');
+  const gPanel = document.getElementById('cm-panel-gif');
+  const EMOJIS = ['😀','😄','😁','😅','😂','😊','😍','🤩','🥳','😎','🤔','🥺','🙏','👍','👏','🔥','✨','💯','🌸','🇯🇵','🇮🇩','📚','📝','🎯','💪','🍵','🍜','🍙'];
+
+  function sendRichMessage(txt, stickerObj, gifObj) {
+    if (typeof activeChatPeer === 'undefined' || !activeChatPeer) {
+      if (typeof toast === 'function') toast('Pilih kontak teman dulu untuk mengirim.');
+      return;
+    }
+    if (!state.chats) state.chats = {};
+    if (!Array.isArray(state.chats[activeChatPeer.id])) state.chats[activeChatPeer.id] = [];
+    const entry = { me: true, txt: txt || '', ts: Date.now() };
+    if (stickerObj) entry.sticker = stickerObj;
+    if (gifObj) entry.gif = gifObj;
+    state.chats[activeChatPeer.id].push(entry);
+    if (typeof saveState === 'function') saveState();
+    renderWAChat();
+    document.getElementById('chat-media-drawer')?.classList.add('hidden');
+  }
+
+  if (ePanel) {
+    ePanel.innerHTML = EMOJIS.map((em) => `<button type="button" class="cm-em-btn py-1.5 rounded-xl hover:bg-white/10 active:scale-95">${em}</button>`).join('');
+    ePanel.querySelectorAll('.cm-em-btn').forEach((b) => b.addEventListener('click', () => {
+      const inp = document.getElementById('chat-input');
+      if (inp) { inp.value += b.textContent; inp.focus(); }
+    }));
+  }
+  if (sPanel) {
+    sPanel.innerHTML = WJ_STICKERS.map((s) => `<button type="button" data-sid="${s.id}" class="cm-st-btn text-left active:scale-95 transition">${renderStickerSvg(s, false)}</button>`).join('');
+    sPanel.querySelectorAll('.cm-st-btn').forEach((b) => b.addEventListener('click', () => {
+      const st = WJ_STICKERS.find((x) => x.id === b.dataset.sid);
+      if (st) sendRichMessage(st.jp, st, null);
+    }));
+  }
+  if (gPanel) {
+    gPanel.innerHTML = WJ_GIFS.map((g) => `<button type="button" data-gid="${g.id}" class="cm-gf-btn text-left active:scale-95 transition">${renderStickerSvg(g, true)}</button>`).join('');
+    gPanel.querySelectorAll('.cm-gf-btn').forEach((b) => b.addEventListener('click', () => {
+      const gf = WJ_GIFS.find((x) => x.id === b.dataset.gid);
+      if (gf) sendRichMessage(gf.jp, null, gf);
+    }));
+  }
+
+  // Toggle drawer & switch tabs
+  document.getElementById('btn-chat-media-toggle')?.addEventListener('click', () => {
+    document.getElementById('chat-media-drawer')?.classList.toggle('hidden');
+  });
+  document.querySelectorAll('.cm-tab').forEach((t) => {
+    t.addEventListener('click', () => {
+      const tab = t.dataset.cmt;
+      document.querySelectorAll('.cm-tab').forEach((x) => {
+        x.className = x.dataset.cmt === tab
+          ? 'cm-tab flex-1 py-1.5 rounded-xl bg-sky-400 text-slate-950 font-extrabold'
+          : 'cm-tab flex-1 py-1.5 rounded-xl bg-white/10 text-slate-200 font-bold';
+      });
+      ePanel?.classList.toggle('hidden', tab !== 'emoji');
+      sPanel?.classList.toggle('hidden', tab !== 'sticker');
+      gPanel?.classList.toggle('hidden', tab !== 'gif');
+    });
+  });
+
+  // WA-style chat bubble renderer with timestamps + custom sticker/GIF rendering
+  function renderWAChat() {
+    const box = document.getElementById('chat-messages');
+    if (!box || typeof activeChatPeer === 'undefined' || !activeChatPeer) return;
+    const msgs = (state.chats && Array.isArray(state.chats[activeChatPeer.id])) ? state.chats[activeChatPeer.id] : [];
+    if (!msgs.length) {
+      box.innerHTML = '<div class="text-center text-[11px] text-slate-400 py-8">Belum ada pesan. Sapa dengan Stiker WJ atau GIF Animasi!</div>';
+      return;
+    }
+    box.innerHTML = msgs.map((m) => {
+      const d = new Date(m.ts || Date.now());
+      const hm = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+      const isMe = !!m.me;
+      let inner = '';
+      if (m.sticker) inner = `<div class="w-36">${renderStickerSvg(m.sticker, false)}</div>`;
+      else if (m.gif) inner = `<div class="w-36">${renderStickerSvg(m.gif, true)}</div>`;
+      else inner = `<div class="px-3 py-2 rounded-2xl text-xs leading-relaxed ${isMe ? 'bg-gradient-to-br from-teal-500/85 to-sky-500/85 text-white rounded-br-md' : 'bg-[#152442] text-slate-100 border border-white/10 rounded-bl-md'}">${String(m.txt || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`;
+      return `<div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+        <div class="max-w-[78%] space-y-0.5">
+          ${inner}
+          <div class="text-[9px] text-slate-400 px-1 ${isMe ? 'text-right' : 'text-left'}">${hm}${isMe ? ' ✓✓' : ''}</div>
+        </div>
+      </div>`;
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  }
+  const _origRC = window.renderChat;
+  window.renderChat = function() {
+    if (typeof _origRC === 'function') _origRC();
+    renderWAChat();
+  };
+})();
+</script>
+
+
+<script>
+(function(){
+  const OFFICIAL_CONTACT = {
+    id: 'WJ-OFFICIAL',
+    name: 'Welcome Japanese Official',
+    official: true,
+    verified: true,
+    presence: 'Akun Resmi • Info Event & Update'
+  };
+
+  // Auto-ensure official app contact exists in EVERY user's contact list with welcome event message
+  function ensureOfficialContact() {
+    if (typeof state !== 'object' || !state) return;
+    if (!Array.isArray(state.friends)) state.friends = [];
+    if (!state.friends.some((f) => f.id === 'WJ-OFFICIAL')) {
+      state.friends.unshift({ ...OFFICIAL_CONTACT });
+    }
+    if (!state.chats || typeof state.chats !== 'object') state.chats = {};
+    if (!Array.isArray(state.chats['WJ-OFFICIAL']) || !state.chats['WJ-OFFICIAL'].length) {
+      state.chats['WJ-OFFICIAL'] = [
+        {
+          me: false,
+          txt: 'Selamat datang di Welcome Japanese! Akun resmi ini akan mengirim info event, update fitur, jadwal latihan, dan pengumuman ke semua pengguna.',
+          ts: Date.now()
+        }
+      ];
+    }
+    if (typeof saveState === 'function') saveState();
+  }
+  ensureOfficialContact();
+
+  // Replace fake static "Online" label with honest per-account status
+  function updateChatPresenceUI(peer) {
+    const badge = document.getElementById('chat-streak-badge');
+    const onlineSpan = badge?.parentElement?.querySelector('span');
+    if (!onlineSpan || !peer) return;
+    if (peer.id === 'WJ-OFFICIAL') {
+      onlineSpan.textContent = 'Akun Resmi • Event';
+      onlineSpan.className = 'text-sky-300 font-bold';
+    } else if (window.__WJ_SERVER_CONNECTED && peer.online) {
+      onlineSpan.textContent = 'Online';
+      onlineSpan.className = 'text-teal-300 font-bold';
+    } else {
+      onlineSpan.textContent = 'Offline • Sync Server';
+      onlineSpan.className = 'text-slate-400';
+    }
+  }
+
+  // Strictly block inventing fake IDs! Only allow server-verified IDs (or WJ-OFFICIAL).
+  const addBtn = document.getElementById('btn-add-friend');
+  if (addBtn) {
+    addBtn.addEventListener('click', (ev) => {
+      ev.stopImmediatePropagation();
+      const inp = document.getElementById('inp-search-friend');
+      const raw = (inp?.value || '').trim().toUpperCase();
+      if (!raw) { toast('Masukkan ID akun (format WJ-XXXXXX).'); return; }
+      if (raw === 'WJ-OFFICIAL') {
+        ensureOfficialContact();
+        if (typeof renderFriends === 'function') renderFriends();
+        toast('Kontak resmi Welcome Japanese sudah aktif!');
+        if (inp) inp.value = '';
+        return;
+      }
+      if (!/^WJ-\d{6}$/.test(raw)) {
+        toast('Format ID tidak valid. Gunakan format WJ-XXXXXX.');
+        return;
+      }
+      // Server check hook (will query Firebase/REST API when connected)
+      if (!window.__WJ_SERVER_CONNECTED) {
+        toast(`ID ${raw} belum bisa diverifikasi: server chat real-time belum terhubung.`);
+        return;
+      }
+    }, true);
+  }
+
+  // Hook open/renderChat so presence label updates accurately
+  const _origRenderChat34 = window.renderChat;
+  window.renderChat = function() {
+    if (typeof _origRenderChat34 === 'function') _origRenderChat34();
+    if (typeof activeChatPeer !== 'undefined' && activeChatPeer) {
+      updateChatPresenceUI(activeChatPeer);
+    }
+  };
+  const _origRenderFriends34 = window.renderFriends;
+  window.renderFriends = function() {
+    ensureOfficialContact();
+    if (typeof _origRenderFriends34 === 'function') _origRenderFriends34();
+  };
+})();
+</script>
+
+
+<script>
+(function(){
+  const hasFB = !!(window.AndroidBridge && typeof window.AndroidBridge.fbSyncUser === 'function');
+  window.__WJ_SERVER_CONNECTED = hasFB;
+
+  function syncMyProfileToFirebase() {
+    if (!hasFB || typeof state !== 'object' || !state) return;
+    if (!state.uid) return;
+    window.AndroidBridge.fbSyncUser(
+      String(state.uid),
+      String(state.name || 'Pejuang Jepang'),
+      String(state.authEmail || ''),
+      Number(state.xp || 0),
+      Number(state.streak || 0),
+      String(state.country || 'ID')
+    );
+  }
+  setTimeout(syncMyProfileToFirebase, 1200);
+  setInterval(syncMyProfileToFirebase, 60000);
+
+  // Real Firestore contact ID lookup callback (strict server validation!)
+  window.__onFirebaseUserLookup = function(jsonStr) {
+    try {
+      const res = JSON.parse(jsonStr);
+      if (!res || !res.found) {
+        toast(`ID ${res && res.id ? res.id : ''} tidak ditemukan di server!`);
+        return;
+      }
+      if (!Array.isArray(state.friends)) state.friends = [];
+      if (!state.friends.some((f) => f.id === res.id)) {
+        state.friends.push({
+          id: res.id,
+          name: res.name || res.id,
+          country: res.country || 'ID',
+          online: !!res.online
+        });
+      }
+      if (typeof saveState === 'function') saveState();
+      if (typeof renderFriends === 'function') renderFriends();
+      const inp = document.getElementById('inp-search-friend');
+      if (inp) inp.value = '';
+      toast(`Terhubung dengan ${res.name} (${res.id})!`);
+    } catch (e) {}
+  };
+
+  // Real Firestore chat updates
+  window.__onFirebaseChatUpdate = function(peerId, arrStr) {
+    try {
+      const msgs = JSON.parse(arrStr);
+      if (!Array.isArray(msgs)) return;
+      if (!state.chats) state.chats = {};
+      const prevLen = (state.chats[peerId] || []).length;
+      state.chats[peerId] = msgs;
+      if (typeof saveState === 'function') saveState();
+      if (msgs.length > prevLen) {
+        const last = msgs[msgs.length - 1];
+        if (last && !last.me && window.AndroidBridge && window.AndroidBridge.showMessageNotification) {
+          window.AndroidBridge.showMessageNotification(last.fromName || peerId, last.txt || 'Pesan baru');
+        }
+      }
+      if (typeof activeChatPeer !== 'undefined' && activeChatPeer && activeChatPeer.id === peerId) {
+        if (typeof renderChat === 'function') renderChat();
+      }
+    } catch (e) {}
+  };
+
+  // Real Firestore WJ-OFFICIAL event broadcasts
+  window.__onFirebaseOfficialEvents = function(arrStr) {
+    try {
+      const events = JSON.parse(arrStr);
+      if (!Array.isArray(events) || !events.length) return;
+      if (!state.chats) state.chats = {};
+      state.chats['WJ-OFFICIAL'] = events;
+      if (typeof saveState === 'function') saveState();
+      if (typeof activeChatPeer !== 'undefined' && activeChatPeer && activeChatPeer.id === 'WJ-OFFICIAL') {
+        if (typeof renderChat === 'function') renderChat();
+      }
+    } catch (e) {}
+  };
+
+  // Hook Add Friend button directly to real Firestore lookup when connected
+  if (hasFB) {
+    document.getElementById('btn-add-friend')?.addEventListener('click', (ev) => {
+      const inp = document.getElementById('inp-search-friend');
+      const raw = (inp?.value || '').trim().toUpperCase();
+      if (/^WJ-\d{6}$/.test(raw)) {
+        ev.stopImmediatePropagation();
+        toast('Mencari ID di server...');
+        window.AndroidBridge.fbLookupUserById(raw);
+      }
+    }, true);
+
+    // Push sent chat messages straight to Firestore
+    document.getElementById('btn-chat-send')?.addEventListener('click', () => {
+      setTimeout(() => {
+        if (typeof activeChatPeer === 'undefined' || !activeChatPeer || activeChatPeer.id === 'WJ-OFFICIAL') return;
+        const msgs = (state.chats && state.chats[activeChatPeer.id]) || [];
+        const last = msgs[msgs.length - 1];
+        if (last && last.me) {
+          window.AndroidBridge.fbSendChat(activeChatPeer.id, String(last.txt || ''), String(state.name || state.uid));
+        }
+      }, 60);
+    });
+  }
 })();
 </script>
 
