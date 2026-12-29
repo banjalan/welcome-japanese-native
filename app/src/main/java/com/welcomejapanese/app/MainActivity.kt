@@ -434,7 +434,7 @@ class MainActivity : ComponentActivity() {
         }
 
         @JavascriptInterface
-        fun appVersion(): String = "3.7.0-fastboot"
+        fun appVersion(): String = "3.8.0-fixed"
 
         @JavascriptInterface
         fun fbSyncUser(wjId: String, name: String, email: String, xp: Int, streak: Int, country: String) {

@@ -3257,8 +3257,8 @@
     document.getElementById('btn-prev').addEventListener('click', () => { if (exI > 0) { exI -= 1; renderQ(); } });
     document.getElementById('btn-flag').addEventListener('click', () => { exFlag[exQs[exI].id] = !exFlag[exQs[exI].id]; renderQ(); });
     document.getElementById('btn-next').addEventListener('click', () => { if (exI < exQs.length - 1) { exI += 1; renderQ(); } else finishExam(); });
-    document.getElementById('btn-retry-w').addEventListener('click', () => { if (exWrong.length) startExam(exWrong); });
-    document.getElementById('btn-copy-rep').addEventListener('click', () => {
+    document.getElementById('btn-retry-w')?.addEventListener('click', () => { if (exWrong.length) startExam(exWrong); });
+    document.getElementById('btn-copy-rep')?.addEventListener('click', () => {
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(exRep).catch(() => {});
       else { const t = document.createElement('textarea'); t.value = exRep; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(t); }
       toast('Ringkasan disalin!');
