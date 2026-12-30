@@ -114,7 +114,7 @@ class MainActivity : ComponentActivity() {
             }
             prevHandler?.uncaughtException(thread, throwable)
         }
-        if (crashFile.exists()) {
+        if (false && crashFile.exists()) { // v5.26: non-intrusive production mode (log saved to last_crash.txt)
             val crashLog = runCatching { crashFile.readText() }.getOrDefault("")
             if (crashLog.isNotBlank()) {
                 window.decorView.post {

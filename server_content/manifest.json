@@ -1,13 +1,15 @@
 {
-  "contentVersion": "5.2.0-20261230",
-  "updatedAt": "2026-12-29T22:04:55Z",
+  "contentVersion": "5.22.0-20261230",
+  "updatedAt": "2026-12-30T06:11:24Z",
   "banksUrl": "https://raw.githubusercontent.com/banjalan/welcome-japanese-native/main/server_content/extra_banks.json",
   "furiUrl": "https://raw.githubusercontent.com/banjalan/welcome-japanese-native/main/server_content/furi_dict.json",
   "stats": {
-    "kotobaExtra": 555,
+    "kotobaExtra": 622,
     "jft": 284,
     "ssw": 272,
     "jlpt": 278,
-    "furiEntries": 2064
-  }
+    "furiEntries": 2064,
+    "renshuExtra": 318
+  },
+  "renshuUrl": "https://raw.githubusercontent.com/banjalan/welcome-japanese-native/main/server_content/renshu_levels.json"
 }

@@ -1134,7 +1134,7 @@
         <button id="btn-renshu-back" type="button" class="px-3 py-1.5 rounded-xl glass-tile text-xs font-bold text-white">← Beranda</button>
         <div class="flex gap-1.5 items-center text-[11px] font-bold">
           <button id="btn-renshu-shuffle" type="button" class="px-2.5 py-1 rounded-xl glass-tile text-[11px] font-bold text-purple-200">🔀 Acak</button>
-          <span class="px-2.5 py-1 rounded-full bg-purple-400/20 text-purple-200 border border-purple-300/30 tabular-nums"><span id="renshu-done-cnt">0</span>/30</span>
+          <span class="px-2.5 py-1 rounded-full bg-purple-400/20 text-purple-200 border border-purple-300/30 tabular-nums"><span id="renshu-done-cnt">0</span>/<span id="renshu-total-cnt">30</span></span>
         </div>
       </div>
       <div class="glass rounded-3xl p-4 sm:p-5 space-y-2.5 border border-purple-300/20">
@@ -1155,6 +1155,17 @@
         <button type="button" data-rmode="type" class="rmode-btn py-2 px-2 rounded-xl text-[11px] font-semibold glass-tile text-slate-200">⌨️ Ketik</button>
         <button type="button" data-rmode="order" class="rmode-btn py-2 px-2 rounded-xl text-[11px] font-semibold glass-tile text-slate-200">🔀 Urutkan</button>
         <button type="button" data-rmode="draw" class="rmode-btn py-2 px-2 rounded-xl text-[11px] font-semibold glass-tile text-slate-200">✍️ Tulis</button>
+      </div>
+            <!-- Filter Level & Antrean Ulang Salah (SRS) -->
+      <div id="renshu-level-bar" class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+        <button type="button" data-rlvl="CAT" class="rlvl-btn shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-purple-400 text-slate-950">Kategori</button>
+        <button type="button" data-rlvl="Dasar" class="rlvl-btn shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold glass-tile text-slate-200">Dasar</button>
+        <button type="button" data-rlvl="N5" class="rlvl-btn shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold glass-tile text-slate-200">N5</button>
+        <button type="button" data-rlvl="N4" class="rlvl-btn shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold glass-tile text-slate-200">N4</button>
+        <button type="button" data-rlvl="N3" class="rlvl-btn shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold glass-tile text-slate-200">N3</button>
+        <button type="button" data-rlvl="N2" class="rlvl-btn shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold glass-tile text-slate-200">N2</button>
+        <button type="button" data-rlvl="N1" class="rlvl-btn shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold glass-tile text-slate-200">N1</button>
+        <button type="button" data-rlvl="SRS" class="rlvl-btn shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold glass-tile text-rose-200 border border-rose-300/30">🔁 Salah (<span id="renshu-srs-cnt">0</span>)</button>
       </div>
       <div id="renshu-list" class="space-y-3"></div>
       <div id="renshu-type-wrap" class="hidden space-y-3"></div>
@@ -1977,7 +1988,17 @@
         </div>
         <div>
           <div class="text-base font-extrabold text-white">Welcome Japanese</div>
-          <div id="about-ver-badge" class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-pink-400/15 border border-pink-300/30 text-[10px] font-bold text-pink-200">v4.8.0-settings • Build 30</div>
+          <div id="about-ver-badge" class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-pink-400/15 border border-pink-300/30 text-[10px] font-bold text-pink-200">v5.26.0-prod • Build 58</div>
+        </div>
+        <div id="wj-content-status-card" class="rounded-2xl p-3.5 bg-sky-500/10 border border-sky-300/25 text-left space-y-2 text-[11px]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-sky-200">📦 Konten Online &amp; Cache</span>
+            <span id="wj-content-ver-label" class="px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-100 text-[10px] font-bold tabular-nums">Bundel Lokal</span>
+          </div>
+          <div id="wj-content-status-label" class="text-slate-200 font-semibold">Memeriksa status penyimpanan offline...</div>
+          <div id="wj-content-stats-label" class="text-[10px] text-slate-300 tabular-nums">Kotoba • Furigana • Renshu Dasar→N1</div>
+          <button id="btn-refresh-content" type="button" class="w-full py-2.5 rounded-xl bg-sky-400/90 text-slate-950 text-xs font-extrabold hover:bg-sky-300 transition">🔄 Perbarui Konten Sekarang</button>
+          <div id="wj-prod-ready-note" class="text-[10px] text-teal-200/90 text-center pt-0.5">✓ Mode Produksi Aktif • Offline Cache &amp; SRS Siap</div>
         </div>
         <div class="rounded-2xl p-3.5 bg-white/5 border border-white/10 text-left space-y-2 text-[11px] text-slate-300">
           <div class="font-extrabold text-white text-[11.5px] mb-1">ℹ️ Informasi Versi Lengkap</div>
@@ -3926,94 +3947,180 @@
     document.getElementById('toggle-furi').addEventListener('click', () => { state.furi = !state.furi; saveState(); applyFuri(); });
     document.getElementById('btn-reset').addEventListener('click', () => { document.getElementById('reset-confirm-box').classList.remove('hidden'); });
     document.querySelectorAll('[data-fnav]').forEach((b) => b.addEventListener('click', () => nav(b.dataset.fnav)));
-    const RENSHU_TREE = [
-      {
-        id: 'Kana Dasar', icon: 'あ', title: 'Hiragana & Katakana Dasar', desc: 'Vokal, deret K, dakuten & kata serapan',
-        subs: [
-          { id: 'all', title: 'Semua Latihan Kana Dasar', desc: '6 soal wajib untuk pemula dari nol' }
-        ]
-      },
-      {
-        id: 'Partikel', icon: '🎯', title: 'Partikel Inti (助詞)', desc: 'は / が / を / に / で / の / から / と',
-        subs: [
-          { id: 'all', title: 'Semua Latihan Partikel', desc: '8 soal inti penempatan partikel N5–N3' }
-        ]
-      },
-      {
-        id: 'Konjugasi', icon: '🔄', title: 'Konjugasi Kata Kerja (活用)', desc: 'Bentuk ます, て, た, ない & ajakan',
-        subs: [
-          { id: 'all', title: 'Semua Latihan Konjugasi', desc: '8 soal perubahan kata kerja wajib' }
-        ]
-      },
-      {
-        id: 'Pola A2', icon: '🧩', title: 'Pola Kalimat N5–N3 (文型)', desc: 'Izin, larangan, pengalaman & kerja',
-        subs: [
-          { id: 'all', title: 'Semua Latihan Pola Kalimat', desc: '8 soal pola kalimat harian & profesional' }
-        ]
+    // === Renshu v5.23: Level Dasar->N1 + Online Merge + SRS Ulang Salah ===
+    const RENSHU_SRS_KEY = 'wj_renshu_srs_v1';
+    const RENSHU_SRS_INTERVALS = [1, 3, 7, 14]; // hari
+    let renshuSrs = {};
+    try { renshuSrs = JSON.parse(localStorage.getItem(RENSHU_SRS_KEY) || '{}') || {}; } catch (_) { renshuSrs = {}; }
+    function saveRenshuSrs() {
+      try { localStorage.setItem(RENSHU_SRS_KEY, JSON.stringify(renshuSrs)); } catch (_) {}
+    }
+    function inferRenshuLevel(cat) {
+      const c = String(cat || '');
+      if (c.includes('N1')) return 'N1';
+      if (c.includes('N2')) return 'N2';
+      if (c.includes('N3')) return 'N3';
+      if (c.includes('N4')) return 'N4';
+      if (c.includes('N5')) return 'N5';
+      if (c.includes('Partikel')) return 'N5';
+      if (c.includes('Konjugasi') || c.includes('Pola')) return 'N4';
+      return 'Dasar';
+    }
+    function normalizeRenshuItem(x) {
+      if (!x) return null;
+      const id = String(x.id || '').trim();
+      const q = String(x.q || x.prompt || '').trim();
+      const opts = Array.isArray(x.opts) ? x.opts : (Array.isArray(x.options) ? x.options : []);
+      if (!id || !q || opts.length < 2) return null;
+      const cat = String(x.cat || 'Latihan Level').trim();
+      const level = String(x.level || inferRenshuLevel(cat)).trim();
+      const ans = Number.isFinite(Number(x.ans)) ? Number(x.ans) : (Number.isFinite(Number(x.answer)) ? Number(x.answer) : 0);
+      const ex = String(x.ex || x.exp || '').trim();
+      const hideFuri = !!x.hideFuri || /baca kanji|hiragana|katakana/i.test(cat + ' ' + q);
+      return { id, level, cat, q, opts, ans, ex, hideFuri };
+    }
+    // Tag item bawaan dengan level default
+    RENSHU_BANK.forEach((r) => {
+      if (!r.level) r.level = inferRenshuLevel(r.cat);
+      if (typeof r.hideFuri !== 'boolean') r.hideFuri = /hiragana|katakana|baca kanji/i.test((r.cat || '') + ' ' + (r.q || ''));
+    });
+    function mergeRenshuLevels(data) {
+      const arr = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : []);
+      if (!arr.length) return 0;
+      const seen = new Set(RENSHU_BANK.map((r) => r && r.id));
+      let added = 0;
+      arr.forEach((raw) => {
+        const norm = normalizeRenshuItem(raw);
+        if (norm && !seen.has(norm.id)) {
+          seen.add(norm.id);
+          RENSHU_BANK.push(norm);
+          added++;
+        }
+      });
+      if (added > 0) {
+        renshuOrder = null;
+        if (typeof renderRenshu === 'function') { try { renderRenshu(); } catch (_) {} }
       }
+      return added;
+    }
+    window.WJ_MERGE_RENSHU_LEVELS = mergeRenshuLevels;
+    if (window.WJ_RENSHU_LEVELS) mergeRenshuLevels(window.WJ_RENSHU_LEVELS);
+
+    function getRenshuSrsDueIds() {
+      const now = Date.now();
+      return Object.keys(renshuSrs).filter((id) => {
+        const rec = renshuSrs[id];
+        return rec && Number(rec.dueAt || 0) <= now && Number(rec.wrong || 0) > 0;
+      });
+    }
+    function recordRenshuResult(id, isRight) {
+      const now = Date.now();
+      const cur = renshuSrs[id] || { box: 0, wrong: 0, right: 0, dueAt: now };
+      if (isRight) {
+        cur.right = (cur.right || 0) + 1;
+        cur.box = Math.min((cur.box || 0) + 1, RENSHU_SRS_INTERVALS.length);
+        const days = RENSHU_SRS_INTERVALS[Math.min(cur.box - 1, RENSHU_SRS_INTERVALS.length - 1)];
+        cur.dueAt = now + days * 86400000;
+        if (cur.box >= 1) cur.wrong = 0;
+      } else {
+        cur.wrong = (cur.wrong || 0) + 1;
+        cur.box = 0;
+        cur.dueAt = now;
+      }
+      renshuSrs[id] = cur;
+      saveRenshuSrs();
+    }
+
+    const RENSHU_TREE = [
+      { id: 'Kana Dasar', icon: 'あ', title: 'Kana Dasar (Pemula)', desc: 'Pengenalan awal huruf & bunyi dasar Jepang', subs: [{ id: 'all', title: 'Mulai Latihan Kana Dasar', desc: 'Latihan cepat huruf dasar pemula' }] },
+      { id: 'Hiragana Dasar', icon: 'あ', title: 'Hiragana Dasar (46 Huruf)', desc: 'Tebak bacaan lengkap tabel gojūon Hiragana', subs: [{ id: 'all', title: 'Semua Huruf Hiragana', desc: 'Tanpa furigana agar hafalan tajam' }] },
+      { id: 'Katakana Dasar', icon: 'ア', title: 'Katakana Dasar (46 Huruf)', desc: 'Tebak bacaan lengkap huruf Katakana', subs: [{ id: 'all', title: 'Semua Huruf Katakana', desc: 'Wajib untuk kata serapan & SSW' }] },
+      { id: 'Dasar Kana', icon: '🔤', title: 'Drill Kana Campur', desc: 'Latihan campuran Hiragana & Katakana', subs: [{ id: 'all', title: 'Mulai Drill Kana', desc: 'Pemantapan bacaan cepat' }] },
+      { id: 'Partikel', icon: '🎯', title: 'Partikel Inti (助詞)', desc: 'は / が / を / に / で / の / から / と', subs: [{ id: 'all', title: 'Semua Latihan Partikel', desc: 'Penempatan partikel N5–N3' }] },
+      { id: 'Konjugasi', icon: '🔄', title: 'Konjugasi Kata Kerja (活用)', desc: 'Bentuk ます, て, た, ない & ajakan', subs: [{ id: 'all', title: 'Semua Latihan Konjugasi', desc: 'Perubahan kata kerja wajib' }] },
+      { id: 'Pola A2', icon: '🧩', title: 'Pola Kalimat N5–N3 (文型)', desc: 'Izin, larangan, pengalaman & kerja', subs: [{ id: 'all', title: 'Semua Latihan Pola Kalimat', desc: 'Pola kalimat harian & profesional' }] },
+      { id: 'JLPT N5', icon: '🟢', title: 'JLPT N5 • Kosakata & Arti', desc: 'Kosakata dasar sehari-hari level N5', subs: [{ id: 'all', title: 'Latihan Arti JLPT N5', desc: 'Fokus makna kata & penggunaan dasar' }] },
+      { id: 'JLPT N5 • Baca Kanji', icon: '🈷️', title: 'JLPT N5 • Baca Kanji', desc: 'Tebak cara baca kanji N5 (tanpa furigana)', subs: [{ id: 'all', title: 'Latihan Baca Kanji N5', desc: 'Furigana disembunyikan sampai terjawab' }] },
+      { id: 'JLPT N4', icon: '🔵', title: 'JLPT N4 • Kosakata & Arti', desc: 'Kosakata transisi percakapan & kerja N4', subs: [{ id: 'all', title: 'Latihan Arti JLPT N4', desc: 'Target kelulusan JFT-Basic & N4' }] },
+      { id: 'JLPT N4 • Baca Kanji', icon: '📖', title: 'JLPT N4 • Baca Kanji', desc: 'Tebak cara baca kanji N4 (tanpa furigana)', subs: [{ id: 'all', title: 'Latihan Baca Kanji N4', desc: 'Furigana disembunyikan sampai terjawab' }] },
+      { id: 'JLPT N3', icon: '🟣', title: 'JLPT N3 • Kosakata & Arti', desc: 'Kosakata menengah berita & kantor N3', subs: [{ id: 'all', title: 'Latihan Arti JLPT N3', desc: 'Jembatan ke bahasa Jepang natural' }] },
+      { id: 'JLPT N3 • Baca Kanji', icon: '🈶', title: 'JLPT N3 • Baca Kanji', desc: 'Tebak cara baca kanji N3 (tanpa furigana)', subs: [{ id: 'all', title: 'Latihan Baca Kanji N3', desc: 'Furigana muncul di penjelasan' }] },
+      { id: 'JLPT N2', icon: '🟠', title: 'JLPT N2 • Kosakata & Arti', desc: 'Kosakata formal bisnis & artikel N2', subs: [{ id: 'all', title: 'Latihan Arti JLPT N2', desc: 'Persiapan kerja profesional Jepang' }] },
+      { id: 'JLPT N2 • Baca Kanji', icon: '🈲', title: 'JLPT N2 • Baca Kanji', desc: 'Tebak cara baca kanji N2 (tanpa furigana)', subs: [{ id: 'all', title: 'Latihan Baca Kanji N2', desc: 'Uji ketajaman kanji tingkat lanjut' }] },
+      { id: 'JLPT N1', icon: '🔴', title: 'JLPT N1 • Kosakata & Arti', desc: 'Kosakata abstrak, akademik & resmi N1', subs: [{ id: 'all', title: 'Latihan Arti JLPT N1', desc: 'Target puncak penguasaan JLPT' }] },
+      { id: 'JLPT N1 • Baca Kanji', icon: '🏆', title: 'JLPT N1 • Baca Kanji', desc: 'Tebak cara baca kanji N1 (tanpa furigana)', subs: [{ id: 'all', title: 'Latihan Baca Kanji N1', desc: 'Tantangan kanji tingkat tertinggi' }] }
     ];
     let renshuCat = null, renshuSub = null;
     let renshuTab = 'all';
+    let renshuLevelFilter = 'CAT';
     let renshuOrder = null;
+    let renshuPageLimit = 20;
+
+    function updateRenshuLevelBar() {
+      const dueCnt = getRenshuSrsDueIds().length;
+      const srsEl = document.getElementById('renshu-srs-cnt');
+      if (srsEl) srsEl.textContent = String(dueCnt);
+      document.querySelectorAll('.rlvl-btn').forEach((btn) => {
+        const active = btn.dataset.rlvl === renshuLevelFilter;
+        if (btn.dataset.rlvl === 'SRS') {
+          btn.className = active
+            ? 'rlvl-btn shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-rose-400 text-slate-950'
+            : 'rlvl-btn shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold glass-tile text-rose-200 border border-rose-300/30';
+        } else {
+          btn.className = active
+            ? 'rlvl-btn shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-purple-400 text-slate-950'
+            : 'rlvl-btn shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold glass-tile text-slate-200';
+        }
+      });
+    }
+    document.querySelectorAll('.rlvl-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        renshuLevelFilter = btn.dataset.rlvl || 'CAT';
+        renshuCat = null;
+        renshuSub = null;
+        renshuPageLimit = 20;
+        renderRenshu();
+      });
+    });
+
     document.getElementById('btn-renshu-back').addEventListener('click', () => {
-      if (renshuSub) { renshuSub = null; renderRenshu(); }
-      else if (renshuCat) { renshuCat = null; renderRenshu(); }
+      if (renshuLevelFilter !== 'CAT') { renshuLevelFilter = 'CAT'; renshuPageLimit = 20; renderRenshu(); }
+      else if (renshuSub) { renshuSub = null; renshuPageLimit = 20; renderRenshu(); }
+      else if (renshuCat) { renshuCat = null; renshuPageLimit = 20; renderRenshu(); }
       else nav('home');
     });
-    function renderRenshu() {
-      const w = document.getElementById('renshu-list'); if (!w) return;
-      w.innerHTML = '';
-      if (!Array.isArray(state.doneRenshu)) state.doneRenshu = [];
-      document.getElementById('renshu-done-cnt').textContent = String(state.doneRenshu.length);
-      const rPct = Math.round((state.doneRenshu.length / RENSHU_BANK.length) * 100);
-      document.getElementById('renshu-prog-pct').textContent = `${rPct}%`;
-      document.getElementById('renshu-prog-bar').style.width = `${rPct}%`;
-      const bc = document.getElementById('renshu-breadcrumb');
-      const hd = document.getElementById('renshu-heading');
-      const bk = document.getElementById('btn-renshu-back');
-      if (!renshuCat) {
-        bk.textContent = '← Beranda';
-        bc.textContent = 'Renshu • Pilih Kategori Utama';
-        hd.textContent = 'Kategori Tata Bahasa & Pola';
-        RENSHU_TREE.forEach((cat) => {
-          const total = RENSHU_BANK.filter((r) => r.cat === cat.id).length;
-          const done = RENSHU_BANK.filter((r) => r.cat === cat.id && state.doneRenshu.includes(r.id)).length;
-          const card = document.createElement('button'); card.type = 'button';
-          card.className = 'w-full glass rounded-3xl p-4 sm:p-5 text-left flex items-center gap-3.5 hover:bg-white/10 transition border border-white/15';
-          card.innerHTML = `<div class="w-12 h-12 rounded-2xl bg-purple-500/20 flex items-center justify-center text-2xl shrink-0">${cat.icon}</div>
-            <div class="min-w-0 flex-1"><div class="text-sm sm:text-base font-extrabold text-white">${cat.title}</div><div class="text-[11px] text-slate-300 mt-0.5">${cat.desc}</div><div class="text-[10px] font-bold text-teal-300 mt-1 tabular-nums">Progres: ${done}/${total} soal</div></div>
-            <span class="text-purple-300 font-bold text-lg">›</span>`;
-          card.addEventListener('click', () => { renshuCat = cat.id; renderRenshu(); });
-          w.appendChild(card);
-        });
+
+    function renderRenshuItems(w, items) {
+      if (!items.length) {
+        const empty = document.createElement('div');
+        empty.className = 'glass rounded-3xl p-6 text-center space-y-2 border border-white/10';
+        empty.innerHTML = renshuLevelFilter === 'SRS'
+          ? '<div class="text-2xl">🎉</div><div class="text-sm font-extrabold text-white">Antrean Ulang Salah Kosong!</div><div class="text-xs text-slate-300">Semua soal yang pernah salah sudah beres. Lanjut pilih level Dasar–N1 untuk tantangan baru.</div>'
+          : '<div class="text-sm font-bold text-slate-200">Belum ada soal pada filter ini.</div>';
+        w.appendChild(empty);
         return;
       }
-      const catObj = RENSHU_TREE.find((c) => c.id === renshuCat) || RENSHU_TREE[0];
-      if (!renshuSub) {
-        bk.textContent = '← Kategori';
-        bc.textContent = `Renshu › ${catObj.title}`;
-        hd.textContent = 'Pilih Paket Latihan';
-        catObj.subs.forEach((sub) => {
-          const btn = document.createElement('button'); btn.type = 'button';
-          btn.className = 'w-full glass rounded-2xl p-4 text-left flex items-center justify-between gap-3 hover:bg-white/10 transition border border-purple-300/25';
-          btn.innerHTML = `<div><div class="text-sm font-bold text-white">${sub.title}</div><div class="text-[11px] text-slate-300 mt-0.5">${sub.desc}</div></div><span class="px-3 py-1 rounded-xl bg-purple-400 text-slate-950 text-xs font-extrabold shrink-0">Mulai →</span>`;
-          btn.addEventListener('click', () => { renshuSub = sub.id; renshuTab = catObj.id; renderRenshu(); });
-          w.appendChild(btn);
-        });
-        return;
-      }
-      bk.textContent = '← Paket';
-      bc.textContent = `Renshu › ${catObj.title} › Latihan`;
-      hd.textContent = catObj.title;
-      const baseR = renshuOrder || RENSHU_BANK;
-      const items = baseR.filter((r) => r.cat === renshuCat);
-      items.forEach((r) => {
+      const slice = items.slice(0, renshuPageLimit);
+      slice.forEach((r) => {
         const done = state.doneRenshu.includes(r.id);
+        const srsRec = renshuSrs[r.id];
+        const isWrongDue = srsRec && Number(srsRec.wrong || 0) > 0 && Number(srsRec.dueAt || 0) <= Date.now();
+        const noFuriAttr = r.hideFuri ? ' data-no-furi="1"' : '';
+        const noFuriCls = r.hideFuri ? ' wj-no-furi' : '';
         const card = document.createElement('div');
-        card.className = `glass rounded-2xl p-4 space-y-2.5 border ${done ? 'border-teal-400/35' : 'border-white/10'}`;
-        card.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-200">${r.cat}</span><span class="text-[10px] font-bold ${done ? 'text-teal-300' : 'text-slate-400'}">${done ? '✓ Selesai' : '+5 XP'}</span></div>
-          <div class="flex items-start justify-between gap-2"><div class="jp-text font-bold text-white text-sm sm:text-base">${r.q}</div><button type="button" class="r-tts w-8 h-8 rounded-lg glass-tile text-xs text-sky-200 shrink-0">🔊</button></div>
-          <div class="grid grid-cols-2 gap-1.5">${r.opts.map((o, idx) => `<button type="button" data-idx="${idx}" class="ropt py-2 px-3 rounded-xl glass-tile text-xs font-semibold text-white text-left jp-text">${o}</button>`).join('')}</div>
+        card.className = `glass rounded-2xl p-4 space-y-2.5 border ${isWrongDue ? 'border-rose-400/45' : (done ? 'border-teal-400/35' : 'border-white/10')}`;
+        card.innerHTML = `<div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-200">${r.level || inferRenshuLevel(r.cat)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/10 text-slate-200">${r.cat}</span>
+            </div>
+            <span class="text-[10px] font-bold ${isWrongDue ? 'text-rose-300' : (done ? 'text-teal-300' : 'text-slate-400')}">${isWrongDue ? '🔁 Perlu Ulang' : (done ? '✓ Selesai' : '+5 XP')}</span>
+          </div>
+          <div class="flex items-start justify-between gap-2">
+            <div class="jp-text font-bold text-white text-sm sm:text-base${noFuriCls}"${noFuriAttr}>${r.q}</div>
+            <button type="button" class="r-tts w-8 h-8 rounded-lg glass-tile text-xs text-sky-200 shrink-0">🔊</button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">${r.opts.map((o, idx) => `<button type="button" data-idx="${idx}" class="ropt py-2.5 px-3 rounded-xl glass-tile text-xs font-semibold text-white text-left jp-text min-h-[44px]${noFuriCls}"${noFuriAttr}>${o}</button>`).join('')}</div>
           <div class="rexp hidden text-[11px] text-teal-200 bg-teal-500/15 border border-teal-300/25 rounded-xl px-3 py-2">💡 ${r.ex}</div>`;
         w.appendChild(card);
         card.querySelector('.r-tts').addEventListener('click', () => {
@@ -4024,17 +4131,106 @@
           const idx = Number(b.dataset.idx);
           card.querySelector('.rexp').classList.remove('hidden');
           if (idx === r.ans) {
-            b.className = 'ropt py-2 px-3 rounded-xl bg-teal-400 text-slate-950 text-xs font-extrabold text-left jp-text';
-            if (!state.doneRenshu.includes(r.id)) { state.doneRenshu.push(r.id); state.totalAnswered = (state.totalAnswered || 0) + 1; addXP(5, 'Renshu benar!'); document.getElementById('renshu-done-cnt').textContent = String(state.doneRenshu.length); }
-            else toast('Benar!');
+            b.className = `ropt py-2.5 px-3 rounded-xl bg-teal-400 text-slate-950 text-xs font-extrabold text-left jp-text min-h-[44px]${noFuriCls}`;
+            recordRenshuResult(r.id, true);
+            if (!state.doneRenshu.includes(r.id)) {
+              state.doneRenshu.push(r.id);
+              state.totalAnswered = (state.totalAnswered || 0) + 1;
+              addXP(5, 'Renshu benar!');
+            } else {
+              toast('Benar! Jadwal ulang diperpanjang.');
+            }
+            const totalEl = document.getElementById('renshu-total-cnt');
+            if (totalEl) totalEl.textContent = String(RENSHU_BANK.length);
+            document.getElementById('renshu-done-cnt').textContent = String(state.doneRenshu.length);
+            const rPct = RENSHU_BANK.length ? Math.round((state.doneRenshu.length / RENSHU_BANK.length) * 100) : 0;
+            document.getElementById('renshu-prog-pct').textContent = `${rPct}%`;
+            document.getElementById('renshu-prog-bar').style.width = `${rPct}%`;
+            updateRenshuLevelBar();
           } else {
-            b.className = 'ropt py-2 px-3 rounded-xl bg-rose-500/40 border border-rose-300 text-white text-xs font-bold text-left jp-text';
-            toast('Kurang tepat, cek penjelasan di bawah!');
+            b.className = `ropt py-2.5 px-3 rounded-xl bg-rose-500/40 border border-rose-300 text-white text-xs font-bold text-left jp-text min-h-[44px]${noFuriCls}`;
+            recordRenshuResult(r.id, false);
+            updateRenshuLevelBar();
+            toast('Masuk antrean Ulang Salah — cek penjelasan di bawah!');
           }
         }));
       });
+      if (items.length > renshuPageLimit) {
+        const moreBtn = document.createElement('button');
+        moreBtn.type = 'button';
+        const rem = items.length - renshuPageLimit;
+        moreBtn.className = 'w-full py-3 rounded-2xl glass-tile border border-purple-300/35 text-xs font-extrabold text-purple-200 hover:bg-white/10 transition';
+        moreBtn.textContent = `Muat ${Math.min(20, rem)} Soal Lagi (sisa ${rem})`;
+        moreBtn.addEventListener('click', () => {
+          renshuPageLimit += 20;
+          renderRenshu();
+        });
+        w.appendChild(moreBtn);
+      }
     }
-    function _legacyRenshuUnused() {
+
+    function renderRenshu() {
+      const w = document.getElementById('renshu-list'); if (!w) return;
+      w.innerHTML = '';
+      if (!Array.isArray(state.doneRenshu)) state.doneRenshu = [];
+      const totalAll = RENSHU_BANK.length;
+      document.getElementById('renshu-done-cnt').textContent = String(state.doneRenshu.length);
+      const totalEl = document.getElementById('renshu-total-cnt');
+      if (totalEl) totalEl.textContent = String(totalAll);
+      const rPct = totalAll ? Math.round((state.doneRenshu.length / totalAll) * 100) : 0;
+      document.getElementById('renshu-prog-pct').textContent = `${rPct}%`;
+      document.getElementById('renshu-prog-bar').style.width = `${rPct}%`;
+      updateRenshuLevelBar();
+      const bc = document.getElementById('renshu-breadcrumb');
+      const hd = document.getElementById('renshu-heading');
+      const bk = document.getElementById('btn-renshu-back');
+      const baseR = renshuOrder || RENSHU_BANK;
+
+      // Mode Filter Level atau Antrean Ulang Salah (SRS)
+      if (renshuLevelFilter === 'SRS') {
+        const dueSet = new Set(getRenshuSrsDueIds());
+        const srsItems = baseR.filter((r) => dueSet.has(r.id));
+        bk.textContent = '← Kategori';
+        bc.textContent = `Renshu • Antrean Ulang Salah (SRS)`;
+        hd.textContent = `Ulangi ${srsItems.length} Soal Yang Salah`;
+        renderRenshuItems(w, srsItems);
+        return;
+      }
+      if (renshuLevelFilter !== 'CAT') {
+        const lvlItems = baseR.filter((r) => (r.level || inferRenshuLevel(r.cat)) === renshuLevelFilter);
+        bk.textContent = '← Kategori';
+        bc.textContent = `Renshu • Level ${renshuLevelFilter}`;
+        hd.textContent = `Latihan Level ${renshuLevelFilter} (${lvlItems.length} Soal)`;
+        renderRenshuItems(w, lvlItems);
+        return;
+      }
+
+      if (!renshuCat) {
+        bk.textContent = '← Beranda';
+        bc.textContent = `Renshu • ${totalAll} Soal (Dasar → N1)`;
+        hd.textContent = 'Kategori Tata Bahasa, Kana & Kanji';
+        RENSHU_TREE.forEach((cat) => {
+          const total = RENSHU_BANK.filter((r) => r.cat === cat.id).length;
+          if (!total) return;
+          const done = RENSHU_BANK.filter((r) => r.cat === cat.id && state.doneRenshu.includes(r.id)).length;
+          const card = document.createElement('button'); card.type = 'button';
+          card.className = 'w-full glass rounded-3xl p-4 sm:p-5 text-left flex items-center gap-3.5 hover:bg-white/10 transition border border-white/15';
+          card.innerHTML = `<div class="w-12 h-12 rounded-2xl bg-purple-500/20 flex items-center justify-center text-2xl shrink-0">${cat.icon}</div>
+            <div class="min-w-0 flex-1"><div class="text-sm sm:text-base font-extrabold text-white">${cat.title}</div><div class="text-[11px] text-slate-300 mt-0.5">${cat.desc}</div><div class="text-[10px] font-bold text-teal-300 mt-1 tabular-nums">Progres: ${done}/${total} soal</div></div>
+            <span class="text-purple-300 font-bold text-lg">›</span>`;
+          card.addEventListener('click', () => { renshuCat = cat.id; renshuSub = 'all'; renshuPageLimit = 20; renderRenshu(); });
+          w.appendChild(card);
+        });
+        return;
+      }
+      const catObj = RENSHU_TREE.find((c) => c.id === renshuCat) || { id: renshuCat, title: renshuCat };
+      bk.textContent = '← Kategori';
+      bc.textContent = `Renshu › ${catObj.title}`;
+      const catItems = baseR.filter((r) => r.cat === renshuCat);
+      hd.textContent = `${catObj.title} (${catItems.length} Soal)`;
+      renderRenshuItems(w, catItems);
+    }
+        function _legacyRenshuUnused() {
       const w = document.getElementById('renshu-list');
       if (!w) return;
       w.innerHTML = '';
@@ -4098,7 +4294,7 @@
       });
     }
     document.querySelectorAll('.rtab').forEach((t) => t.addEventListener('click', () => { renshuTab = t.dataset.rtab; renderRenshu(); }));
-    document.getElementById('btn-renshu-shuffle').addEventListener('click', () => { renshuOrder = shuffleArr(RENSHU_BANK); renderRenshu(); toast('Urutan Renshu diacak!'); });
+    document.getElementById('btn-renshu-shuffle').addEventListener('click', () => { renshuOrder = shuffleArr(RENSHU_BANK); renshuPageLimit = 20; renderRenshu(); toast('Urutan Renshu diacak!'); });
     // TTS rate handled via custom .tr-chip controls
     document.getElementById('btn-reset-cancel').addEventListener('click', () => document.getElementById('reset-confirm-box').classList.add('hidden'));
     document.getElementById('btn-reset-yes').addEventListener('click', () => {
@@ -6106,7 +6302,34 @@
         return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
       }
 
+      const STORY_LAST_KEY = 'wj_story_last_v1';
+      let _storyPlayToken = 0;
+      function saveStoryLastRead(vi, ci) {
+        const v = vols[vi];
+        const c = v && v.chapters && v.chapters[ci];
+        if (!v || !c) return;
+        const rec = { vi, ci, volCode: v.code, volTitle: v.title, chTitle: c.title, updatedAt: Date.now() };
+        try { state.storyLastRead = rec; } catch (_) {}
+        try { localStorage.setItem(STORY_LAST_KEY, JSON.stringify(rec)); } catch (_) {}
+        try { if (typeof saveState === 'function') saveState(); } catch (_) {}
+      }
+      function getStoryLastRead() {
+        if (state && state.storyLastRead && Number.isFinite(Number(state.storyLastRead.vi))) return state.storyLastRead;
+        try {
+          const raw = localStorage.getItem(STORY_LAST_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) { return null; }
+      }
+      function stopStoryPlayback() {
+        _storyPlayToken++;
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+        try { if (window.AndroidTTS && typeof window.AndroidTTS.stop === 'function') window.AndroidTTS.stop(); } catch (_) {}
+        const pb = document.getElementById('sr-play-all');
+        if (pb) pb.textContent = '▶ Putar Semua';
+      }
+
       function renderStoryVolumes() {
+        stopStoryPlayback();
         curVolIdx = null; curChapIdx = null;
         updateStoryPill();
         const bc = document.getElementById('story-breadcrumb');
@@ -6116,39 +6339,62 @@
         const box = document.getElementById('story-list');
         if (!box) return;
         const done = new Set(getDoneSet());
-        box.innerHTML = `<div class="grid grid-cols-1 gap-2.5">` + vols.map((v, idx) => {
+        const last = getStoryLastRead();
+        let continueHtml = '';
+        if (last && vols[last.vi] && vols[last.vi].chapters && vols[last.vi].chapters[last.ci]) {
+          continueHtml = `<button id="sr-continue-btn" type="button" class="w-full text-left rounded-2xl p-3.5 bg-gradient-to-r from-pink-500/20 via-purple-500/15 to-sky-500/15 border border-pink-300/35 flex items-center justify-between gap-2.5 mb-2.5">
+            <div class="min-w-0">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-pink-200">▶ Lanjutkan Baca Terakhir</div>
+              <div class="text-xs sm:text-sm font-extrabold text-white truncate mt-0.5">${esc(last.volCode)} • ${esc(last.chTitle)}</div>
+              <div class="text-[10px] text-slate-300 truncate">${esc(last.volTitle)}</div>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-pink-400 text-slate-950 text-[11px] font-extrabold shrink-0">Buka →</span>
+          </button>`;
+        }
+        box.innerHTML = continueHtml + `<div class="grid grid-cols-1 gap-2.5">` + vols.map((v, idx) => {
+          const totalC = v.chapters.length || 15;
           const dCnt = v.chapters.filter((c) => done.has(c.id)).length;
-          return `<button type="button" data-sv="${idx}" class="sv-btn text-left glass rounded-2xl p-3.5 border border-white/10 hover:border-pink-400/50 transition space-y-1">
+          const pct = Math.round((dCnt / totalC) * 100);
+          return `<button type="button" data-sv="${idx}" class="sv-btn text-left glass rounded-2xl p-3.5 border border-white/10 hover:border-pink-400/50 transition space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded-full bg-pink-400/20 text-pink-200 text-[10px] font-extrabold">${esc(v.code)} • ${esc(v.level)}</span>
-              <span class="text-[10px] font-bold text-teal-200 tabular-nums">${dCnt}/15 Bab</span>
+              <span class="text-[10px] font-bold text-teal-200 tabular-nums">${dCnt}/${totalC} Bab • ${pct}%</span>
             </div>
             <div class="text-sm font-extrabold text-white">${esc(v.title)}</div>
+            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-teal-400 to-sky-400" style="width:${pct}%"></div></div>
             <div class="text-[10px] text-slate-400">Kosakata inti: ${esc(v.keywords)}</div>
           </button>`;
         }).join('') + `</div>`;
+        document.getElementById('sr-continue-btn')?.addEventListener('click', () => {
+          renderStoryReader(Number(last.vi), Number(last.ci));
+        });
         box.querySelectorAll('.sv-btn').forEach((b) => b.addEventListener('click', () => renderStoryChapters(Number(b.dataset.sv))));
       }
 
       function renderStoryChapters(vi) {
+        stopStoryPlayback();
         curVolIdx = vi; curChapIdx = null;
         const v = vols[vi];
         updateStoryPill();
+        const totalC = v.chapters.length || 15;
+        const done = new Set(getDoneSet());
+        const dCnt = v.chapters.filter((c) => done.has(c.id)).length;
         const bc = document.getElementById('story-breadcrumb');
-        if (bc) bc.textContent = `📖 ${v.code}: ${v.title} (15 Bab)`;
+        if (bc) bc.textContent = `📖 ${v.code}: ${v.title} (${dCnt}/${totalC} selesai)`;
         const backBtn = document.getElementById('btn-story-back');
         if (backBtn) backBtn.textContent = '← 20 Volume';
         const box = document.getElementById('story-list');
         if (!box) return;
-        const done = new Set(getDoneSet());
+        const last = getStoryLastRead();
         box.innerHTML = `<div class="grid grid-cols-1 gap-2">` + v.chapters.map((c, ci) => {
           const isD = done.has(c.id);
-          return `<button type="button" data-sc="${ci}" class="sc-btn text-left glass rounded-2xl px-3.5 py-2.5 border ${isD ? 'border-teal-400/40 bg-teal-400/10' : 'border-white/10'} flex items-center justify-between gap-2">
+          const isLast = last && Number(last.vi) === vi && Number(last.ci) === ci;
+          return `<button type="button" data-sc="${ci}" class="sc-btn text-left glass rounded-2xl px-3.5 py-2.5 border ${isD ? 'border-teal-400/40 bg-teal-400/10' : (isLast ? 'border-pink-400/45 bg-pink-500/10' : 'border-white/10')} flex items-center justify-between gap-2 min-h-[50px]">
             <div class="min-w-0">
               <div class="text-xs font-extrabold text-white truncate">${esc(c.title)}</div>
-              <div class="text-[10px] text-slate-400">${esc(c.jpTitle)} • ${c.lines.length} isi</div>
+              <div class="text-[10px] text-slate-400">${esc(c.jpTitle)} • ${c.lines.length} isi${isLast ? ' • Terakhir dibaca' : ''}</div>
             </div>
-            <span class="text-[10px] font-extrabold shrink-0 ${isD ? 'text-teal-300' : 'text-sky-300'}">${isD ? '✓ Selesai' : 'Baca →'}</span>
+            <span class="text-[10px] font-extrabold shrink-0 ${isD ? 'text-teal-300' : (isLast ? 'text-pink-200' : 'text-sky-300')}">${isD ? '✓ Selesai' : (isLast ? 'Lanjut →' : 'Baca →')}</span>
           </button>`;
         }).join('') + `</div>`;
         box.querySelectorAll('.sc-btn').forEach((b) => b.addEventListener('click', () => renderStoryReader(vi, Number(b.dataset.sc))));
@@ -6156,7 +6402,9 @@
       }
 
       function renderStoryReader(vi, ci) {
+        stopStoryPlayback();
         curVolIdx = vi; curChapIdx = ci;
+        saveStoryLastRead(vi, ci);
         const v = vols[vi];
         const c = v.chapters[ci];
         updateStoryPill();
@@ -6168,26 +6416,64 @@
         if (!box) return;
         const showFuri = state.furi !== false;
         const isD = getDoneSet().includes(c.id);
+        const curRate = Number(state.ttsRate || 0.9);
+        const isSlow = curRate <= 0.8;
+        const ttsBarHtml = `<div class="glass rounded-2xl p-2.5 border border-sky-300/20 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-bold text-sky-200">🎧 Audio:</span>
+            <button id="sr-rate-slow" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold ${isSlow ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}">0.75x</button>
+            <button id="sr-rate-norm" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold ${!isSlow ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}">1.0x</button>
+          </div>
+          <button id="sr-play-all" type="button" class="px-3 py-1 rounded-lg bg-pink-400 text-slate-950 text-[10px] font-extrabold">▶ Putar Semua</button>
+        </div>`;
         const linesHtml = c.lines.map((ln, li) => `
           <div class="glass rounded-2xl p-3 border border-white/10 space-y-1">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[10px] font-extrabold text-pink-300">${li+1}. ${esc(ln.s)}</span>
-              <button type="button" data-jp="${esc(ln.j)}" class="sr-tts px-2 py-0.5 rounded-lg bg-sky-400/20 text-sky-200 text-[10px] font-bold">🔊 Dengar</button>
+              <button type="button" data-jp="${esc(ln.j)}" class="sr-tts px-2.5 py-1 rounded-lg bg-sky-400/20 text-sky-200 text-[10px] font-bold">🔊 Dengar</button>
             </div>
             <div class="text-sm font-bold text-white leading-relaxed">${esc(ln.j)}</div>
             <div class="story-furi text-[11px] text-sky-300/90 ${showFuri ? '' : 'hidden'}">${esc(ln.f)}</div>
             <div class="text-[11px] text-slate-300">${esc(ln.m)}</div>
           </div>`).join('');
-        box.innerHTML = linesHtml + `
+        box.innerHTML = ttsBarHtml + linesHtml + `
           <div class="glass rounded-2xl p-3.5 space-y-2.5 border border-white/10">
             <button id="sr-mark-done" type="button" class="w-full py-2.5 rounded-xl font-extrabold text-xs ${isD ? 'bg-teal-400/25 text-teal-200 border border-teal-300/40' : 'bg-teal-400 text-slate-950'}">${isD ? '✓ Bab Ini Sudah Selesai' : 'Tandai Bab Selesai (+15 XP)'}</button>
             <div class="grid grid-cols-2 gap-2">
-              <button id="sr-prev-ch" type="button" class="py-2 rounded-xl glass-tile text-xs font-bold text-white ${ci === 0 ? 'opacity-40' : ''}" ${ci === 0 ? 'disabled' : ''}>← Bab Prev</button>
-              <button id="sr-next-ch" type="button" class="py-2 rounded-xl bg-sky-400 text-slate-950 text-xs font-extrabold ${ci >= v.chapters.length - 1 ? 'opacity-40' : ''}" ${ci >= v.chapters.length - 1 ? 'disabled' : ''}>Bab Next →</button>
+              <button id="sr-prev-ch" type="button" class="py-2.5 rounded-xl glass-tile text-xs font-bold text-white ${ci === 0 ? 'opacity-40' : ''}" ${ci === 0 ? 'disabled' : ''}>← Bab Prev</button>
+              <button id="sr-next-ch" type="button" class="py-2.5 rounded-xl bg-sky-400 text-slate-950 text-xs font-extrabold ${ci >= v.chapters.length - 1 ? 'opacity-40' : ''}" ${ci >= v.chapters.length - 1 ? 'disabled' : ''}>Bab Next →</button>
             </div>
           </div>`;
+        const syncRateBtns = () => {
+          const slow = Number(state.ttsRate || 0.9) <= 0.8;
+          const b1 = document.getElementById('sr-rate-slow');
+          const b2 = document.getElementById('sr-rate-norm');
+          if (b1) b1.className = `px-2.5 py-1 rounded-lg text-[10px] font-extrabold ${slow ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}`;
+          if (b2) b2.className = `px-2.5 py-1 rounded-lg text-[10px] font-extrabold ${!slow ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}`;
+        };
+        document.getElementById('sr-rate-slow')?.addEventListener('click', () => { state.ttsRate = 0.75; try { saveState(); } catch (_) {} syncRateBtns(); });
+        document.getElementById('sr-rate-norm')?.addEventListener('click', () => { state.ttsRate = 1.0; try { saveState(); } catch (_) {} syncRateBtns(); });
+        document.getElementById('sr-play-all')?.addEventListener('click', () => {
+          const pb = document.getElementById('sr-play-all');
+          if (pb && pb.textContent.includes('Stop')) { stopStoryPlayback(); return; }
+          const token = ++_storyPlayToken;
+          if (pb) pb.textContent = '⏹ Stop';
+          let idx = 0;
+          const playNext = () => {
+            if (token !== _storyPlayToken || idx >= c.lines.length) {
+              if (token === _storyPlayToken && pb) pb.textContent = '▶ Putar Semua';
+              return;
+            }
+            const jp = String(c.lines[idx].j || '').trim();
+            idx++;
+            if (typeof speakJP === 'function' && jp) speakJP(jp, Number(state.ttsRate || 0.9), true);
+            const delayMs = Math.max(1800, Math.min(5200, Math.round((jp.length * 190) / Math.max(0.6, Number(state.ttsRate || 0.9)))));
+            setTimeout(playNext, delayMs);
+          };
+          playNext();
+        });
         box.querySelectorAll('.sr-tts').forEach((b) => b.addEventListener('click', () => {
-          if (typeof speakJP === 'function') speakJP(b.dataset.jp, state.ttsRate || 0.9);
+          if (typeof speakJP === 'function') speakJP(b.dataset.jp, Number(state.ttsRate || 0.9));
         }));
         document.getElementById('sr-mark-done')?.addEventListener('click', () => {
           const arr = getDoneSet();
@@ -7322,6 +7608,7 @@
 
 
 <script src="furi_dict_v46.js"></script>
+  <script src="renshu_levels_v523.js"></script>
 <script>
 (function(){
   // v4.3 Auto-Furigana Engine for CBT Exams (JFT, SSW, JLPT, Extra Banks)
@@ -8373,43 +8660,159 @@
     }
   }
 
-  async function syncServerContent(isRetry) {
+  const CACHE_MANIFEST_KEY = 'wj_cache_manifest_v1';
+  const CACHE_BANKS_KEY = 'wj_cache_banks_v1';
+  const CACHE_FURI_KEY = 'wj_cache_furi_v1';
+  const CACHE_RENSHU_KEY = 'wj_cache_renshu_v1';
+  const CACHE_TS_KEY = 'wj_cache_ts_v1';
+
+  function safeLsGetJson(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) { return null; }
+  }
+  function safeLsSetJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (_) { return false; }
+  }
+  function formatCacheTime(ts) {
+    const n = Number(ts || 0);
+    if (!n) return '';
+    try {
+      const d = new Date(n);
+      return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ' ' +
+             d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    } catch (_) { return ''; }
+  }
+  function updateContentStatusUI(statusText) {
+    const verEl = document.getElementById('wj-content-ver-label');
+    const stEl = document.getElementById('wj-content-status-label');
+    const statEl = document.getElementById('wj-content-stats-label');
+    const ver = localStorage.getItem(CONTENT_VER_KEY) || '';
+    const mf = window.WJ_SERVER_MANIFEST || safeLsGetJson(CACHE_MANIFEST_KEY);
+    const ts = localStorage.getItem(CACHE_TS_KEY);
+    if (verEl) verEl.textContent = ver ? ('v' + ver.replace(/^v/i, '')) : 'Bundel Lokal';
+    if (stEl && statusText) stEl.textContent = statusText;
+    if (statEl) {
+      const kCnt = (typeof VOCAB_50 !== 'undefined' && Array.isArray(VOCAB_50)) ? VOCAB_50.length : (mf && mf.stats && mf.stats.kotobaExtra ? mf.stats.kotobaExtra : 0);
+      const rCnt = (typeof RENSHU_BANK !== 'undefined' && Array.isArray(RENSHU_BANK)) ? RENSHU_BANK.length : (mf && mf.stats && mf.stats.renshuExtra ? mf.stats.renshuExtra : 0);
+      const fCnt = (window.WJ_FURI_DICT && typeof window.WJ_FURI_DICT === 'object') ? Object.keys(window.WJ_FURI_DICT).length : (mf && mf.stats && mf.stats.furiEntries ? mf.stats.furiEntries : 0);
+      const tStr = ts ? (' • Sinkron ' + formatCacheTime(ts)) : '';
+      statEl.textContent = `Kotoba: ${kCnt} • Furigana: ${fCnt} • Renshu: ${rCnt}${tStr}`;
+    }
+  }
+  window.WJ_UPDATE_CONTENT_UI = updateContentStatusUI;
+
+  function hydrateOfflineCache() {
+    let restored = 0;
+    const mf = safeLsGetJson(CACHE_MANIFEST_KEY);
+    if (mf && typeof mf === 'object') { window.WJ_SERVER_MANIFEST = mf; restored++; }
+    const banks = safeLsGetJson(CACHE_BANKS_KEY);
+    if (banks) { mergeServerBanks(banks); restored++; }
+    const furi = safeLsGetJson(CACHE_FURI_KEY);
+    if (furi && typeof furi === 'object') {
+      window.WJ_FURI_DICT = Object.assign({}, window.WJ_FURI_DICT || {}, furi);
+      restored++;
+    }
+    const renshu = safeLsGetJson(CACHE_RENSHU_KEY);
+    if (renshu && typeof window.WJ_MERGE_RENSHU_LEVELS === 'function') {
+      window.WJ_MERGE_RENSHU_LEVELS(renshu);
+      restored++;
+    }
+    const hasVer = !!(localStorage.getItem(CONTENT_VER_KEY) || '');
+    if (hasVer && restored > 0) {
+      window.__wjServerLoaded = true;
+      updateContentStatusUI('Tersimpan offline • Siap dipakai tanpa kuota');
+    } else {
+      updateContentStatusUI('Memakai bundel bawaan aplikasi');
+    }
+    return restored > 0;
+  }
+  hydrateOfflineCache();
+
+  async function syncServerContent(isRetry, forceRefresh) {
+    const hasLocalFallback = !!(window.WJ_RENSHU_LEVELS || window.WJ_FURI_DICT || safeLsGetJson(CACHE_BANKS_KEY));
     if (!navigator.onLine) {
+      if (hasLocalFallback) {
+        hideOfflineGate();
+        updateContentStatusUI('Mode Offline • Memakai cache lokal perangkat');
+        if (forceRefresh && typeof toast === 'function') toast('Sedang offline — memakai cache lokal.');
+        return true;
+      }
       showOfflineGate('Status: Tidak ada jaringan internet.');
       return false;
     }
     const st = document.getElementById('wj-off-status');
     if (isRetry && st) st.textContent = 'Menghubungkan ke server...';
+    if (forceRefresh) updateContentStatusUI('Memeriksa pembaruan konten di server...');
 
     try {
       const manifest = await fetchJson(RAW_BASE + '/manifest.json?t=' + Date.now(), 8000, true);
       hideOfflineGate();
       window.WJ_SERVER_MANIFEST = manifest;
+      safeLsSetJson(CACHE_MANIFEST_KEY, manifest);
 
-      // Update live content version readout in About if present
       const prevVer = localStorage.getItem(CONTENT_VER_KEY) || '';
       const newVer = String(manifest.contentVersion || '');
+      const hasFullCache = !!(safeLsGetJson(CACHE_BANKS_KEY) && safeLsGetJson(CACHE_RENSHU_KEY));
 
-      // Always pull latest banks & furigana from GitHub CDN if version changed or not loaded
-      if (!window.__wjServerLoaded || prevVer !== newVer) {
-        const [banks, furi] = await Promise.all([
+      // Hanya unduh ulang jika versi berubah, cache belum lengkap, atau user menekan Perbarui Konten
+      if (forceRefresh || !window.__wjServerLoaded || !hasFullCache || (newVer && prevVer !== newVer)) {
+        updateContentStatusUI('Mengunduh konten terbaru...');
+        const [banks, furi, renshu] = await Promise.all([
           manifest.banksUrl ? fetchJson(manifest.banksUrl + '?v=' + encodeURIComponent(newVer), 12000, false) : Promise.resolve(null),
-          manifest.furiUrl ? fetchJson(manifest.furiUrl + '?v=' + encodeURIComponent(newVer), 12000, false) : Promise.resolve(null)
+          manifest.furiUrl ? fetchJson(manifest.furiUrl + '?v=' + encodeURIComponent(newVer), 12000, false) : Promise.resolve(null),
+          manifest.renshuUrl ? fetchJson(manifest.renshuUrl + '?v=' + encodeURIComponent(newVer), 12000, false) : Promise.resolve(null)
         ]);
-        if (banks) mergeServerBanks(banks);
+        if (banks) {
+          mergeServerBanks(banks);
+          safeLsSetJson(CACHE_BANKS_KEY, banks);
+        }
         if (furi && typeof furi === 'object') {
           window.WJ_FURI_DICT = Object.assign({}, window.WJ_FURI_DICT || {}, furi);
+          safeLsSetJson(CACHE_FURI_KEY, furi);
+        }
+        if (renshu && typeof window.WJ_MERGE_RENSHU_LEVELS === 'function') {
+          window.WJ_MERGE_RENSHU_LEVELS(renshu);
+          safeLsSetJson(CACHE_RENSHU_KEY, renshu);
         }
         window.__wjServerLoaded = true;
         if (newVer) { try { localStorage.setItem(CONTENT_VER_KEY, newVer); } catch (_) {} }
+        try { localStorage.setItem(CACHE_TS_KEY, String(Date.now())); } catch (_) {}
+        updateContentStatusUI('Online • Cache lokal diperbarui');
+        if (forceRefresh && typeof toast === 'function') toast('Konten berhasil diperbarui!');
+      } else {
+        updateContentStatusUI('Sudah terbaru • Hemat kuota (cache aktif)');
+        if (forceRefresh && typeof toast === 'function') toast('Konten sudah versi terbaru!');
       }
       return true;
     } catch (err) {
-      // Only lock with offline gate if network really isn't reachable
+      if (hasLocalFallback) {
+        hideOfflineGate();
+        updateContentStatusUI('Server belum terjangkau • Memakai cache lokal');
+        if (forceRefresh && typeof toast === 'function') toast('Gagal konek server — tetap memakai cache lokal.');
+        return true;
+      }
       showOfflineGate('Gagal terhubung ke server. (' + (err && err.message ? err.message : 'timeout') + ')');
       return false;
     }
   }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    updateContentStatusUI();
+    const btnRef = document.getElementById('btn-refresh-content');
+    if (btnRef) {
+      btnRef.addEventListener('click', () => { syncServerContent(true, true); });
+    }
+  });
+  setTimeout(() => {
+    updateContentStatusUI();
+    const btnRef = document.getElementById('btn-refresh-content');
+    if (btnRef && !btnRef.__wjBound) {
+      btnRef.__wjBound = true;
+      btnRef.addEventListener('click', () => { syncServerContent(true, true); });
+    }
+  }, 500);
 
   // === Protect Japanese text while translating UI/question text online ===
   const JP_RE = /(「[^」]*」|[\u3040-\u30ff\u3400-\u9faf\uff00-\uffef]+)/g;
