@@ -15,7 +15,7 @@
     }
     .jp-text { font-family: 'Noto Sans JP', 'Inter', sans-serif; line-height: 1.75; }
     ruby rt { font-size: 0.58em; color: #bae6fd; font-weight: 500; }
-    body.hide-furigana ruby rt { display: none; }
+    body.hide-furigana ruby rt, .wj-no-furi ruby rt { display: none !important; }
 
     .bg-layer {
       position: fixed;
@@ -1317,6 +1317,23 @@
             <button type="button" data-tg="JLPT N1" class="tg-opt py-2 rounded-xl text-xs font-semibold glass-tile text-slate-200">N1</button>
           </div>
         </div>
+        <div class="rounded-2xl p-3 bg-white/5 border border-white/10 space-y-2 text-left mt-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-white">Negara / Bendera</span>
+            <span id="ed-flag-current-pe" class="font-bold text-sky-200">🇮🇩 Indonesia</span>
+          </div>
+          <div class="text-[10px] text-amber-200/90 font-semibold" id="ed-cooldown-note-pe">Sisa perubahan nama/bendera: 2/2 (jeda 7 hari setelah 2× ubah)</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-fg="🇮🇩" data-cn="Indonesia" class="vp-fg px-2.5 py-1.5 rounded-lg glass-tile text-[11px] text-white font-bold">🇮🇩 ID</button>
+            <button type="button" data-fg="🇯🇵" data-cn="Jepang" class="vp-fg px-2.5 py-1.5 rounded-lg glass-tile text-[11px] text-white font-bold">🇯🇵 JP</button>
+            <button type="button" data-fg="🇲🇾" data-cn="Malaysia" class="vp-fg px-2.5 py-1.5 rounded-lg glass-tile text-[11px] text-white font-bold">🇲🇾 MY</button>
+            <button type="button" data-fg="🇸🇬" data-cn="Singapura" class="vp-fg px-2.5 py-1.5 rounded-lg glass-tile text-[11px] text-white font-bold">🇸🇬 SG</button>
+            <button type="button" data-fg="🇵🇭" data-cn="Filipina" class="vp-fg px-2.5 py-1.5 rounded-lg glass-tile text-[11px] text-white font-bold">🇵🇭 PH</button>
+            <button type="button" data-fg="🇺🇸" data-cn="Amerika" class="vp-fg px-2.5 py-1.5 rounded-lg glass-tile text-[11px] text-white font-bold">🇺🇸 US</button>
+            <button type="button" data-fg="🇰🇷" data-cn="Korea" class="vp-fg px-2.5 py-1.5 rounded-lg glass-tile text-[11px] text-white font-bold">🇰🇷 KR</button>
+            <button type="button" data-fg="🌍" data-cn="Global" class="vp-fg px-2.5 py-1.5 rounded-lg glass-tile text-[11px] text-white font-bold">🌍 Global</button>
+          </div>
+        </div>
       </div>
 
       <!-- Panel: Banner (Preset + Custom Upload) -->
@@ -1527,6 +1544,41 @@
       </div>
 
       <!-- SUB-PAGE: DISPLAY -->
+      <div id="set-page-schedule" class="hidden space-y-3">
+        <div class="rounded-2xl p-4 bg-white/5 border border-white/10 space-y-4 text-left text-xs">
+          <div>
+            <div class="text-slate-100 font-bold mb-2">⏰ Jam mulai belajar harian</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-stime="06:00" class="ss-tm px-3 py-2 rounded-xl glass-tile font-bold text-white">06:00</button>
+              <button type="button" data-stime="08:00" class="ss-tm px-3 py-2 rounded-xl glass-tile font-bold text-white">08:00</button>
+              <button type="button" data-stime="16:00" class="ss-tm px-3 py-2 rounded-xl glass-tile font-bold text-white">16:00</button>
+              <button type="button" data-stime="19:00" class="ss-tm px-3 py-2 rounded-xl glass-tile font-bold text-white">19:00</button>
+              <button type="button" data-stime="21:00" class="ss-tm px-3 py-2 rounded-xl glass-tile font-bold text-white">21:00</button>
+            </div>
+          </div>
+          <div>
+            <div class="text-slate-100 font-bold mb-2">⏳ Durasi belajar per hari</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-sdur="15" class="ss-du px-3 py-2 rounded-xl glass-tile font-bold text-white">15 mnt</button>
+              <button type="button" data-sdur="30" class="ss-du px-3 py-2 rounded-xl glass-tile font-bold text-white">30 mnt</button>
+              <button type="button" data-sdur="45" class="ss-du px-3 py-2 rounded-xl glass-tile font-bold text-white">45 mnt</button>
+              <button type="button" data-sdur="60" class="ss-du px-3 py-2 rounded-xl glass-tile font-bold text-white">60 mnt</button>
+            </div>
+          </div>
+          <div>
+            <div class="text-slate-100 font-bold mb-2">📚 Target Kotoba per hari</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-skot="10" class="ss-kt px-3 py-2 rounded-xl glass-tile font-bold text-white">10 kata</button>
+              <button type="button" data-skot="20" class="ss-kt px-3 py-2 rounded-xl glass-tile font-bold text-white">20 kata</button>
+              <button type="button" data-skot="30" class="ss-kt px-3 py-2 rounded-xl glass-tile font-bold text-white">30 kata</button>
+              <button type="button" data-skot="50" class="ss-kt px-3 py-2 rounded-xl glass-tile font-bold text-white">50 kata</button>
+            </div>
+          </div>
+          <div class="pt-1">
+            <button id="btn-save-set-schedule" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-pink-400 text-slate-950 font-extrabold text-xs">Simpan Jadwal &amp; Target</button>
+          </div>
+        </div>
+      </div>
       <div id="set-page-display" class="hidden space-y-2.5">
         <div class="flex items-center justify-between glass-tile rounded-2xl p-3.5">
           <div><div class="text-xs font-bold text-white">Efek Kelopak Sakura</div><div class="text-[10px] text-slate-300">Animasi halus di latar belakang</div></div>
@@ -2124,7 +2176,7 @@
     </div>
   </div>
 
-  <div id="toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-[95] px-4 py-2 rounded-full glass border border-pink-300/40 text-xs font-bold text-white shadow-xl whitespace-nowrap max-w-[92vw] truncate"></div>
+  <div id="toast" class="hidden pointer-events-none fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] px-3.5 py-1.5 rounded-xl bg-slate-950/92 border border-white/15 text-[11px] font-semibold text-slate-100 shadow-lg whitespace-nowrap max-w-[90vw] truncate"></div>
 
   <script>
     const VOCAB_50 = [
@@ -2646,12 +2698,27 @@
       saveState();
       if (msg) toast(`+${amt} XP • ${msg}`);
     }
+    function pushSystemNotif(title, body) {
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.showMessageNotification === 'function') {
+          window.AndroidBridge.showMessageNotification(String(title || 'Welcome Japanese'), String(body || ''));
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
     function toast(txt) {
+      const s = String(txt || '');
+      const low = s.toLowerCase();
+      if (low.includes('pesan') || low.includes('pengingat') || low.includes('notifikasi') || low.includes('update tersedia')) {
+        if (pushSystemNotif('Welcome Japanese', s)) return;
+      }
       const el = document.getElementById('toast');
-      el.textContent = txt;
+      if (!el) return;
+      el.textContent = s;
       el.classList.remove('hidden');
       clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.add('hidden'), 2200);
+      window._t = setTimeout(() => el.classList.add('hidden'), 2000);
     }
 
     function updateHUD() {
@@ -4123,11 +4190,11 @@
       state.avatar = vpAv; saveState(); renderProfileView(); nav('profile'); toast('Profil & tampilan kartu disimpan!');
     });
     document.getElementById('btn-go-edit-profile').addEventListener('click', () => nav('profile-edit'));
-    document.getElementById('btn-back-from-edit-profile').addEventListener('click', () => nav('profile'));
+    document.getElementById('btn-back-from-edit-profile').addEventListener('click', () => { const dest = window._peBackTo === 'settings' ? 'settings' : 'profile'; window._peBackTo = 'profile'; nav(dest); });
     document.getElementById('vp-switch-acct').addEventListener('click', () => openAuthModal());
             document.getElementById('btn-set-back').addEventListener('click', () => { if (window._currentSetPage && window._currentSetPage !== 'main') showSetPage('main'); else nav('profile'); });
     document.querySelectorAll('[data-setpage]').forEach((b) => b.addEventListener('click', () => showSetPage(b.dataset.setpage)));
-    document.getElementById('set-go-profile').addEventListener('click', () => { nav('profile'); openProfileModal(); });
+    document.getElementById('set-go-profile').addEventListener('click', () => { window._peBackTo = 'settings'; nav('profile-edit'); if (typeof syncFlagUI === 'function') syncFlagUI(); });
     document.getElementById('btn-set-open-auth').addEventListener('click', () => { nav('profile'); openAuthModal(); });
     document.getElementById('toggle-blur').addEventListener('click', () => { state.highBlur = state.highBlur === false; saveState(); syncSettingToggles(); toast(state.highBlur ? 'Efek glass tinggi aktif' : 'Mode ringan aktif'); });
     document.getElementById('toggle-welcome-audio').addEventListener('click', () => { state.welcomeAudio = state.welcomeAudio === false; saveState(); syncSettingToggles(); });
@@ -4856,6 +4923,7 @@
     function syncFlagUI() {
       const fb = document.getElementById('vp-flag-badge'); if (fb) fb.textContent = state.flagEmoji || '🇮🇩';
       const fn = document.getElementById('vp-flag-name'); if (fn) fn.textContent = `${state.flagEmoji || '🇮🇩'} ${state.countryName || 'Indonesia'}`;
+      const fnPe = document.getElementById('ed-flag-current-pe'); if (fnPe) fnPe.textContent = `${state.flagEmoji || '🇮🇩'} ${state.countryName || 'Indonesia'}`;
       const uidEl = document.getElementById('vp-uid-inline'); if (uidEl) uidEl.textContent = state.uid || 'WJ-000000';
       const cn = document.getElementById('vp-cooldown-note');
       if (cn) {
@@ -4866,6 +4934,17 @@
         } else {
           const rem = Math.max(0, 2 - (state.editMeta.count || 0));
           cn.textContent = `Sisa perubahan nama/bendera: ${rem}/2 (jeda 7 hari setelah 2× ubah)`;
+        }
+      }
+      const cnPe = document.getElementById('ed-cooldown-note-pe');
+      if (cnPe) {
+        const now = Date.now();
+        if (state.editMeta.lockedUntil > now) {
+          const days = Math.ceil((state.editMeta.lockedUntil - now) / (1000 * 60 * 60 * 24));
+          cnPe.textContent = `Batas ubah tercapai • Bisa ubah lagi dalam ${days} hari`;
+        } else {
+          const rem = Math.max(0, 2 - (state.editMeta.count || 0));
+          cnPe.textContent = `Sisa perubahan nama/bendera: ${rem}/2 (jeda 7 hari setelah 2× ubah)`;
         }
       }
     }
@@ -4897,7 +4976,7 @@
         state.editMeta.count = 0;
       }
       saveState(); syncFlagUI(); renderProfileView();
-      document.getElementById('vp-flag-picker').classList.add('hidden');
+      const _fpEl = document.getElementById('vp-flag-picker'); if (_fpEl) _fpEl.classList.add('hidden');
       toast(`Bendera diubah ke ${state.flagEmoji} ${state.countryName}`);
     }));
 
@@ -4992,7 +5071,11 @@
 
     // === V21: EMPTY DEFAULT BANNER, NEW POST MODAL + EMOJI PICKER, 3-COL IG GRID, SETTINGS LINKS ===
     const _setGoSched = document.getElementById('set-go-schedule');
-    if (_setGoSched) _setGoSched.addEventListener('click', () => { if (typeof openOnboarding === 'function') openOnboarding(); });
+    if (_setGoSched) _setGoSched.addEventListener('click', () => {
+      if (typeof SET_META !== 'undefined') SET_META.schedule = ['Jadwal & Target Harian', 'Jam mulai belajar, durasi & target Kotoba'];
+      if (typeof syncSetScheduleUI === 'function') syncSetScheduleUI();
+      if (typeof showSetPage === 'function') showSetPage('schedule');
+    });
     const _setGoPriv = document.getElementById('set-go-privacy');
     if (_setGoPriv) _setGoPriv.addEventListener('click', () => { nav('friends'); });
 
@@ -6609,8 +6692,22 @@
       if (!Array.isArray(list)) return;
       if (typeof LB_BASE !== 'undefined' && Array.isArray(LB_BASE)) {
         const myId = (typeof state === 'object' && state && state.uid) ? String(state.uid).toUpperCase() : '';
+        const myName = (typeof state === 'object' && state && state.name) ? String(state.name).trim().toLowerCase() : '';
+        const LB_RESET_CUTOFF = 1798590790859; // Reset bersih pemain lama per rilis v5.8
+        const seenNames = new Set();
         const others = list
-          .filter((u) => u && String(u.id || '').toUpperCase() !== myId)
+          .filter((u) => {
+            if (!u) return false;
+            const uid = String(u.id || '').toUpperCase();
+            const nm = String(u.name || '').trim().toLowerCase();
+            const upd = Number(u.updatedAt || 0);
+            if (uid === myId) return false;
+            if (myName && nm === myName) return false;
+            if (upd < LB_RESET_CUTOFF) return false;
+            if (nm && seenNames.has(nm)) return false;
+            if (nm) seenNames.add(nm);
+            return true;
+          })
           .map((u) => ({
             id: u.id,
             name: u.name || u.id,
@@ -7053,7 +7150,7 @@
         if (!node.nodeValue || !/[\u4e00-\u9faf]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
         const p = node.parentElement;
         if (!p) return NodeFilter.FILTER_REJECT;
-        if (p.closest('ruby, rt, script, style, textarea, input')) return NodeFilter.FILTER_REJECT;
+        if (p.closest('ruby, rt, script, style, textarea, input, .wj-no-furi, [data-no-furi]')) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
@@ -7084,13 +7181,55 @@
     });
   }
 
+  function isKanjiGuessQuestion(q) {
+    if (!q) return false;
+    if (q.hideFuri) return true;
+    const stripTags = (s) => String(s || '').replace(/<[^>]+>/g, '');
+    const cat = stripTags(q.cat).toLowerCase();
+    const prompt = stripTags(q.prompt).toLowerCase();
+    const key = stripTags(q.key).toLowerCase();
+    const ctx = stripTags(q.context).toLowerCase();
+    const kwRe = /\b(baca|dibaca|cara baca|bacaan|yomikata|ditulis|tulisan|penulisan|furigana|hiragana|katakana|romaji)\b|読み|書き|漢字/;
+    const hasKanjiInPrompt = /[\u4e00-\u9faf]/.test(stripTags(q.prompt) + stripTags(q.context));
+    if (hasKanjiInPrompt && (kwRe.test(cat) || kwRe.test(prompt) || kwRe.test(key) || kwRe.test(ctx))) return true;
+    if (/kanji/.test(cat) && (kwRe.test(prompt) || /arti kanji/.test(prompt) === false)) {
+      if (hasKanjiInPrompt) return true;
+    }
+    const opts = Array.isArray(q.options) ? q.options.map((o) => stripTags(o).trim()).filter(Boolean) : [];
+    // If prompt has kanji and >= 3 options are pure hiragana/katakana (reading guess)
+    if (hasKanjiInPrompt && opts.length >= 2) {
+      const kanaOpts = opts.filter((o) => /^[\u3040-\u30ffー\s・、。]+$/.test(o));
+      if (kanaOpts.length >= Math.min(3, opts.length)) return true;
+    }
+    // If prompt asks which kanji matches and options contain kanji (writing/kanji choice guess)
+    const kanjiOpts = opts.filter((o) => /[\u4e00-\u9faf]/.test(o));
+    if (kanjiOpts.length >= 2 && (kwRe.test(prompt) || /kanji/.test(prompt) || /ditulis/.test(prompt))) {
+      return true;
+    }
+    return false;
+  }
+
   function annotateExamUI() {
     const q = (typeof exQs !== 'undefined' && typeof exI !== 'undefined') ? exQs[exI] : null;
-    if (q && q.hideFuri) return;
-    ['q-prompt', 'q-context', 'q-opts', 'q-exp'].forEach((id) => {
+    const hideForGuess = isKanjiGuessQuestion(q);
+    ['q-prompt', 'q-context', 'q-opts'].forEach((id) => {
       const el = document.getElementById(id);
-      if (el) annotateNode(el);
+      if (!el) return;
+      el.classList.toggle('wj-no-furi', hideForGuess);
+      if (hideForGuess) {
+        el.setAttribute('data-no-furi', '1');
+      } else {
+        el.removeAttribute('data-no-furi');
+        annotateNode(el);
+      }
     });
+    // Explanation (#q-exp) always keeps helpful furigana after answering
+    const expEl = document.getElementById('q-exp');
+    if (expEl) {
+      expEl.classList.remove('wj-no-furi');
+      expEl.removeAttribute('data-no-furi');
+      annotateNode(expEl);
+    }
   }
 
   // Hook renderQ so EVERY question (including JFT/SSW/JLPT extra banks) gets auto-furigana
@@ -8611,6 +8750,87 @@
     border-color: #e2e8f0 !important;
   }
 </style>
+
+
+<script>
+(function () {
+  if (typeof SET_META !== 'undefined') {
+    SET_META.schedule = ['Jadwal & Target Harian', 'Jam mulai belajar, durasi & target Kotoba'];
+  }
+  window.syncSetScheduleUI = function () {
+    const t = (state && state.notifTime) || '19:00';
+    const d = Number((state && state.dailyMins) || 30);
+    const k = Number((state && state.dailyKotoba) || 20);
+    document.querySelectorAll('.ss-tm').forEach((b) => {
+      b.className = b.dataset.stime === t ? 'ss-tm px-3 py-2 rounded-xl bg-sky-400 text-slate-950 font-extrabold' : 'ss-tm px-3 py-2 rounded-xl glass-tile font-bold text-white';
+    });
+    document.querySelectorAll('.ss-du').forEach((b) => {
+      b.className = Number(b.dataset.sdur) === d ? 'ss-du px-3 py-2 rounded-xl bg-purple-400 text-slate-950 font-extrabold' : 'ss-du px-3 py-2 rounded-xl glass-tile font-bold text-white';
+    });
+    document.querySelectorAll('.ss-kt').forEach((b) => {
+      b.className = Number(b.dataset.skot) === k ? 'ss-kt px-3 py-2 rounded-xl bg-teal-300 text-slate-950 font-extrabold' : 'ss-kt px-3 py-2 rounded-xl glass-tile font-bold text-white';
+    });
+  };
+  document.querySelectorAll('.ss-tm').forEach((b) => b.addEventListener('click', () => { state.notifTime = b.dataset.stime; window.syncSetScheduleUI(); }));
+  document.querySelectorAll('.ss-du').forEach((b) => b.addEventListener('click', () => { state.dailyMins = Number(b.dataset.sdur); window.syncSetScheduleUI(); }));
+  document.querySelectorAll('.ss-kt').forEach((b) => b.addEventListener('click', () => { state.dailyKotoba = Number(b.dataset.skot); window.syncSetScheduleUI(); }));
+  const saveSchedBtn = document.getElementById('btn-save-set-schedule');
+  if (saveSchedBtn) saveSchedBtn.addEventListener('click', () => {
+    state.notifDaily = true;
+    state.onboarded = true;
+    saveState();
+    try { if (typeof renderProfileView === 'function') renderProfileView(); } catch (e) {}
+    if (typeof showSetPage === 'function') showSetPage('main');
+    toast('Jadwal tersimpan: ' + (state.notifTime || '19:00') + ' • ' + (state.dailyMins || 30) + 'm • ' + (state.dailyKotoba || 20) + ' kata');
+  });
+
+  // Back gesture handler for Android OnBackPressedCallback
+  window.__wjHandleBack = function () {
+    const closeIds = [
+      'modal-add-friend', 'modal-new-post', 'modal-analytics', 'modal-profile',
+      'modal-post-actions', 'modal-comments', 'modal-user-preview',
+      'modal-achievements', 'modal-map'
+    ];
+    for (const id of closeIds) {
+      const el = document.getElementById(id);
+      if (el && !el.classList.contains('hidden')) {
+        el.classList.add('hidden');
+        return 'handled';
+      }
+    }
+    const logoutModal = document.getElementById('wj-logout-modal');
+    if (logoutModal && logoutModal.style.display && logoutModal.style.display !== 'none') {
+      logoutModal.style.display = 'none';
+      return 'handled';
+    }
+    const updateModal = document.getElementById('wj-update-modal');
+    if (updateModal && updateModal.style.display && updateModal.style.display !== 'none') {
+      updateModal.style.display = 'none';
+      return 'handled';
+    }
+    if (typeof curView !== 'undefined' && curView === 'settings') {
+      const mainSet = document.getElementById('set-page-main');
+      if (mainSet && mainSet.classList.contains('hidden')) {
+        if (typeof showSetPage === 'function') showSetPage('main');
+        return 'handled';
+      }
+      nav('home');
+      return 'handled';
+    }
+    if (typeof curView !== 'undefined' && curView === 'profile-edit') {
+      const dest = window._peBackTo === 'settings' ? 'settings' : 'profile';
+      window._peBackTo = 'profile';
+      nav(dest);
+      return 'handled';
+    }
+    if (typeof curView !== 'undefined' && curView !== 'home') {
+      nav('home');
+      return 'handled';
+    }
+    return 'home';
+  };
+})();
+</script>
 
 </body>
 </html>

@@ -240,14 +240,21 @@ class FirebaseSyncManager(
                     .get()
                     .addOnSuccessListener { snap ->
                         val arr = JSONArray()
+                        val seenIds = mutableSetOf<String>()
                         for (doc in snap.documents) {
+                            val wjId = (doc.getString("wjId") ?: doc.id).uppercase()
+                            if (!seenIds.add(wjId)) continue
+                            val nm = doc.getString("name")?.trim().orEmpty()
+                            val xpVal = (doc.getLong("xp") ?: 0L).toInt()
+                            if (nm.isEmpty() && xpVal == 0) continue
                             arr.put(JSONObject().apply {
-                                put("id", doc.getString("wjId") ?: doc.id)
-                                put("name", doc.getString("name") ?: "User")
-                                put("xp", (doc.getLong("xp") ?: 0L).toInt())
+                                put("id", wjId)
+                                put("name", if (nm.isNotEmpty()) nm else "User")
+                                put("xp", xpVal)
                                 put("streak", (doc.getLong("streak") ?: 0L).toInt())
                                 put("country", doc.getString("country") ?: "ID")
                                 put("online", doc.getBoolean("online") ?: false)
+                                put("updatedAt", doc.getLong("updatedAt") ?: 0L)
                             })
                         }
                         onEvent("if(window.__onFirebaseLeaderboard){window.__onFirebaseLeaderboard(${JSONObject.quote(arr.toString())});}")

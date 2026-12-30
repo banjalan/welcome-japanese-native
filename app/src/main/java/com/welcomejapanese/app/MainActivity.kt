@@ -290,10 +290,20 @@ class MainActivity : ComponentActivity() {
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (webView.canGoBack()) {
-                    webView.goBack()
-                } else {
-                    finish()
+                webView.evaluateJavascript(
+                    "(function(){ return window.__wjHandleBack ? window.__wjHandleBack() : 'home'; })()"
+                ) { raw ->
+                    val state = raw?.trim('"') ?: "home"
+                    if (state == "home") {
+                        runOnUiThread {
+                            android.app.AlertDialog.Builder(this@MainActivity)
+                                .setTitle("Keluar dari Welcome Japanese?")
+                                .setMessage("Yakin ingin keluar dari aplikasi?")
+                                .setNegativeButton("Batal", null)
+                                .setPositiveButton("Keluar") { _, _ -> finish() }
+                                .show()
+                        }
+                    }
                 }
             }
         })
@@ -517,6 +527,7 @@ class MainActivity : ComponentActivity() {
                     .setContentTitle(sender.take(40))
                     .setContentText(body.take(160))
                     .setPriority(NotificationCompat.PRIORITY_HIGH)
+                    .setCategory(NotificationCompat.CATEGORY_MESSAGE)
                     .setDefaults(NotificationCompat.DEFAULT_SOUND or NotificationCompat.DEFAULT_VIBRATE)
                     .setAutoCancel(true)
                     .setContentIntent(pi)
