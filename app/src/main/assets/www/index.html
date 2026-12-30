@@ -4539,7 +4539,7 @@
     function applyFuri() {
       if (curView === 'exam' && !document.getElementById('exam-active').classList.contains('hidden')) {
         const q = exQs[exI];
-        document.body.classList.toggle('hide-furigana', (q && q.hideFuri) || !exFuri);
+        document.body.classList.toggle('hide-furigana', !exFuri);
         document.getElementById('btn-exam-furi').textContent = (q && q.hideFuri) ? 'Furigana: OFF (Kanji)' : `Furigana: ${exFuri ? 'ON' : 'OFF'}`;
       } else {
         document.body.classList.toggle('hide-furigana', !state.furi);
@@ -8649,10 +8649,14 @@
       if (hasKanjiInPrompt) return true;
     }
     const opts = Array.isArray(q.options) ? q.options.map((o) => stripTags(o).trim()).filter(Boolean) : [];
-    // If prompt has kanji and >= 3 options are pure hiragana/katakana (reading guess)
-    if (hasKanjiInPrompt && opts.length >= 2) {
+    // Only treat kana-only options as a kanji-reading guess for short mojigoi/vocabulary prompts,
+    // NEVER for Bunpou / Tata Bahasa / Partikel / Dokkai / Choukai / SSW / fill-in-the-blank questions!
+    const isGrammarOrContext = /bunpou|tata|partikel|grammar|dokkai|bacaan|membaca|choukai|kaiwa|ssw|k3|horenso|sop|kaigo|makanan|manufaktur|logistik|hotel|konstruksi/.test(cat);
+    const isFillBlank = /lengkapi|isi bagian|partikel|pola kalimat|arti |makna|（\s*）|\(\s*\)|___/.test(prompt);
+    if (hasKanjiInPrompt && !isGrammarOrContext && !isFillBlank && opts.length >= 2) {
       const kanaOpts = opts.filter((o) => /^[\u3040-\u30ffー\s・、。]+$/.test(o));
-      if (kanaOpts.length >= Math.min(3, opts.length)) return true;
+      const promptLen = stripTags(q.prompt).trim().length;
+      if (promptLen <= 28 && kanaOpts.length >= Math.min(3, opts.length)) return true;
     }
     // If prompt asks which kanji matches and options contain kanji (writing/kanji choice guess)
     const kanjiOpts = opts.filter((o) => /[\u4e00-\u9faf]/.test(o));
@@ -8665,7 +8669,11 @@
   function annotateExamUI() {
     const q = (typeof exQs !== 'undefined' && typeof exI !== 'undefined') ? exQs[exI] : null;
     const hideForGuess = isKanjiGuessQuestion(q);
-    ['q-prompt', 'q-context', 'q-opts'].forEach((id) => {
+    const fBtn = document.getElementById('btn-exam-furi');
+    if (fBtn && typeof exFuri !== 'undefined') {
+      fBtn.textContent = hideForGuess ? 'Furigana: OFF (Kanji)' : `Furigana: ${exFuri ? 'ON' : 'OFF'}`;
+    }
+    ['q-prompt', 'q-ctx', 'q-opts'].forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.toggle('wj-no-furi', hideForGuess);
