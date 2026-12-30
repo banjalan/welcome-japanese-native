@@ -127,7 +127,7 @@ class FirebaseSyncManager(
                                 put("name", doc.getString("name") ?: cleanId)
                                 put("country", doc.getString("country") ?: "ID")
                                 put("online", doc.getBoolean("online") ?: false)
-                                put("xp", (doc.getLong("xp") ?: 0L).toInt())
+                                put("xp", (when (val v = doc.get("xp")) { is Number -> v.toLong(); is String -> v.toLongOrNull() ?: 0L; else -> 0L }).toInt())
                             }
                         } else {
                             JSONObject().apply {
@@ -245,16 +245,21 @@ class FirebaseSyncManager(
                             val wjId = (doc.getString("wjId") ?: doc.id).uppercase()
                             if (!seenIds.add(wjId)) continue
                             val nm = doc.getString("name")?.trim().orEmpty()
-                            val xpVal = (doc.getLong("xp") ?: 0L).toInt()
+                            val xpVal = (when (val v = doc.get("xp")) { is Number -> v.toLong(); is String -> v.toLongOrNull() ?: 0L; else -> 0L }).toInt()
                             if (nm.isEmpty() && xpVal == 0) continue
                             arr.put(JSONObject().apply {
                                 put("id", wjId)
                                 put("name", if (nm.isNotEmpty()) nm else "User")
                                 put("xp", xpVal)
-                                put("streak", (doc.getLong("streak") ?: 0L).toInt())
+                                put("streak", (when (val v = doc.get("streak")) { is Number -> v.toLong(); is String -> v.toLongOrNull() ?: 0L; else -> 0L }).toInt())
                                 put("country", doc.getString("country") ?: "ID")
                                 put("online", doc.getBoolean("online") ?: false)
-                                put("updatedAt", doc.getLong("updatedAt") ?: 0L)
+                                put("updatedAt", when (val rawUpd = doc.get("updatedAt")) {
+                                    is Number -> rawUpd.toLong()
+                                    is com.google.firebase.Timestamp -> rawUpd.toDate().time
+                                    is String -> rawUpd.toLongOrNull() ?: 0L
+                                    else -> 0L
+                                })
                             })
                         }
                         onEvent("if(window.__onFirebaseLeaderboard){window.__onFirebaseLeaderboard(${JSONObject.quote(arr.toString())});}")
