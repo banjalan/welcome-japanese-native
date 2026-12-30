@@ -1,14 +1,14 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Public read of user directory for WJ-XXXXXX lookup & Leaderboard
+    // Public directory for WJ-XXXXXX lookup & live Leaderboard
     match /users/{wjId} {
       allow read: if request.auth != null;
       allow write: if request.auth != null;
     }
-    // Official events broadcast by Welcome Japanese admin only (read by all users)
+    // Official events broadcast by Welcome Japanese admin (publicly readable)
     match /official_events/{eventId} {
-      allow read: if request.auth != null;
+      allow read: if true;
       allow write: if false;
     }
     // Private 1-to-1 chats between authenticated users

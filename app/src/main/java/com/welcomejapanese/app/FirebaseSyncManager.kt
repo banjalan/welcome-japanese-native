@@ -82,6 +82,7 @@ class FirebaseSyncManager(
                 "country" to country.ifBlank { "ID" },
                 "online" to true,
                 "lastSeen" to FieldValue.serverTimestamp(),
+                "updatedAt" to FieldValue.serverTimestamp(),
                 "fcmToken" to fcmToken
             )
             d.collection("users").document(wjId).set(data, SetOptions.merge())
@@ -127,6 +128,9 @@ class FirebaseSyncManager(
                                 put("name", doc.getString("name") ?: cleanId)
                                 put("country", doc.getString("country") ?: "ID")
                                 put("online", doc.getBoolean("online") ?: false)
+                                put("bestJft", (when (val v = doc.get("bestJft")) { is Number -> v.toLong(); is String -> v.toLongOrNull() ?: 0L; else -> 0L }).toInt())
+                                put("bestJlpt", (when (val v = doc.get("bestJlpt")) { is Number -> v.toLong(); is String -> v.toLongOrNull() ?: 0L; else -> 0L }).toInt())
+                                put("bestSsw", (when (val v = doc.get("bestSsw")) { is Number -> v.toLong(); is String -> v.toLongOrNull() ?: 0L; else -> 0L }).toInt())
                                 put("xp", (when (val v = doc.get("xp")) { is Number -> v.toLong(); is String -> v.toLongOrNull() ?: 0L; else -> 0L }).toInt())
                             }
                         } else {
@@ -234,11 +238,12 @@ class FirebaseSyncManager(
         executor.execute {
             runCatching {
                 val (d, _) = ensureInstances() ?: return@execute
-                d.collection("users")
+                if (leaderboardReg != null) return@execute
+                leaderboardReg = d.collection("users")
                     .orderBy("xp", Query.Direction.DESCENDING)
-                    .limit(20)
-                    .get()
-                    .addOnSuccessListener { snap ->
+                    .limit(50)
+                    .addSnapshotListener { snap, _ ->
+                        if (snap == null) return@addSnapshotListener
                         val arr = JSONArray()
                         val seenIds = mutableSetOf<String>()
                         for (doc in snap.documents) {
@@ -254,6 +259,9 @@ class FirebaseSyncManager(
                                 put("streak", (when (val v = doc.get("streak")) { is Number -> v.toLong(); is String -> v.toLongOrNull() ?: 0L; else -> 0L }).toInt())
                                 put("country", doc.getString("country") ?: "ID")
                                 put("online", doc.getBoolean("online") ?: false)
+                                put("bestJft", (when (val v = doc.get("bestJft")) { is Number -> v.toLong(); is String -> v.toLongOrNull() ?: 0L; else -> 0L }).toInt())
+                                put("bestJlpt", (when (val v = doc.get("bestJlpt")) { is Number -> v.toLong(); is String -> v.toLongOrNull() ?: 0L; else -> 0L }).toInt())
+                                put("bestSsw", (when (val v = doc.get("bestSsw")) { is Number -> v.toLong(); is String -> v.toLongOrNull() ?: 0L; else -> 0L }).toInt())
                                 put("updatedAt", when (val rawUpd = doc.get("updatedAt")) {
                                     is Number -> rawUpd.toLong()
                                     is com.google.firebase.Timestamp -> rawUpd.toDate().time

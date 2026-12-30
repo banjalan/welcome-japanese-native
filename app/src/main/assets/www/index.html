@@ -4075,10 +4075,19 @@
         const act = t.dataset.lbtab === lbTab;
         t.className = act ? 'lbtab px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-400 text-slate-950' : 'lbtab px-3 py-1.5 rounded-xl text-xs font-semibold glass-tile text-slate-200';
       });
-      const mult = lbTab === 'week' ? 1 : (lbTab === 'month' ? 2 : 3);
-      const rows = LB_BASE.map((r) => ({ ...r, xp: r.xp * mult, me: false }));
-      rows.push({ name: state.name || 'Anda', av: state.avatar || '🎓', xp: state.xp || 0, streak: state.streak || 0, tag: state.target || 'JLPT N4', me: true });
-      rows.sort((a, b) => b.xp - a.xp);
+      const catKey = (lbTab === 'week' || lbTab === 'month' || lbTab === 'all') ? 'xp' : lbTab;
+      const rows = LB_BASE.map((r) => ({ ...r, bestJft: r.bestJft || 0, bestJlpt: r.bestJlpt || 0, bestSsw: r.bestSsw || 0, me: false }));
+      rows.push({
+        name: state.name || 'Anda', av: state.avatar || '🎓',
+        xp: state.xp || 0, streak: state.streak || 0,
+        bestJft: Number(state.bestJft || state.bestCbt || 0),
+        bestJlpt: Number(state.bestJlpt || state.bestCbt || 0),
+        bestSsw: Number(state.bestSsw || state.bestCbt || 0),
+        tag: state.target || 'JLPT N4', me: true
+      });
+      const metricOf = (r) => catKey === 'streak' ? (r.streak || 0) : (catKey === 'jft' ? (r.bestJft || 0) : (catKey === 'jlpt' ? (r.bestJlpt || 0) : (catKey === 'ssw' ? (r.bestSsw || 0) : (r.xp || 0))));
+      const labelOf = (r) => catKey === 'streak' ? `🔥 ${r.streak || 0} hari` : (catKey === 'jft' ? `JFT ${r.bestJft || 0}%` : (catKey === 'jlpt' ? `JLPT ${r.bestJlpt || 0}%` : (catKey === 'ssw' ? `SSW ${r.bestSsw || 0}%` : `Lv.${Math.floor((r.xp || 0)/100)+1} • ${r.xp || 0} XP`)));
+      rows.sort((a, b) => metricOf(b) - metricOf(a));
       const myRank = rows.findIndex((r) => r.me) + 1;
       document.getElementById('lb-your-rank').textContent = `#${myRank}`;
       const pod = document.getElementById('lb-podium');
@@ -4094,7 +4103,7 @@
           const realRank = idx === 1 ? 1 : (idx === 0 ? 2 : 3);
           const medal = realRank === 1 ? '🥇' : (realRank === 2 ? '🥈' : '🥉');
           const h = realRank === 1 ? 'py-4 border-amber-300/45 bg-amber-400/15' : 'py-3 border-white/15 bg-white/8';
-          return `<div class="rounded-2xl border ${h} text-center px-2"><div class="text-xl">${medal}</div><div class="text-2xl mt-0.5 flex justify-center">${(r.me && state.customAvatar) ? `<img src="${state.customAvatar}" alt="Anda" class="w-8 h-8 rounded-xl object-cover" />` : r.av}</div><div class="text-[11px] font-bold text-white truncate mt-1">${r.me ? 'Anda' : r.name}</div><div class="text-[10px] font-extrabold text-amber-200 tabular-nums">${r.xp} XP</div></div>`;
+          return `<div class="rounded-2xl border ${h} text-center px-2"><div class="text-xl">${medal}</div><div class="text-2xl mt-0.5 flex justify-center">${(r.me && state.customAvatar) ? `<img src="${state.customAvatar}" alt="Anda" class="w-8 h-8 rounded-xl object-cover" />` : r.av}</div><div class="text-[11px] font-bold text-white truncate mt-1">${r.me ? 'Anda' : r.name}</div><div class="text-[10px] font-extrabold text-amber-200 tabular-nums">${labelOf(r)}</div></div>`;
         }).join('');
       }
       document.getElementById('lb-list').innerHTML = rows.map((r, i) => `
@@ -4104,7 +4113,7 @@
             <span class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-lg shrink-0 overflow-hidden">${(r.me && state.customAvatar) ? `<img src="${state.customAvatar}" alt="Anda" class="w-full h-full object-cover" />` : r.av}</span>
             <div class="min-w-0"><div class="text-xs font-extrabold text-white truncate">${r.name} ${r.me ? '<span class="text-[10px] text-pink-300">(Anda)</span>' : ''}</div><div class="text-[10px] text-slate-300">${r.tag} • 🔥 ${r.streak}h</div></div>
           </div>
-          <span class="text-xs font-extrabold text-amber-200 tabular-nums shrink-0">${r.xp} XP</span>
+          <span class="text-xs font-extrabold text-amber-200 tabular-nums shrink-0">${labelOf(r)}</span>
         </div>`).join('');
     }
     document.querySelectorAll('.lbtab').forEach((t) => t.addEventListener('click', () => { lbTab = t.dataset.lbtab; renderLeaderboard(); }));
@@ -6728,7 +6737,7 @@
             const upd = Number(u.updatedAt || 0);
             if (uid === myId) return false;
             if (myName && nm === myName) return false;
-            if (upd < LB_RESET_CUTOFF) return false;
+            // Live server open: show all real players
             if (nm && seenNames.has(nm)) return false;
             if (nm) seenNames.add(nm);
             return true;
@@ -6741,6 +6750,9 @@
             streak: Number(u.streak || 0),
             tag: u.online ? '🟢 Online' : (u.country || 'ID'),
             online: !!u.online,
+            bestJft: Number(u.bestJft || 0),
+            bestJlpt: Number(u.bestJlpt || 0),
+            bestSsw: Number(u.bestSsw || 0),
             me: false
           }));
         LB_BASE.length = 0;
@@ -6838,7 +6850,7 @@
 
   // Initial sync & leaderboard fetch after splash
   setTimeout(() => { syncNow(); requestLeaderboard(); }, 4800);
-  setInterval(() => { syncNow(); requestLeaderboard(); }, 30000);
+  setInterval(() => { syncNow(); requestLeaderboard(); }, 10000);
 })();
 </script>
 
@@ -8854,6 +8866,21 @@
     }
     return 'home';
   };
+})();
+</script>
+
+
+<script>
+(function () {
+  if (typeof annotateNode !== 'function') return;
+  const runGlobalFuri = () => {
+    if (document.body.classList.contains('hide-furigana')) return;
+    ['view-study', 'view-renshu', 'view-story', 'view-levels', 'view-speak'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && !el.classList.contains('hidden')) annotateNode(el);
+    });
+  };
+  setInterval(runGlobalFuri, 1500);
 })();
 </script>
 
