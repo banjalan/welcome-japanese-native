@@ -8884,5 +8884,76 @@
 })();
 </script>
 
+
+<script>
+// === v5.17 Story Script Mode Switcher (Hiragana / Katakana / Campur / Kanji+Furigana) & Series Browser ===
+(function () {
+  const hiraToKata = (s) => String(s || '').replace(/[\u3041-\u3096]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+  const kataToHira = (s) => String(s || '').replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+  window._storyScriptMode = 'kanji';
+
+  function applyStoryScriptMode() {
+    const view = document.getElementById('view-story');
+    if (!view || view.classList.contains('hidden')) return;
+    const mode = window._storyScriptMode || 'kanji';
+    view.querySelectorAll('.st-script-btn').forEach((b) => {
+      const act = b.dataset.smode === mode;
+      b.className = act
+        ? 'st-script-btn px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold bg-amber-400 text-slate-950'
+        : 'st-script-btn px-2.5 py-1 rounded-lg text-[10.5px] font-semibold glass-tile text-slate-200';
+    });
+    view.querySelectorAll('[data-orig-jp], .story-line-jp, .st-jp').forEach((el) => {
+      if (!el.dataset.origJpHtml) el.dataset.origJpHtml = el.innerHTML;
+      const orig = el.dataset.origJpHtml;
+      if (mode === 'kanji') {
+        el.innerHTML = orig;
+      } else {
+        // Extract reading by replacing <ruby>漢字<rt>かんじ</rt></ruby> with just かんじ
+        const tmp = document.createElement('div');
+        tmp.innerHTML = orig;
+        tmp.querySelectorAll('ruby').forEach((rb) => {
+          const rt = rb.querySelector('rt');
+          rb.replaceWith(document.createTextNode(rt ? rt.textContent : rb.textContent));
+        });
+        const plain = tmp.textContent || '';
+        el.textContent = mode === 'hiragana' ? kataToHira(plain) : (mode === 'katakana' ? hiraToKata(plain) : plain);
+      }
+    });
+  }
+
+  function injectStoryBar() {
+    const view = document.getElementById('view-story');
+    if (!view || document.getElementById('wj-story-script-bar')) return;
+    const bar = document.createElement('div');
+    bar.id = 'wj-story-script-bar';
+    bar.className = 'glass rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 border border-white/10';
+    bar.innerHTML = `
+      <span class="text-[10.5px] font-bold text-slate-300 px-1">Mode Tulisan:</span>
+      <div class="flex flex-wrap gap-1">
+        <button type="button" data-smode="hiragana" class="st-script-btn px-2.5 py-1 rounded-lg text-[10.5px] font-semibold glass-tile text-slate-200">Hiragana</button>
+        <button type="button" data-smode="katakana" class="st-script-btn px-2.5 py-1 rounded-lg text-[10.5px] font-semibold glass-tile text-slate-200">Katakana</button>
+        <button type="button" data-smode="campur" class="st-script-btn px-2.5 py-1 rounded-lg text-[10.5px] font-semibold glass-tile text-slate-200">Campur</button>
+        <button type="button" data-smode="kanji" class="st-script-btn px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold bg-amber-400 text-slate-950">Kanji + Furi</button>
+      </div>
+    `;
+    view.insertBefore(bar, view.firstChild);
+    bar.querySelectorAll('.st-script-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        window._storyScriptMode = b.dataset.smode;
+        applyStoryScriptMode();
+      });
+    });
+  }
+
+  setInterval(() => {
+    const view = document.getElementById('view-story');
+    if (view && !view.classList.contains('hidden')) {
+      injectStoryBar();
+      applyStoryScriptMode();
+    }
+  }, 900);
+})();
+</script>
+
 </body>
 </html>

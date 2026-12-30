@@ -17,6 +17,7 @@ class FirebaseSyncManager(
     private val context: Context,
     private val onEvent: (String) -> Unit
 ) {
+    private var leaderboardReg: ListenerRegistration? = null
     private val executor = Executors.newSingleThreadExecutor()
     @Volatile private var db: FirebaseFirestore? = null
     @Volatile private var auth: FirebaseAuth? = null
