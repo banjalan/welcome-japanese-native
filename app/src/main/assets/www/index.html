@@ -860,11 +860,7 @@
     padding: 12px 15px;
     border: 1px solid var(--wj-pro-border);
   }
-  #exam-start {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+  #exam-start.hidden { display: none !important; }
   #exam-lobby-best {
     border-radius: var(--wj-pro-r-xl) !important;
     border: 1px solid rgba(45, 212, 191, 0.28) !important;
@@ -1023,6 +1019,299 @@
   }
 </style>
 
+
+<style id="wj-v529-exam-fix">
+  /* === v5.29 CRITICAL FIX: .hidden ALWAYS wins over ID display rules === */
+  .hidden,
+  [hidden],
+  #exam-start.hidden,
+  #exam-active.hidden,
+  #exam-result.hidden,
+  #exam-history-lobby.hidden,
+  #q-ctx.hidden,
+  #q-exp.hidden,
+  #res-bars.hidden,
+  #lb-tabs.hidden,
+  #friends-list.hidden,
+  #chat-messages.hidden,
+  #ex-cfg-track.hidden,
+  #ex-cfg-lvl.hidden,
+  #q-opts.hidden {
+    display: none !important;
+  }
+
+  /* === v5.29 Clean, Spacious, High-Focus CBT Exam UI === */
+  #exam-start:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  #exam-active:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #exam-result:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Exam Lobby Configurator */
+  #exam-start .glass.rounded-3xl {
+    border-radius: 22px !important;
+    padding: 18px !important;
+  }
+  #btn-exam-start {
+    min-height: 52px;
+    border-radius: 16px !important;
+    font-size: 0.92rem !important;
+    letter-spacing: 0.01em;
+    box-shadow: 0 10px 26px rgba(56, 189, 248, 0.25) !important;
+  }
+  #exam-start .excat-btn,
+  #btn-exam-kanji {
+    min-height: 70px;
+    border-radius: 18px !important;
+    padding: 13px 14px !important;
+  }
+  #ex-cfg-track button,
+  #ex-cfg-lvl button,
+  #ex-cfg-cnt button,
+  #ex-cfg-time button {
+    min-height: 38px !important;
+    padding: 7px 12px !important;
+    border-radius: 12px !important;
+    font-size: 11px !important;
+  }
+
+  /* Active Exam Top Status Bar */
+  #exam-active > div:first-child {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 16px;
+    padding: 9px 11px;
+    gap: 8px;
+  }
+  #q-idx-lbl {
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  #exam-timer {
+    font-size: 13px !important;
+    padding: 5px 10px !important;
+    border-radius: 10px !important;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+  }
+  #btn-exam-furi,
+  #btn-open-map {
+    min-height: 34px;
+    padding: 5px 10px !important;
+    border-radius: 10px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+  }
+
+  /* Active Exam Question Card */
+  #exam-active .glass.rounded-3xl {
+    border-radius: 22px !important;
+    padding: 18px 16px !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+  #q-ctx:not(.hidden) {
+    border-radius: 14px !important;
+    border: 1px solid rgba(56, 189, 248, 0.22) !important;
+    border-left: 3px solid #38bdf8 !important;
+    padding: 12px 14px !important;
+    line-height: 1.82 !important;
+    margin-bottom: 14px !important;
+  }
+  #q-prompt {
+    font-size: 1.05rem !important;
+    line-height: 1.92 !important;
+    margin-bottom: 16px !important;
+  }
+  #q-opts:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px !important;
+  }
+  #q-opts button {
+    width: 100%;
+    min-height: 54px !important;
+    border-radius: 15px !important;
+    padding: 12px 14px !important;
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+    text-align: left !important;
+  }
+
+  /* Active Exam Navigation Footer Buttons */
+  #exam-active > div:last-child {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 8px !important;
+  }
+  #btn-prev,
+  #btn-flag,
+  #btn-next {
+    min-height: 46px !important;
+    border-radius: 14px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Exam Result Card */
+  #exam-result .glass.rounded-3xl {
+    border-radius: 22px !important;
+    padding: 18px !important;
+  }
+  #btn-back-exam-lobby,
+  #btn-save-result-img {
+    min-height: 48px !important;
+    border-radius: 14px !important;
+  }
+
+  /* OLED Mode safety for exam bar */
+  body.wj-oled #exam-active > div:first-child {
+    background: #090c12 !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+  }
+  body.theme-light #exam-active > div:first-child {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-color: rgba(15, 23, 42, 0.10) !important;
+  }
+</style>
+
+<style id="wj-v530-exam-hub-css">
+  #exam-cat-hub:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ehub-row {
+    min-height: 68px;
+    background: rgba(15, 23, 42, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+    padding: 12px 14px;
+    transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+  .ehub-row:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+    background: rgba(30, 41, 59, 0.68);
+  }
+  .ehub-ico {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .ehub-pill {
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+    flex-shrink: 0;
+  }
+  .ehub-cnt {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  #modal-exam-picker:not(.hidden) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: none;
+    background: rgba(2, 6, 23, 0.80);
+  }
+  #epk-card {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(10, 16, 30, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 26px;
+    max-height: 86vh;
+    overflow-y: auto;
+    animation: epkPop 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes epkPop {
+    from { opacity: 0; transform: translateY(14px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .epk-chip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    color: #e2e8f0;
+  }
+  .epk-chip.active {
+    background: #38bdf8;
+    border-color: #38bdf8;
+    color: #020617;
+    font-weight: 800;
+  }
+  .epk-cnt-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    min-height: 64px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: left;
+    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .epk-cnt-btn:hover, .epk-cnt-btn:active {
+    transform: scale(0.97);
+    border-color: rgba(56, 189, 248, 0.65);
+    background: rgba(56, 189, 248, 0.14);
+  }
+  #modal-exam-picker.hidden,
+  #epk-sub-wrap.hidden {
+    display: none !important;
+  }
+  /* Light theme safety */
+  body.theme-light .ehub-row,
+  [data-theme="light"] .ehub-row {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(15, 23, 42, 0.12);
+  }
+  body.theme-light #epk-card,
+  [data-theme="light"] #epk-card {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.14);
+  }
+  body.theme-light .epk-cnt-btn,
+  [data-theme="light"] .epk-cnt-btn {
+    background: rgba(15, 23, 42, 0.04);
+    border-color: rgba(15, 23, 42, 0.12);
+  }
+  /* OLED dark safety */
+  body.theme-oled #epk-card,
+  [data-theme="oled"] #epk-card {
+    background: #050505;
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+</style>
 </head>
 <body class="h-[100dvh] overflow-hidden flex flex-col">
   <!-- SPLASH PHASE 1: Smooth White Stage with Flush Edge-to-Edge Obsidian-Crimson Ribbon -->
@@ -1469,98 +1758,170 @@
     <section id="view-exam" class="hidden space-y-4">
       <div class="flex items-center justify-between">
         <button data-nav="home" type="button" class="px-3 py-1.5 rounded-xl glass-tile text-xs font-bold text-white">← Beranda</button>
-        <span class="text-xs font-bold text-sky-200">CBT JFT-Basic Set 1</span>
+        <span id="exam-top-title" class="text-xs font-bold text-sky-200">Pusat Ujian CBT</span>
       </div>
 
       <div id="exam-start" class="space-y-3.5">
-        <div class="glass rounded-3xl p-5 space-y-4 border border-sky-300/20">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="text-[10px] font-bold uppercase tracking-widest text-sky-300">Pusat Ujian • JFT-Basic &amp; JLPT</div>
-              <h2 class="text-xl font-extrabold text-white mt-0.5">Lobi Simulasi CBT</h2>
-              <p class="text-xs text-slate-300 mt-1">Pilih mode waktu lalu mulai simulasi penuh atau drill per kategori.</p>
+        <div class="glass rounded-3xl p-4 border border-sky-300/20">
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-sky-300">Pusat Ujian CBT</div>
+              <h2 class="text-lg font-extrabold text-white mt-0.5 leading-tight">Pilih Kategori Ujian</h2>
+              <p class="text-[11px] text-slate-300 mt-0.5">Ketuk kategori untuk memilih jumlah soal. Waktu dihitung otomatis.</p>
             </div>
             <div class="text-right shrink-0 px-3 py-2 rounded-2xl bg-white/5 border border-white/10">
-              <div class="text-[10px] text-slate-400 font-bold">Best CBT</div>
+              <div class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Best CBT</div>
               <div id="exam-lobby-best" class="text-base font-extrabold text-amber-300 tabular-nums">—</div>
             </div>
           </div>
-          <!-- Custom Exam Configurator -->
-          <div class="space-y-3 text-left text-[11px]">
-            <div>
-              <div class="text-slate-300 font-bold mb-1.5">🎯 Pilih Jenis Tes (Kurikulum Resmi):</div>
-              <div class="flex flex-wrap gap-1.5" id="ex-cfg-track">
-                <button type="button" data-extk="JLPT" class="ex-tk px-3 py-1.5 rounded-xl bg-sky-400 text-slate-950 font-extrabold">JLPT</button>
-                <button type="button" data-extk="JFT" class="ex-tk px-3 py-1.5 rounded-xl glass-tile text-slate-200 font-bold">JFT-Basic (4 Sesi)</button>
-                <button type="button" data-extk="SSW" class="ex-tk px-3 py-1.5 rounded-xl glass-tile text-slate-200 font-bold">SSW / Ginou</button>
-                <button type="button" data-extk="Kanji" class="ex-tk px-3 py-1.5 rounded-xl glass-tile text-slate-200 font-bold">Drill Kanji</button>
-                <button type="button" data-extk="All" class="ex-tk px-3 py-1.5 rounded-xl glass-tile text-slate-200 font-bold">Campuran</button>
-              </div>
-            </div>
-            <div>
-              <div class="text-slate-300 font-bold mb-1.5">📊 Pilih Level:</div>
-              <div class="flex flex-wrap gap-1.5" id="ex-cfg-lvl">
-                <button type="button" data-exlv="Semua" class="ex-lv px-2.5 py-1.5 rounded-xl bg-pink-400 text-slate-950 font-extrabold">Semua</button>
-                <button type="button" data-exlv="N5" class="ex-lv px-2.5 py-1.5 rounded-xl glass-tile text-slate-200 font-bold">N5</button>
-                <button type="button" data-exlv="N4" class="ex-lv px-2.5 py-1.5 rounded-xl glass-tile text-slate-200 font-bold">N4</button>
-                <button type="button" data-exlv="N3" class="ex-lv px-2.5 py-1.5 rounded-xl glass-tile text-slate-200 font-bold">N3</button>
-                <button type="button" data-exlv="N2" class="ex-lv px-2.5 py-1.5 rounded-xl glass-tile text-slate-200 font-bold">N2</button>
-                <button type="button" data-exlv="N1" class="ex-lv px-2.5 py-1.5 rounded-xl glass-tile text-slate-200 font-bold">N1</button>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <div class="text-slate-300 font-bold mb-1.5">📝 Jumlah Soal:</div>
-                <div class="flex flex-wrap gap-1" id="ex-cfg-cnt">
-                  <button type="button" data-excn="10" class="ex-cn px-2.5 py-1.5 rounded-xl glass-tile text-slate-200 font-bold">10</button>
-                  <button type="button" data-excn="20" class="ex-cn px-2.5 py-1.5 rounded-xl glass-tile text-slate-200 font-bold">20</button>
-                  <button type="button" data-excn="30" class="ex-cn px-2.5 py-1.5 rounded-xl bg-teal-300 text-slate-950 font-extrabold">30</button>
-                </div>
-              </div>
-              <div>
-                <div class="text-slate-300 font-bold mb-1.5">⏱️ Atur Waktu:</div>
-                <div class="flex flex-wrap gap-1" id="ex-cfg-time">
-                  <button type="button" data-extm="10" class="ex-tm px-2 py-1.5 rounded-xl glass-tile text-slate-200 font-bold">10m</button>
-                  <button type="button" data-extm="15" class="ex-tm px-2 py-1.5 rounded-xl bg-amber-300 text-slate-950 font-extrabold">15m</button>
-                  <button type="button" data-extm="25" class="ex-tm px-2 py-1.5 rounded-xl glass-tile text-slate-200 font-bold">25m</button>
-                  <button type="button" data-extm="0" class="ex-tm px-2 py-1.5 rounded-xl glass-tile text-slate-200 font-bold">Santai</button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="hidden">
-            <button id="mode-timed" type="button"></button>
-            <button id="mode-relaxed" type="button"></button>
-          </div>
-          <button id="btn-exam-start" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 via-purple-400 to-pink-400 text-slate-950 font-extrabold text-sm shadow-lg">🚀 Mulai Simulasi (JLPT • 30 Soal • 15m)</button>
         </div>
 
-        <div class="space-y-2">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300 px-1">Pilih Ujian Per Kategori</div>
-          <div class="grid sm:grid-cols-2 gap-2.5">
-            <button data-examcat="Kosakata A2-1" type="button" class="excat-btn glass rounded-2xl p-4 text-left hover:bg-white/10 transition flex items-center gap-3 border border-white/10">
-              <div class="w-11 h-11 rounded-2xl bg-sky-500/20 flex items-center justify-center text-xl shrink-0">📖</div>
-              <div class="min-w-0 flex-1"><div class="text-sm font-bold text-white">Kosakata &amp; Ekspresi</div><div class="text-[11px] text-slate-300">15 soal • Fokus Irodori A2</div></div>
-              <span class="text-sky-300 font-bold text-sm">→</span>
-            </button>
-            <button id="btn-exam-kanji" type="button" class="glass rounded-2xl p-4 text-left hover:bg-white/10 transition flex items-center gap-3 border border-white/10">
-              <div class="w-11 h-11 rounded-2xl bg-rose-500/20 flex items-center justify-center text-xl shrink-0">漢</div>
-              <div class="min-w-0 flex-1"><div class="text-sm font-bold text-white">Kanji Dasar</div><div class="text-[11px] text-slate-300">8 soal • Furigana otomatis OFF</div></div>
-              <span class="text-rose-300 font-bold text-sm">→</span>
-            </button>
-            <button data-examcat="Dokkai Mini" type="button" class="excat-btn glass rounded-2xl p-4 text-left hover:bg-white/10 transition flex items-center gap-3 border border-white/10">
-              <div class="w-11 h-11 rounded-2xl bg-teal-500/20 flex items-center justify-center text-xl shrink-0">📄</div>
-              <div class="min-w-0 flex-1"><div class="text-sm font-bold text-white">Dokkai Mini (Membaca)</div><div class="text-[11px] text-slate-300">4 soal • Pemahaman teks</div></div>
-              <span class="text-teal-300 font-bold text-sm">→</span>
-            </button>
-            <button data-examcat="Tata Bahasa" type="button" class="excat-btn glass rounded-2xl p-4 text-left hover:bg-white/10 transition flex items-center gap-3 border border-white/10">
-              <div class="w-11 h-11 rounded-2xl bg-purple-500/20 flex items-center justify-center text-xl shrink-0">🧩</div>
-              <div class="min-w-0 flex-1"><div class="text-sm font-bold text-white">Tata Bahasa &amp; Partikel</div><div class="text-[11px] text-slate-300">3 soal • Pola kalimat inti</div></div>
-              <span class="text-purple-300 font-bold text-sm">→</span>
-            </button>
-          </div>
+        <!-- Vertical Stacked Exam Category Hub (v5.30) -->
+        <div id="exam-cat-hub" class="flex flex-col gap-2.5" aria-label="Daftar Kategori Ujian">
+          <button type="button" data-ehub="jft" class="ehub-row w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl glass border border-white/10 transition active:scale-[0.985]">
+            <div class="ehub-ico bg-sky-500/20 text-sky-300 border border-sky-400/25">🇯🇵</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold text-white">JFT-Basic</span>
+                <span class="ehub-pill bg-sky-500/20 text-sky-200">A2</span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5 truncate">4 Sesi: Moji/Goi, Kaiwa, Choukai, Dokkai</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="ehub-cnt text-[10px] font-bold text-slate-300 tabular-nums" data-ehub-cnt="jft">...</span>
+              <span class="text-sky-300 font-bold text-base leading-none">›</span>
+            </div>
+          </button>
+
+          <button type="button" data-ehub="jlpt" class="ehub-row w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl glass border border-white/10 transition active:scale-[0.985]">
+            <div class="ehub-ico bg-indigo-500/20 text-indigo-300 border border-indigo-400/25">🎯</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold text-white">JLPT</span>
+                <span class="ehub-pill bg-indigo-500/20 text-indigo-200">N5–N1</span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5 truncate">Mojigoi, Bunpou, Dokkai &amp; Choukai per level</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="ehub-cnt text-[10px] font-bold text-slate-300 tabular-nums" data-ehub-cnt="jlpt">...</span>
+              <span class="text-indigo-300 font-bold text-base leading-none">›</span>
+            </div>
+          </button>
+
+          <button type="button" data-ehub="kana" class="ehub-row w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl glass border border-pink-400/30 transition active:scale-[0.985]">
+            <div class="ehub-ico bg-pink-500/20 text-pink-300 border border-pink-400/30 font-extrabold text-base">あア</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold text-white">Kotoba Hiragana &amp; Katakana</span>
+                <span class="ehub-pill bg-pink-500/25 text-pink-200">Fokus</span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5 truncate">Kosakata murni Hiragana &amp; Katakana tanpa kanji</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="ehub-cnt text-[10px] font-bold text-pink-200 tabular-nums" data-ehub-cnt="kana">...</span>
+              <span class="text-pink-300 font-bold text-base leading-none">›</span>
+            </div>
+          </button>
+
+          <button type="button" data-ehub="ssw" class="ehub-row w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl glass border border-white/10 transition active:scale-[0.985]">
+            <div class="ehub-ico bg-amber-500/20 text-amber-300 border border-amber-400/25">🏭</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold text-white">SSW / Ginou</span>
+                <span class="ehub-pill bg-amber-500/20 text-amber-200">Kerja</span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5 truncate">K3, 5S, Horenso, Kaigo, Makanan &amp; Manufaktur</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="ehub-cnt text-[10px] font-bold text-slate-300 tabular-nums" data-ehub-cnt="ssw">...</span>
+              <span class="text-amber-300 font-bold text-base leading-none">›</span>
+            </div>
+          </button>
+
+          <button type="button" data-ehub="choukai" class="ehub-row w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl glass border border-white/10 transition active:scale-[0.985]">
+            <div class="ehub-ico bg-cyan-500/20 text-cyan-300 border border-cyan-400/25">🎧</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold text-white">Choukai (Mendengarkan)</span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5 truncate">Latihan audio bahasa Jepang &amp; pemahaman lisan</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="ehub-cnt text-[10px] font-bold text-slate-300 tabular-nums" data-ehub-cnt="choukai">...</span>
+              <span class="text-cyan-300 font-bold text-base leading-none">›</span>
+            </div>
+          </button>
+
+          <button type="button" data-ehub="dokkai" class="ehub-row w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl glass border border-white/10 transition active:scale-[0.985]">
+            <div class="ehub-ico bg-teal-500/20 text-teal-300 border border-teal-400/25">📄</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold text-white">Dokkai (Membaca)</span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5 truncate">Pemahaman teks pendek, pengumuman &amp; bacaan</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="ehub-cnt text-[10px] font-bold text-slate-300 tabular-nums" data-ehub-cnt="dokkai">...</span>
+              <span class="text-teal-300 font-bold text-base leading-none">›</span>
+            </div>
+          </button>
+
+          <button type="button" data-ehub="kanji" class="ehub-row w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl glass border border-white/10 transition active:scale-[0.985]">
+            <div class="ehub-ico bg-rose-500/20 text-rose-300 border border-rose-400/25 font-extrabold text-lg">漢</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold text-white">Kanji Dasar</span>
+                <span class="ehub-pill bg-rose-500/20 text-rose-200">No Furi</span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5 truncate">Tebak bacaan &amp; arti kanji (furigana otomatis OFF)</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="ehub-cnt text-[10px] font-bold text-slate-300 tabular-nums" data-ehub-cnt="kanji">...</span>
+              <span class="text-rose-300 font-bold text-base leading-none">›</span>
+            </div>
+          </button>
+
+          <button type="button" data-ehub="bunpou" class="ehub-row w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl glass border border-white/10 transition active:scale-[0.985]">
+            <div class="ehub-ico bg-purple-500/20 text-purple-300 border border-purple-400/25">🧩</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold text-white">Tata Bahasa &amp; Partikel</span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5 truncate">Pola kalimat inti, partikel &amp; bunpou</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="ehub-cnt text-[10px] font-bold text-slate-300 tabular-nums" data-ehub-cnt="bunpou">...</span>
+              <span class="text-purple-300 font-bold text-base leading-none">›</span>
+            </div>
+          </button>
+
+          <button type="button" data-ehub="all" class="ehub-row w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl glass border border-white/10 transition active:scale-[0.985]">
+            <div class="ehub-ico bg-emerald-500/20 text-emerald-300 border border-emerald-400/25">🎲</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold text-white">Campuran Semua Materi</span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5 truncate">Soal acak lintas JFT, JLPT, SSW &amp; Kotoba Kana</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="ehub-cnt text-[10px] font-bold text-slate-300 tabular-nums" data-ehub-cnt="all">...</span>
+              <span class="text-emerald-300 font-bold text-base leading-none">›</span>
+            </div>
+          </button>
         </div>
-      
+
+        <!-- Hidden legacy compat elements so existing listeners never error -->
+        <div class="hidden" aria-hidden="true">
+          <div id="ex-cfg-track"></div>
+          <div id="ex-cfg-lvl"></div>
+          <div id="ex-cfg-cnt"></div>
+          <div id="ex-cfg-time"></div>
+          <button id="mode-timed" type="button"></button>
+          <button id="mode-relaxed" type="button"></button>
+          <button id="btn-exam-start" type="button"></button>
+          <button id="btn-exam-kanji" type="button"></button>
+        </div>
+
       <div id="exam-history-lobby" class="glass rounded-3xl p-4 space-y-3 border border-white/10">
         <div class="flex items-center justify-between gap-2">
           <div>
@@ -2536,7 +2897,7 @@
         </div>
         <div>
           <div class="text-base font-extrabold text-white">Welcome Japanese</div>
-          <div id="about-ver-badge" class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-pink-400/15 border border-pink-300/30 text-[10px] font-bold text-pink-200">v5.28.0-pro-ui • Build 60</div>
+          <div id="about-ver-badge" class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-pink-400/15 border border-pink-300/30 text-[10px] font-bold text-pink-200">v5.29.0-exam-fix • Build 61</div>
         </div>
         <div id="wj-content-status-card" class="rounded-2xl p-3.5 bg-sky-500/10 border border-sky-300/25 text-left space-y-2 text-[11px]">
           <div class="flex items-center justify-between gap-2">
@@ -8157,6 +8518,7 @@
 
 <script src="furi_dict_v46.js"></script>
   <script src="renshu_levels_v523.js"></script>
+  <script src="kana_kotoba_v530.js"></script>
 <script>
 (function(){
   // v4.3 Auto-Furigana Engine for CBT Exams (JFT, SSW, JLPT, Extra Banks)
@@ -10264,6 +10626,471 @@
       injectStudyLevelBar();
     }
   }, 850);
+})();
+</script>
+
+
+<script id="wj-v529-exam-scroll">
+(function(){
+  function scrollExamTop() {
+    var sc = document.getElementById('app-scroll');
+    if (sc) sc.scrollTop = 0;
+    try { window.scrollTo(0, 0); } catch (_) {}
+  }
+  function bindExamTop() {
+    ['btn-exam-start', 'btn-exam-kanji', 'btn-back-exam-lobby', 'btn-prev', 'btn-next'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el && !el.__wjTopBound) {
+        el.__wjTopBound = true;
+        el.addEventListener('click', function() { setTimeout(scrollExamTop, 25); });
+      }
+    });
+    document.querySelectorAll('.excat-btn').forEach(function(el) {
+      if (!el.__wjTopBound) {
+        el.__wjTopBound = true;
+        el.addEventListener('click', function() { setTimeout(scrollExamTop, 25); });
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', bindExamTop);
+  setTimeout(bindExamTop, 450);
+})();
+</script>
+
+
+  <!-- Floating Exam Question Count Picker (v5.30) -->
+  <div id="modal-exam-picker" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="epk-title">
+    <div id="epk-card" class="w-full max-w-sm rounded-3xl glass border border-white/15 p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="epk-ico" class="w-11 h-11 rounded-2xl bg-sky-500/20 border border-sky-400/25 flex items-center justify-center text-xl shrink-0">🎯</div>
+          <div class="min-w-0">
+            <h3 id="epk-title" class="text-base font-extrabold text-white leading-tight truncate">Kategori Ujian</h3>
+            <p id="epk-sub" class="text-[11px] text-slate-300 mt-0.5 leading-snug">Pilih jumlah soal</p>
+          </div>
+        </div>
+        <button id="epk-close" type="button" class="w-8 h-8 rounded-xl glass-tile text-slate-300 font-bold text-sm flex items-center justify-center shrink-0" aria-label="Tutup">✕</button>
+      </div>
+
+      <div id="epk-sub-wrap" class="hidden space-y-1.5">
+        <div id="epk-sub-label" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Filter</div>
+        <div id="epk-sub-chips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Pilih Jumlah Soal</span>
+          <span id="epk-avail" class="text-[10px] font-bold text-sky-300 tabular-nums">0 soal tersedia</span>
+        </div>
+        <div id="epk-counts" class="grid grid-cols-2 gap-2"></div>
+      </div>
+
+      <div class="rounded-2xl bg-white/5 border border-white/10 px-3 py-2 text-[11px] text-slate-300 flex items-center gap-2">
+        <span class="shrink-0">⏱️</span>
+        <span>Durasi otomatis menyesuaikan jumlah soal. Ketuk salah satu untuk langsung mulai ujian.</span>
+      </div>
+    </div>
+  </div>
+
+<script id="wj-v530-exam-hub-js">
+(function() {
+  function shuffleArr(arr) {
+    const a = Array.isArray(arr) ? arr.slice() : [];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function normItem(q, fallbackCat) {
+    if (!q) return null;
+    const opts = Array.isArray(q.options) ? q.options : (Array.isArray(q.opts) ? q.opts : []);
+    const prompt = q.prompt || q.q || '';
+    if (!prompt || opts.length < 2) return null;
+    const exp = q.exp || q.explain || '';
+    let ctx = q.context || '';
+    if (q.audioJp && !String(ctx).includes('btn-play-choukai')) {
+      const safe = String(q.audioJp).replace(/"/g, '&quot;');
+      ctx = `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-sky-500/15 border border-sky-300/35">
+        <span class="text-[11px] font-bold text-sky-200">🎧 Soal Audio Choukai / Kaiwa</span>
+        <button type="button" data-audiojp="${safe}" class="btn-play-choukai px-3 py-1.5 rounded-lg bg-sky-400 text-slate-950 font-extrabold text-[11px]">🔊 Putar Audio</button>
+      </div>` + (ctx ? `<div class="mt-2">${ctx}</div>` : '');
+    }
+    return {
+      id: q.id || ('q_' + Math.random().toString(36).slice(2, 9)),
+      cat: q.cat || fallbackCat || 'Ujian',
+      level: q.level || '',
+      prompt,
+      options: opts,
+      opts,
+      answer: typeof q.answer === 'number' ? q.answer : 0,
+      exp,
+      explain: exp,
+      context: ctx,
+      audioJp: q.audioJp || '',
+      hideFuri: !!q.hideFuri,
+      key: q.key || (q.cat || fallbackCat || 'Soal') + ': ' + String(prompt).replace(/<[^>]+>/g, '').slice(0, 48)
+    };
+  }
+
+  // Build pure Hiragana & Katakana kotoba questions dynamically
+  function buildKanaKotobaQuestions(mode) {
+    const raw = Array.isArray(window.WJ_KANA_KOTOBA) ? window.WJ_KANA_KOTOBA : [];
+    // Also convert EXTRA_BANKS_V31.kotoba Hiragana readings if valid pure hiragana
+    const extraHira = [];
+    try {
+      const seen = new Set(raw.map(x => x.jp));
+      const eb = window.EXTRA_BANKS_V31 || {};
+      const hiraRe = /^[ぁ-んー]+$/;
+      const kataRe = /^[ァ-ヶー]+$/;
+      (eb.kotoba || []).forEach(k => {
+        if (!k || !k.mean) return;
+        const candKata = (k.jp || '').trim();
+        const candHira = (k.rd || '').trim();
+        if (kataRe.test(candKata) && !seen.has(candKata)) {
+          seen.add(candKata);
+          extraHira.push({ jp: candKata, mean: k.mean, mode: 'kata', group: k.cat || 'Kotoba' });
+        } else if (hiraRe.test(candHira) && candHira.length >= 2 && !seen.has(candHira)) {
+          seen.add(candHira);
+          extraHira.push({ jp: candHira, mean: k.mean, mode: 'hira', group: k.cat || 'Kotoba' });
+        }
+      });
+    } catch (e) {}
+
+    const all = raw.concat(extraHira);
+    const filtered = (mode === 'hira' || mode === 'kata')
+      ? all.filter(x => x.mode === mode)
+      : all;
+
+    const meanPool = filtered.length >= 8 ? filtered : all;
+    return filtered.map((item, idx) => {
+      const isHira = item.mode === 'hira';
+      const label = isHira ? 'Kotoba Hiragana' : 'Kotoba Katakana';
+      // Prefer distractors from same mode
+      const sameMode = meanPool.filter(x => x.mode === item.mode && x.mean !== item.mean && x.jp !== item.jp);
+      const distSrc = sameMode.length >= 3 ? sameMode : meanPool.filter(x => x.mean !== item.mean);
+      const picks = shuffleArr(distSrc).slice(0, 3);
+      // Alternate between JP->ID and ID->JP for richer practice
+      const askJp = (idx % 3 !== 2);
+      if (askJp) {
+        const opts = shuffleArr([item.mean, ...picks.map(p => p.mean)]);
+        return {
+          id: 'kk_' + item.mode + '_' + idx,
+          cat: label,
+          prompt: `Apa arti dari kosakata ${isHira ? 'hiragana' : 'katakana'} <span class="text-sky-200 font-extrabold text-xl">「${item.jp}」</span>?`,
+          options: opts,
+          opts,
+          answer: opts.indexOf(item.mean),
+          exp: `「${item.jp}」 berarti "${item.mean}" (${item.group || label}).`,
+          hideFuri: true,
+          key: `${label}: ${item.jp}`
+        };
+      } else {
+        const opts = shuffleArr([item.jp, ...picks.map(p => p.jp)]);
+        return {
+          id: 'kk_' + item.mode + '_r_' + idx,
+          cat: label,
+          prompt: `Manakah penulisan ${isHira ? 'hiragana' : 'katakana'} untuk <span class="text-amber-200 font-extrabold">"${item.mean}"</span>?`,
+          options: opts,
+          opts,
+          answer: opts.indexOf(item.jp),
+          exp: `"${item.mean}" ditulis 「${item.jp}」 (${item.group || label}).`,
+          hideFuri: true,
+          key: `${label}: ${item.mean}`
+        };
+      }
+    });
+  }
+
+  function getBaseBank() {
+    return (typeof QUESTION_BANK !== 'undefined' && Array.isArray(QUESTION_BANK)) ? QUESTION_BANK : [];
+  }
+
+  function getCategoryPool(key, sub) {
+    const eb = window.EXTRA_BANKS_V31 || { jft: [], ssw: [], jlpt: [], kotoba: [] };
+    const base = getBaseBank();
+    const jftAll = (eb.jft || []).map(q => normItem(q, 'JFT-Basic')).filter(Boolean);
+    const sswAll = (eb.ssw || []).map(q => normItem(q, 'SSW')).filter(Boolean);
+    const jlptAll = (eb.jlpt || []).map(q => normItem(q, 'JLPT')).filter(Boolean);
+    const baseNorm = base.map(q => normItem(q, q.cat || 'CBT')).filter(Boolean);
+    const allExams = [...jftAll, ...sswAll, ...jlptAll, ...baseNorm];
+
+    if (key === 'jft') {
+      return [...jftAll, ...baseNorm.filter(q => /kosakata|dokkai|bunpou|tata|kaiwa|kanji/i.test(q.cat || ''))];
+    }
+    if (key === 'jlpt') {
+      if (sub && sub !== 'Semua') {
+        const lvlSet = jlptAll.filter(q => q.level === sub);
+        return lvlSet.length ? lvlSet : jlptAll;
+      }
+      return [...jlptAll, ...baseNorm];
+    }
+    if (key === 'kana') {
+      return buildKanaKotobaQuestions(sub || 'mix');
+    }
+    if (key === 'ssw') {
+      if (sub && sub !== 'Semua') {
+        const rx = new RegExp(sub, 'i');
+        const subSet = sswAll.filter(q => rx.test(q.cat || '') || rx.test(q.prompt || ''));
+        return subSet.length ? subSet : sswAll;
+      }
+      return sswAll;
+    }
+    if (key === 'choukai') {
+      return allExams.filter(q => q.audioJp || /choukai|kaiwa|mendengar|dengar/i.test(q.cat || ''));
+    }
+    if (key === 'dokkai') {
+      return allExams.filter(q => /dokkai|baca/i.test(q.cat || ''));
+    }
+    if (key === 'kanji') {
+      return allExams.filter(q => /kanji|mojigoi/i.test(q.cat || '')).map(q => ({ ...q, hideFuri: true }));
+    }
+    if (key === 'bunpou') {
+      return allExams.filter(q => /bunpou|tata|partikel|grammar/i.test(q.cat || ''));
+    }
+    // all
+    const kanaMix = buildKanaKotobaQuestions('mix').slice(0, 60);
+    return [...jftAll, ...sswAll, ...jlptAll, ...baseNorm, ...kanaMix];
+  }
+
+  const HUB_CFG = {
+    jft: {
+      title: 'JFT-Basic (A2)',
+      sub: '4 Sesi: Moji/Goi, Kaiwa, Choukai & Dokkai',
+      ico: '🇯🇵',
+      secPerQ: 50,
+      counts: [10, 20, 30, 50],
+      subLabel: '',
+      subs: []
+    },
+    jlpt: {
+      title: 'JLPT',
+      sub: 'Mojigoi, Bunpou, Dokkai & Choukai',
+      ico: '🎯',
+      secPerQ: 50,
+      counts: [10, 20, 30, 50],
+      subLabel: 'Pilih Level JLPT',
+      subs: [
+        { id: 'Semua', label: 'Semua' },
+        { id: 'N5', label: 'N5' },
+        { id: 'N4', label: 'N4' },
+        { id: 'N3', label: 'N3' },
+        { id: 'N2', label: 'N2' },
+        { id: 'N1', label: 'N1' }
+      ]
+    },
+    kana: {
+      title: 'Kotoba Hiragana & Katakana',
+      sub: 'Fokus murni kosakata Hiragana & Katakana tanpa kanji',
+      ico: 'あア',
+      secPerQ: 30,
+      counts: [10, 20, 30, 50],
+      subLabel: 'Mode Tulisan Kotoba',
+      subs: [
+        { id: 'mix', label: 'Campur' },
+        { id: 'hira', label: 'Hiragana Saja' },
+        { id: 'kata', label: 'Katakana Saja' }
+      ]
+    },
+    ssw: {
+      title: 'SSW / Ginou',
+      sub: 'Keselamatan K3, 5S, Horenso & Dunia Kerja',
+      ico: '🏭',
+      secPerQ: 48,
+      counts: [10, 20, 30, 50],
+      subLabel: 'Bidang SSW',
+      subs: [
+        { id: 'Semua', label: 'Semua' },
+        { id: 'K3', label: 'K3' },
+        { id: 'Kaigo', label: 'Kaigo' },
+        { id: 'Makanan', label: 'Makanan' },
+        { id: 'Manufaktur', label: 'Manufaktur' },
+        { id: 'Hotel', label: 'Hotel' },
+        { id: 'Konstruksi', label: 'Konstruksi' }
+      ]
+    },
+    choukai: {
+      title: 'Choukai (Mendengarkan)',
+      sub: 'Latihan audio bahasa Jepang & pemahaman lisan',
+      ico: '🎧',
+      secPerQ: 65,
+      counts: [5, 10, 15, 25],
+      subLabel: '',
+      subs: []
+    },
+    dokkai: {
+      title: 'Dokkai (Membaca)',
+      sub: 'Pemahaman teks pendek & pengumuman',
+      ico: '📄',
+      secPerQ: 75,
+      counts: [5, 10, 15, 20],
+      subLabel: '',
+      subs: []
+    },
+    kanji: {
+      title: 'Kanji Dasar',
+      sub: 'Tebak bacaan & arti kanji (furigana otomatis OFF)',
+      ico: '漢',
+      secPerQ: 40,
+      counts: [10, 20, 30, 50],
+      subLabel: '',
+      subs: []
+    },
+    bunpou: {
+      title: 'Tata Bahasa & Partikel',
+      sub: 'Pola kalimat inti & bunpou',
+      ico: '🧩',
+      secPerQ: 45,
+      counts: [10, 20, 30, 50],
+      subLabel: '',
+      subs: []
+    },
+    all: {
+      title: 'Campuran Semua Materi',
+      sub: 'Lintas JFT, JLPT, SSW & Kotoba Kana',
+      ico: '🎲',
+      secPerQ: 45,
+      counts: [10, 20, 30, 50],
+      subLabel: '',
+      subs: []
+    }
+  };
+
+  function updateHubBadges() {
+    Object.keys(HUB_CFG).forEach(k => {
+      const el = document.querySelector(`[data-ehub-cnt="${k}"]`);
+      if (el) {
+        const len = getCategoryPool(k, k === 'kana' ? 'mix' : 'Semua').length;
+        el.textContent = len + ' soal';
+      }
+    });
+  }
+
+  let activeHubKey = null;
+  let activeHubSub = 'Semua';
+
+  function fmtDurLabel(sec) {
+    const m = Math.max(1, Math.round(sec / 60));
+    return `±${m} menit`;
+  }
+
+  function renderPicker() {
+    const cfg = HUB_CFG[activeHubKey];
+    if (!cfg) return;
+    const pool = getCategoryPool(activeHubKey, activeHubSub);
+    document.getElementById('epk-ico').textContent = cfg.ico;
+    document.getElementById('epk-title').textContent = cfg.title;
+    document.getElementById('epk-sub').textContent = cfg.sub;
+    document.getElementById('epk-avail').textContent = `${pool.length} soal tersedia`;
+
+    const subWrap = document.getElementById('epk-sub-wrap');
+    const subChips = document.getElementById('epk-sub-chips');
+    const subLbl = document.getElementById('epk-sub-label');
+    if (cfg.subs && cfg.subs.length) {
+      subWrap.classList.remove('hidden');
+      subLbl.textContent = cfg.subLabel || 'Filter';
+      subChips.innerHTML = '';
+      cfg.subs.forEach(s => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'epk-chip' + (activeHubSub === s.id ? ' active' : '');
+        b.textContent = s.label;
+        b.addEventListener('click', () => {
+          activeHubSub = s.id;
+          renderPicker();
+        });
+        subChips.appendChild(b);
+      });
+    } else {
+      subWrap.classList.add('hidden');
+      subChips.innerHTML = '';
+    }
+
+    const cntBox = document.getElementById('epk-counts');
+    cntBox.innerHTML = '';
+    const uniqueOpts = [];
+    cfg.counts.forEach(n => {
+      if (n <= pool.length) uniqueOpts.push(n);
+    });
+    if (!uniqueOpts.length && pool.length > 0) uniqueOpts.push(pool.length);
+    if (pool.length > 0 && pool.length < cfg.counts[cfg.counts.length - 1] && !uniqueOpts.includes(pool.length)) {
+      uniqueOpts.push(pool.length);
+    }
+
+    uniqueOpts.slice(0, 4).forEach(n => {
+      const autoSec = Math.max(60, n * cfg.secPerQ);
+      const isAll = (n === pool.length && !cfg.counts.includes(n));
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'epk-cnt-btn';
+      b.innerHTML = `<div class="text-base font-extrabold text-white tabular-nums">${isAll ? 'Semua (' + n + ')' : n + ' Soal'}</div>
+                     <div class="text-[11px] font-bold text-sky-300 tabular-nums">⏱️ ${fmtDurLabel(autoSec)}</div>`;
+      b.addEventListener('click', () => {
+        closePicker();
+        launchHubExam(activeHubKey, cfg, pool, n, autoSec);
+      });
+      cntBox.appendChild(b);
+    });
+  }
+
+  function openPicker(key) {
+    activeHubKey = key;
+    const cfg = HUB_CFG[key];
+    if (!cfg) return;
+    activeHubSub = (cfg.subs && cfg.subs.length) ? cfg.subs[0].id : 'Semua';
+    renderPicker();
+    document.getElementById('modal-exam-picker').classList.remove('hidden');
+  }
+
+  function closePicker() {
+    document.getElementById('modal-exam-picker').classList.add('hidden');
+  }
+
+  function launchHubExam(key, cfg, pool, count, autoSec) {
+    if (!pool.length) {
+      if (typeof toast === 'function') toast('Soal untuk kategori ini belum tersedia.');
+      return;
+    }
+    const chosen = shuffleArr(pool).slice(0, count);
+    if (typeof exTimed !== 'undefined') exTimed = true;
+    window.__activeExamTrack = (key === 'jft' ? 'JFT' : key === 'ssw' ? 'SSW' : key === 'jlpt' ? 'JLPT' : key === 'kanji' ? 'Kanji' : key === 'kana' ? 'Kotoba Kana' : cfg.title);
+    const topLbl = document.getElementById('exam-top-title');
+    if (topLbl) topLbl.textContent = `CBT • ${cfg.title}`;
+    if (typeof window.startExam === 'function') {
+      window.startExam(chosen, autoSec);
+    }
+    // Ensure timer immediately displays auto-calculated time on frame 1
+    try {
+      if (typeof fmt === 'function') {
+        const tEl = document.getElementById('exam-timer');
+        if (tEl) tEl.textContent = fmt(autoSec);
+      }
+    } catch (e) {}
+    const sc = document.getElementById('app-scroll');
+    if (sc) sc.scrollTop = 0;
+  }
+
+  // Bind category rows
+  document.querySelectorAll('#exam-cat-hub [data-ehub]').forEach(btn => {
+    btn.addEventListener('click', () => openPicker(btn.dataset.ehub));
+  });
+
+  // Bind modal close
+  document.getElementById('epk-close')?.addEventListener('click', closePicker);
+  document.getElementById('modal-exam-picker')?.addEventListener('click', (e) => {
+    if (e.target.id === 'modal-exam-picker') closePicker();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePicker();
+  });
+
+  // Refresh badges whenever user switches to exam view or after content sync
+  document.querySelectorAll('[data-nav="exam"]').forEach(el => {
+    el.addEventListener('click', () => setTimeout(updateHubBadges, 60));
+  });
+  setTimeout(updateHubBadges, 350);
+  setTimeout(updateHubBadges, 1800);
 })();
 </script>
 
