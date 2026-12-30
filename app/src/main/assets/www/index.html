@@ -258,6 +258,223 @@
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./tailwind.css" />
+
+<style id="wj-v518-polish">
+  /* === v5.18 Zero-Lag Smooth Surfaces & Crisp UI/UX Layout === */
+  .glass, .glass-tile, .floating-nav, .app-topbar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .glass {
+    background: rgba(15, 23, 42, 0.88) !important;
+    border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  }
+  .glass-tile {
+    background: rgba(30, 41, 59, 0.72) !important;
+    border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  }
+  #splash-phase-1, #splash-phase-2 {
+    contain: layout paint style;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+  #splash-phase-1 .splash-ribbon,
+  #splash-phase-1 .splash-mascot,
+  #splash-phase-1 .splash-logo-in {
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+  #splash-progress-bar {
+    width: 100% !important;
+    transform-origin: left center !important;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+  /* Cleaner spacing & subtle press feedback across buttons */
+  main section > .glass {
+    border-radius: 20px !important;
+  }
+  button {
+    transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.12s ease;
+  }
+  button:active {
+    transform: scale(0.975);
+  }
+  /* Lighten heavy modal overlays (no multi-pass blur lag) */
+  #wj-update-modal, #wj-logout-modal, #wj-offline-gate {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+</style>
+
+
+<style id="wj-v519-stage1-ui">
+  /* === Stage 1 UI/UX Redesign (WebView v5.19) === */
+  main {
+    padding-bottom: 96px !important;
+  }
+  main section {
+    row-gap: 14px;
+  }
+  #view-home .grid > button,
+  #view-home .grid > a {
+    min-height: 70px;
+    border-radius: 18px !important;
+  }
+  /* Crisp Top-3 Podium & Ranked List */
+  #lb-podium {
+    align-items: flex-end !important;
+    gap: 8px !important;
+  }
+  #lb-podium > div {
+    border-radius: 18px !important;
+    background: rgba(18, 24, 38, 0.94) !important;
+  }
+  #lb-list > div {
+    border-radius: 16px !important;
+    padding: 12px 14px !important;
+    background: rgba(18, 24, 38, 0.92) !important;
+  }
+  /* Sticky "Posisi Kamu" bar above bottom nav */
+  #wj-lb-sticky-me {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: 78px;
+    z-index: 45;
+    border-radius: 16px;
+    background: rgba(27, 36, 56, 0.97);
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    padding: 10px 14px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  /* Comfortable thumb tap targets on Study, Renshu & Exam */
+  #q-opts button,
+  .lbtab,
+  .set-row {
+    min-height: 44px;
+  }
+  .lbtab {
+    border-radius: 12px !important;
+    padding: 8px 12px !important;
+  }
+  /* Cleaner Profile stat strip & Settings spacing */
+  #view-profile .glass,
+  #view-settings .glass {
+    border-radius: 20px !important;
+  }
+</style>
+
+
+<style id="wj-v520-stage2">
+  /* === Stage 2: Story Reader & Study Level Path === */
+  #story-list .story-card,
+  #story-list > div {
+    border-radius: 18px !important;
+  }
+  .story-line-jp, .st-jp, #story-list p {
+    line-height: 1.95 !important;
+  }
+  .wj-series-card {
+    border-radius: 16px;
+    padding: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: rgba(18, 24, 38, 0.94);
+    text-align: left;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .wj-series-card.active {
+    border-color: rgba(56, 189, 248, 0.75);
+    background: rgba(56, 189, 248, 0.12);
+  }
+  .wj-level-pill {
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    background: rgba(30, 41, 59, 0.72);
+    color: #e2e8f0;
+    white-space: nowrap;
+  }
+  .wj-level-pill.active {
+    background: #38bdf8;
+    border-color: #38bdf8;
+    color: #090d16;
+  }
+</style>
+
+
+<style id="wj-v521-stage3">
+  /* === Stage 3: CBT Exam Focus, Profile Stats & Native-Feel Settings === */
+  /* Exam / CBT Focus Layout */
+  #view-exam .glass {
+    border-radius: 20px !important;
+  }
+  #q-prompt, #q-context {
+    line-height: 1.9 !important;
+    letter-spacing: 0.01em;
+  }
+  #q-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px !important;
+  }
+  #q-opts button {
+    min-height: 50px !important;
+    padding: 12px 14px !important;
+    border-radius: 14px !important;
+    line-height: 1.55 !important;
+    text-align: left;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+  #q-opts button:active {
+    transform: scale(0.985);
+  }
+  #q-exp {
+    border-radius: 16px !important;
+    padding: 14px 16px !important;
+    line-height: 1.8 !important;
+    border: 1px solid rgba(56, 189, 248, 0.28) !important;
+    background: rgba(15, 23, 42, 0.96) !important;
+  }
+
+  /* Profile Symmetric Polish */
+  #view-profile .grid > div {
+    border-radius: 16px !important;
+  }
+  #pe-tabs {
+    border-radius: 16px !important;
+    padding: 5px !important;
+  }
+  #pe-tabs button {
+    min-height: 40px;
+    border-radius: 12px !important;
+  }
+
+  /* Native-Feel Settings Groups */
+  #view-settings .rounded-2xl.overflow-hidden {
+    border-radius: 18px !important;
+    border-color: rgba(148, 163, 184, 0.16) !important;
+    background: rgba(18, 24, 38, 0.92) !important;
+  }
+  #view-settings .set-row {
+    min-height: 56px !important;
+    padding: 13px 15px !important;
+  }
+  #view-settings .set-row + .set-row {
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+  }
+  #view-settings .set-row:active {
+    background: rgba(56, 189, 248, 0.1) !important;
+  }
+</style>
+
 </head>
 <body class="h-[100dvh] overflow-hidden flex flex-col">
   <!-- SPLASH PHASE 1: Smooth White Stage with Flush Edge-to-Edge Obsidian-Crimson Ribbon -->
@@ -4237,21 +4454,23 @@
       p2.style.transition = 'none';
       p2.style.opacity = '1';
       p2.style.transform = 'scale(1)';
-      bar.style.width = '0%';
+      bar.style.transform = 'scaleX(0)';
       pctEl.textContent = '0%';
       lbl.textContent = 'Menyiapkan ruang belajar...';
 
-      p1.querySelectorAll('.splash-ribbon, .splash-mascot, .splash-logo-in').forEach((el) => {
-        el.style.animation = 'none';
-        void el.offsetWidth;
-        el.style.animation = '';
+      const animEls = p1.querySelectorAll('.splash-ribbon, .splash-mascot, .splash-logo-in');
+      animEls.forEach((el) => { el.style.animation = 'none'; });
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          animEls.forEach((el) => { el.style.animation = ''; });
+        });
       });
 
       let finishCalled = false;
       function finishLoadingToNext() {
         if (finishCalled) return;
         finishCalled = true;
-        bar.style.width = '100%';
+        bar.style.transform = 'scaleX(1)';
         pctEl.textContent = '100%';
         lbl.textContent = 'Siap! 一緒に学ぼう！';
         p1.classList.add('hidden'); p1.style.display = 'none';
@@ -4291,7 +4510,7 @@
           const t = Math.min(1, (now - start) / duration);
           const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
           const p = Math.round(eased * 100);
-          bar.style.width = `${p}%`;
+          bar.style.transform = `scaleX(${eased.toFixed(4)})`;
           pctEl.textContent = `${p}%`;
           if (p < 35) lbl.textContent = 'Menyiapkan ruang belajar...';
           else if (p < 70) lbl.textContent = 'Memuat kosakata & CBT...';
@@ -8952,6 +9171,148 @@
       applyStoryScriptMode();
     }
   }, 900);
+})();
+</script>
+
+
+<div id="wj-lb-sticky-me">
+  <div class="flex items-center gap-3 min-w-0">
+    <span id="wj-lb-me-rank" class="text-amber-300 font-extrabold text-sm tabular-nums w-8">#1</span>
+    <div class="min-w-0">
+      <div id="wj-lb-me-name" class="text-xs font-extrabold text-white truncate">Kamu</div>
+      <div id="wj-lb-me-sub" class="text-[10.5px] text-slate-300 truncate">Posisi kamu saat ini</div>
+    </div>
+  </div>
+  <span id="wj-lb-me-score" class="text-xs font-extrabold text-sky-300 tabular-nums shrink-0">0 XP</span>
+</div>
+<script>
+(function () {
+  function syncStickyMe() {
+    const bar = document.getElementById('wj-lb-sticky-me');
+    const lbView = document.getElementById('view-leaderboard');
+    if (!bar || !lbView) return;
+    const isVisible = !lbView.classList.contains('hidden');
+    bar.style.display = isVisible ? 'flex' : 'none';
+    if (!isVisible || typeof state !== 'object' || !state) return;
+    const rankEl = document.getElementById('lb-your-rank');
+    document.getElementById('wj-lb-me-rank').textContent = rankEl ? rankEl.textContent : '#1';
+    document.getElementById('wj-lb-me-name').textContent = (state.name || 'Kamu') + ' (Kamu)';
+    const lv = Math.floor((state.xp || 0) / 100) + 1;
+    document.getElementById('wj-lb-me-sub').textContent = `Lv.${lv} • 🔥 ${state.streak || 0} hari`;
+    const tab = (typeof lbTab !== 'undefined' ? lbTab : 'xp');
+    const score = tab === 'streak' ? `🔥 ${state.streak || 0}h`
+      : tab === 'jft' ? `JFT ${Number(state.bestJft || state.bestCbt || 0)}%`
+      : tab === 'jlpt' ? `JLPT ${Number(state.bestJlpt || state.bestCbt || 0)}%`
+      : tab === 'ssw' ? `SSW ${Number(state.bestSsw || state.bestCbt || 0)}%`
+      : `${state.xp || 0} XP`;
+    document.getElementById('wj-lb-me-score').textContent = score;
+  }
+  setInterval(syncStickyMe, 600);
+})();
+</script>
+
+
+<script>
+// === Stage 2: Story Series Rack (4 Genres × 5 Vol) + Study Level Path (Dasar Kana -> N5-N1) ===
+(function () {
+  const SERIES = [
+    { key: 'all', title: 'Semua Seri', sub: '20 Vol • 300 Bab', icon: '📚', vols: null },
+    { key: 'life', title: 'Slice of Life', sub: 'Vol 1–5 • Harian', icon: '🌸', vols: [1, 2, 3, 4, 5] },
+    { key: 'work', title: 'Kerja Jepang', sub: 'Vol 6–10 • SSW', icon: '💼', vols: [6, 7, 8, 9, 10] },
+    { key: 'campus', title: 'Misteri Kampus', sub: 'Vol 11–15 • Seru', icon: '🔍', vols: [11, 12, 13, 14, 15] },
+    { key: 'culture', title: 'Budaya & Trip', sub: 'Vol 16–20 • N3–N1', icon: '⛩️', vols: [16, 17, 18, 19, 20] }
+  ];
+  window._wjActiveSeries = 'all';
+
+  function applySeriesFilter() {
+    const list = document.getElementById('story-list');
+    if (!list) return;
+    const s = SERIES.find((x) => x.key === window._wjActiveSeries) || SERIES[0];
+    if (!s.vols) {
+      list.querySelectorAll(':scope > *').forEach((el) => { el.style.display = ''; });
+      return;
+    }
+    list.querySelectorAll(':scope > *').forEach((el, idx) => {
+      const txt = el.textContent || '';
+      const m = txt.match(/(?:Vol(?:ume)?\s*\.?\s*)(\d{1,2})/i);
+      const volNum = m ? Number(m[1]) : (idx + 1);
+      el.style.display = s.vols.includes(volNum) ? '' : 'none';
+    });
+  }
+
+  function injectStorySeriesRack() {
+    const view = document.getElementById('view-story');
+    const crumb = document.getElementById('story-breadcrumb');
+    if (!view || !crumb || document.getElementById('wj-series-rack')) return;
+    const rack = document.createElement('div');
+    rack.id = 'wj-series-rack';
+    rack.className = 'grid grid-cols-2 gap-2';
+    rack.innerHTML = SERIES.map((s) => `
+      <button type="button" data-series="${s.key}" class="wj-series-card ${s.key === window._wjActiveSeries ? 'active' : ''}">
+        <div class="flex items-center gap-2">
+          <span class="text-base">${s.icon}</span>
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-white truncate">${s.title}</div>
+            <div class="text-[10px] text-slate-300 truncate">${s.sub}</div>
+          </div>
+        </div>
+      </button>
+    `).join('');
+    crumb.parentNode.insertBefore(rack, crumb);
+    rack.querySelectorAll('[data-series]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window._wjActiveSeries = btn.dataset.series;
+        rack.querySelectorAll('[data-series]').forEach((b) => b.classList.toggle('active', b.dataset.series === window._wjActiveSeries));
+        applySeriesFilter();
+      });
+    });
+  }
+
+  function injectStudyLevelBar() {
+    const view = document.getElementById('view-study');
+    if (!view || document.getElementById('wj-study-level-bar')) return;
+    const bar = document.createElement('div');
+    bar.id = 'wj-study-level-bar';
+    bar.className = 'glass rounded-2xl p-2.5 flex flex-col gap-2 border border-white/10';
+    const levels = [
+      { id: 'kana', label: 'Dasar Kana' },
+      { id: 'N5', label: 'JLPT N5' },
+      { id: 'N4', label: 'JLPT N4' },
+      { id: 'N3', label: 'JLPT N3' },
+      { id: 'N2', label: 'JLPT N2' },
+      { id: 'N1', label: 'JLPT N1' }
+    ];
+    bar.innerHTML = `
+      <div class="text-[10.5px] font-bold text-slate-300 px-0.5">Jalur Level Belajar</div>
+      <div class="flex gap-1.5 overflow-x-auto pb-0.5">
+        ${levels.map((l, i) => `<button type="button" data-lvlpath="${l.id}" class="wj-level-pill ${i === 0 ? 'active' : ''}">${l.label}</button>`).join('')}
+      </div>
+    `;
+    view.insertBefore(bar, view.firstChild);
+    bar.querySelectorAll('[data-lvlpath]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lvl = btn.dataset.lvlpath;
+        bar.querySelectorAll('[data-lvlpath]').forEach((b) => b.classList.toggle('active', b === btn));
+        if (lvl === 'kana' && typeof nav === 'function') {
+          nav('trace');
+        } else if (typeof toast === 'function') {
+          toast(`Fokus level: ${lvl}`);
+        }
+      });
+    });
+  }
+
+  setInterval(() => {
+    const vs = document.getElementById('view-story');
+    if (vs && !vs.classList.contains('hidden')) {
+      injectStorySeriesRack();
+      applySeriesFilter();
+    }
+    const vst = document.getElementById('view-study');
+    if (vst && !vst.classList.contains('hidden')) {
+      injectStudyLevelBar();
+    }
+  }, 850);
 })();
 </script>
 
