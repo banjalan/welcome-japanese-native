@@ -6563,18 +6563,29 @@
     } catch (e) {}
   };
 
-  // Real Firestore chat updates
+  // Track last seen message timestamps so initial load never spams old notifications
+  const _wjNotifInit = window._wjNotifInit || (window._wjNotifInit = {});
+  const _wjNotifLastTs = window._wjNotifLastTs || (window._wjNotifLastTs = {});
+
+  // Real Firestore chat updates (triggers heads-up notif for NEW incoming friend messages)
   window.__onFirebaseChatUpdate = function(peerId, arrStr) {
     try {
       const msgs = JSON.parse(arrStr);
       if (!Array.isArray(msgs)) return;
       if (!state.chats) state.chats = {};
-      const prevLen = (state.chats[peerId] || []).length;
+      const prevArr = state.chats[peerId] || [];
+      const prevLen = prevArr.length;
+      const last = msgs.length ? msgs[msgs.length - 1] : null;
+      const lastTs = last ? Number(last.ts || 0) : 0;
+      const prevTs = Number(_wjNotifLastTs[peerId] || 0);
       state.chats[peerId] = msgs;
       if (typeof saveState === 'function') saveState();
-      if (msgs.length > prevLen) {
-        const last = msgs[msgs.length - 1];
-        if (last && !last.me && window.AndroidBridge && window.AndroidBridge.showMessageNotification) {
+      if (!_wjNotifInit[peerId]) {
+        _wjNotifInit[peerId] = true;
+        _wjNotifLastTs[peerId] = lastTs;
+      } else if (last && !last.me && (lastTs > prevTs || msgs.length > prevLen)) {
+        _wjNotifLastTs[peerId] = lastTs;
+        if (window.AndroidBridge && typeof window.AndroidBridge.showMessageNotification === 'function') {
           window.AndroidBridge.showMessageNotification(last.fromName || peerId, last.txt || 'Pesan baru');
         }
       }
@@ -6584,14 +6595,28 @@
     } catch (e) {}
   };
 
-  // Real Firestore WJ-OFFICIAL event broadcasts
+  // Real Firestore WJ-OFFICIAL community/event broadcasts (triggers heads-up notif for NEW posts)
   window.__onFirebaseOfficialEvents = function(arrStr) {
     try {
       const events = JSON.parse(arrStr);
       if (!Array.isArray(events) || !events.length) return;
       if (!state.chats) state.chats = {};
+      const prevArr = state.chats['WJ-OFFICIAL'] || [];
+      const prevLen = prevArr.length;
+      const last = events[events.length - 1];
+      const lastTs = last ? Number(last.ts || 0) : 0;
+      const prevTs = Number(_wjNotifLastTs['WJ-OFFICIAL'] || 0);
       state.chats['WJ-OFFICIAL'] = events;
       if (typeof saveState === 'function') saveState();
+      if (!_wjNotifInit['WJ-OFFICIAL']) {
+        _wjNotifInit['WJ-OFFICIAL'] = true;
+        _wjNotifLastTs['WJ-OFFICIAL'] = lastTs;
+      } else if (last && !last.me && (lastTs > prevTs || events.length > prevLen)) {
+        _wjNotifLastTs['WJ-OFFICIAL'] = lastTs;
+        if (window.AndroidBridge && typeof window.AndroidBridge.showMessageNotification === 'function') {
+          window.AndroidBridge.showMessageNotification('Komunitas • ' + (last.fromName || 'Welcome Japanese'), last.txt || 'Pesan komunitas baru');
+        }
+      }
       if (typeof activeChatPeer !== 'undefined' && activeChatPeer && activeChatPeer.id === 'WJ-OFFICIAL') {
         if (typeof renderChat === 'function') renderChat();
       }

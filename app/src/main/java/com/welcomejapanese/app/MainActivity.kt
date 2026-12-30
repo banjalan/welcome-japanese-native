@@ -70,7 +70,7 @@ class MainActivity : ComponentActivity() {
         val results: Array<Uri>? = try {
             WebChromeClient.FileChooserParams.parseResult(result.resultCode, result.data)
                 ?: if (result.resultCode == Activity.RESULT_OK && result.data?.data != null) {
-                    arrayOf(result.data!!.data!!)
+                    result.data?.data?.let { arrayOf(it) }
                 } else null
         } catch (_: Exception) {
             null
@@ -123,7 +123,7 @@ class MainActivity : ComponentActivity() {
         store = SessionStore(this)
         fb = FirebaseSyncManager(this) { js ->
             runOnUiThread {
-                if (::webView.isInitialized) webView.evaluateJavascript(js, null)
+                if (!isFinishing && !isDestroyed && ::webView.isInitialized) webView.evaluateJavascript(js, null)
             }
         }
 
@@ -131,7 +131,7 @@ class MainActivity : ComponentActivity() {
             setBackgroundColor(Color.parseColor("#060D1C"))
         }
         val statusPill = TextView(this).apply {
-            text = "v5.5 • Memulai..."
+            text = "Memulai..."
             setBackgroundColor(Color.parseColor("#CC0F172A"))
             setTextColor(Color.parseColor("#7DD3FC"))
             textSize = 10f
@@ -275,18 +275,24 @@ class MainActivity : ComponentActivity() {
         bootPill = statusPill
         setContentView(root)
 
+        updater = AppUpdater(this) { fnName, json ->
+            webView.post {
+                if (!isFinishing && !isDestroyed && ::webView.isInitialized) {
+                    val safe = json.replace("\\", "\\\\").replace("'", "\\'")
+                    webView.evaluateJavascript("if(window.$fnName){try{window.$fnName(JSON.parse('$safe'));}catch(e){}}", null)
+                }
+            }
+        }
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState)
         } else {
-            updater = AppUpdater(this) { fnName, json ->
-            webView.post {
-                val safe = json.replace("\\", "\\\\").replace("'", "\\'")
-                webView.evaluateJavascript("if(window.$fnName){try{window.$fnName(JSON.parse('$safe'));}catch(e){}}", null)
+            webView.loadUrl("file:///android_asset/www/index.html")
+        }
+        webView.postDelayed({
+            if (!isFinishing && !isDestroyed && ::updater.isInitialized) {
+                updater.checkForUpdates(false)
             }
-        }
-        webView.postDelayed({ updater.checkForUpdates(false) }, 3500L)
-        webView.loadUrl("file:///android_asset/www/index.html")
-        }
+        }, 3500L)
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -296,7 +302,7 @@ class MainActivity : ComponentActivity() {
                     val state = raw?.trim('"') ?: "home"
                     if (state == "home") {
                         runOnUiThread {
-                            android.app.AlertDialog.Builder(this@MainActivity)
+                            if (!isFinishing && !isDestroyed) android.app.AlertDialog.Builder(this@MainActivity)
                                 .setTitle("Keluar dari Welcome Japanese?")
                                 .setMessage("Yakin ingin keluar dari aplikasi?")
                                 .setNegativeButton("Batal", null)
@@ -532,7 +538,9 @@ class MainActivity : ComponentActivity() {
                     .setAutoCancel(true)
                     .setContentIntent(pi)
                     .build()
-                nm.notify((System.currentTimeMillis() % 100000).toInt(), n)
+                val canNotify = Build.VERSION.SDK_INT < 33 ||
+                    ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+                if (canNotify) nm.notify((System.currentTimeMillis() % 100000).toInt(), n)
                 true
             }.getOrDefault(false)
         }
