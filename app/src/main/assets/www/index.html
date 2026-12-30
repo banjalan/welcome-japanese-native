@@ -475,6 +475,554 @@
   }
 </style>
 
+
+<style id="wj-v527-master-polish">
+  /* === v5.27 Global UI/UX Master Polish (60fps GPU-only, OLED-safe, Light-safe) === */
+
+  /* 1. Typography & Japanese Readability */
+  body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    line-height: 1.48;
+  }
+  .jp-text, ruby {
+    line-height: 1.88;
+    letter-spacing: 0.015em;
+  }
+  ruby rt {
+    font-size: 0.56em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    opacity: 0.92;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 2. Safe Scrolling, Bottom Nav Clearance & Header Separation */
+  #app-scroll {
+    -webkit-overflow-scrolling: touch;
+    scroll-padding-top: 72px;
+    padding-bottom: 108px !important;
+  }
+  #app-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 3. Unified Surface Elevation & Crisp Hairline Borders */
+  .glass {
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.11);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.22);
+  }
+  .glass-tile {
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    transition: transform 0.12s ease, border-color 0.16s ease, background-color 0.16s ease;
+  }
+  .glass-tile:active,
+  button:active {
+    transform: scale(0.975);
+  }
+  button:focus-visible {
+    outline: 2px solid rgba(56, 189, 248, 0.65);
+    outline-offset: 2px;
+  }
+
+  /* 4. Consistent Vertical Spacing Rhythm Across All 14 Views */
+  #view-home > *,
+  #view-levels > *,
+  #view-study > *,
+  #view-story > *,
+  #view-renshu > *,
+  #view-exam > *,
+  #view-leaderboard > *,
+  #view-friends > *,
+  #view-profile > *,
+  #view-profile-edit > *,
+  #view-settings > * {
+    margin-top: 0;
+  }
+  #view-home,
+  #view-levels,
+  #view-study,
+  #view-story,
+  #view-renshu,
+  #view-exam,
+  #view-leaderboard,
+  #view-friends,
+  #view-profile,
+  #view-profile-edit,
+  #view-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #view-home.hidden,
+  #view-levels.hidden,
+  #view-study.hidden,
+  #view-story.hidden,
+  #view-renshu.hidden,
+  #view-exam.hidden,
+  #view-leaderboard.hidden,
+  #view-friends.hidden,
+  #view-profile.hidden,
+  #view-profile-edit.hidden,
+  #view-settings.hidden {
+    display: none !important;
+  }
+
+  /* 5. Comfortable Tap Targets & Button Polish */
+  #renshu-level-bar .rlvl-btn,
+  #renshu-mode-bar .rmode-btn,
+  #btn-renshu-back,
+  #btn-story-back,
+  #btn-story-furi,
+  #sr-play-all,
+  #sr-rate-slow,
+  #sr-rate-norm {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #renshu-list .ropt {
+    min-height: 48px;
+    line-height: 1.45;
+    padding: 10px 12px;
+    border-radius: 14px;
+    transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease;
+  }
+  #renshu-list .rexp {
+    border-left: 3px solid rgba(45, 212, 191, 0.85);
+    line-height: 1.55;
+  }
+
+  /* 6. Story Reader Comfort */
+  #view-story #story-list .glass.rounded-2xl.p-3 {
+    padding: 14px 15px;
+    border-radius: 18px;
+  }
+  #view-story .story-furi {
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+
+  /* 7. CBT Exam Focus Polish */
+  #q-prompt {
+    line-height: 1.92;
+    letter-spacing: 0.015em;
+  }
+  #q-opts button {
+    min-height: 52px;
+    border-radius: 16px;
+    padding: 11px 14px;
+    line-height: 1.5;
+  }
+  #q-exp {
+    border-left: 3px solid rgba(56, 189, 248, 0.85);
+    line-height: 1.6;
+  }
+
+  /* 8. Settings & Profile Row Uniformity */
+  #view-settings button.w-full.text-left {
+    min-height: 56px;
+    border-radius: 18px;
+  }
+  #view-profile .glass {
+    border-radius: 22px;
+  }
+
+  /* 9. Bottom Navigation Bar Crisp Alignment */
+  nav.fixed.bottom-0 {
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
+  }
+  nav.fixed.bottom-0 button {
+    min-height: 48px;
+    border-radius: 14px;
+  }
+
+  /* 10. Pure OLED Black Mode Preservation */
+  body.wj-oled {
+    background: #000000 !important;
+  }
+  body.wj-oled .glass {
+    background-color: #0b0e14 !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    box-shadow: none !important;
+  }
+  body.wj-oled .glass-tile {
+    background-color: #111622 !important;
+    border-color: rgba(255, 255, 255, 0.11) !important;
+  }
+  body.wj-oled #app-header,
+  body.wj-oled nav.fixed.bottom-0 {
+    background-color: #05070a !important;
+    border-color: rgba(255, 255, 255, 0.11) !important;
+  }
+
+  /* 11. Light Theme Clean Contrast Safeguard */
+  body.theme-light .glass,
+  body.theme-light .glass-tile {
+    border-color: rgba(15, 23, 42, 0.10);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  body.theme-light #app-header,
+  body.theme-light nav.fixed.bottom-0 {
+    border-color: rgba(15, 23, 42, 0.10);
+    box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
+  }
+</style>
+
+
+<style id="wj-v528-pro-overhaul">
+  /* === v5.28 Professional Full-App Visual Overhaul (60fps, OLED-safe, Light-safe) === */
+
+  :root {
+    --wj-pro-surface: rgba(15, 23, 42, 0.90);
+    --wj-pro-surface-elev: rgba(23, 33, 56, 0.94);
+    --wj-pro-border: rgba(255, 255, 255, 0.10);
+    --wj-pro-border-strong: rgba(255, 255, 255, 0.16);
+    --wj-pro-r-xl: 22px;
+    --wj-pro-r-lg: 18px;
+    --wj-pro-r-md: 14px;
+    --wj-pro-accent: #38bdf8;
+    --wj-pro-pink: #f472b6;
+    --wj-pro-teal: #2dd4bf;
+  }
+
+  /* Global Inputs, Search Bars & Selects */
+  input[type="text"],
+  input[type="search"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  textarea,
+  select {
+    border-radius: var(--wj-pro-r-md) !important;
+    border: 1px solid var(--wj-pro-border) !important;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none !important;
+    border-color: rgba(56, 189, 248, 0.65) !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14) !important;
+  }
+
+  /* Unified Modal Sheets (Tambah Kontak, Confirm, Onboarding, etc.) */
+  .fixed.inset-0 > .glass,
+  .fixed.inset-0 > div > .glass {
+    border-radius: 24px !important;
+    border: 1px solid var(--wj-pro-border-strong) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55) !important;
+  }
+
+  /* 1. HOME (#view-home) */
+  #view-home .glass {
+    border-radius: var(--wj-pro-r-xl);
+    border-color: var(--wj-pro-border);
+  }
+  #view-home .glass-tile {
+    border-radius: var(--wj-pro-r-lg);
+    min-height: 76px;
+    border-color: var(--wj-pro-border);
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01));
+  }
+  #view-home .grid {
+    gap: 10px;
+  }
+
+  /* 2. PERINGKAT (#view-leaderboard) */
+  #lb-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 4px 2px 6px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #lb-tabs::-webkit-scrollbar { display: none; }
+  #lb-tabs button {
+    border-radius: 999px !important;
+    min-height: 36px;
+    padding: 6px 14px !important;
+    white-space: nowrap;
+    font-weight: 700;
+    border: 1px solid var(--wj-pro-border);
+  }
+  #lb-podium {
+    gap: 8px !important;
+    align-items: end !important;
+    padding-top: 6px;
+  }
+  #lb-podium > div {
+    border-radius: 20px !important;
+    border: 1px solid var(--wj-pro-border-strong) !important;
+    padding: 12px 8px !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 22px rgba(0,0,0,0.22);
+  }
+  #lb-list > div,
+  #lb-list > button {
+    min-height: 60px;
+    border-radius: var(--wj-pro-r-lg) !important;
+    border: 1px solid var(--wj-pro-border) !important;
+    padding: 10px 14px !important;
+    margin-bottom: 8px;
+  }
+  #lb-your-rank {
+    border-radius: 18px !important;
+    border: 1px solid rgba(56, 189, 248, 0.38) !important;
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.38) !important;
+  }
+  #btn-open-friends-lb {
+    min-height: 44px;
+    border-radius: var(--wj-pro-r-md) !important;
+    font-weight: 800;
+  }
+
+  /* 3. CHAT, KONTAK, TAMBAH KONTAK & KOMUNITAS (#view-friends) */
+  #my-uid-pill {
+    border-radius: 999px !important;
+    padding: 6px 12px !important;
+    border: 1px solid rgba(56, 189, 248, 0.30) !important;
+    font-variant-numeric: tabular-nums;
+  }
+  #wa-chat-search {
+    min-height: 44px;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    border-radius: 999px !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
+  }
+  #friends-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #friends-list > div,
+  #friends-list > button {
+    min-height: 68px;
+    border-radius: var(--wj-pro-r-lg) !important;
+    border: 1px solid var(--wj-pro-border) !important;
+    padding: 11px 13px !important;
+    transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+  }
+  #chat-panel {
+    border-radius: 22px !important;
+    border: 1px solid var(--wj-pro-border-strong) !important;
+    overflow: hidden;
+  }
+  #btn-close-chat {
+    min-height: 36px;
+    min-width: 36px;
+    border-radius: 12px !important;
+  }
+  #chat-messages {
+    padding: 12px 10px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  #chat-messages > div {
+    border-radius: 16px;
+    line-height: 1.48;
+  }
+  #chat-streak-badge {
+    border-radius: 999px !important;
+    padding: 3px 9px !important;
+    font-variant-numeric: tabular-nums;
+  }
+  #chat-media-drawer {
+    border-top: 1px solid var(--wj-pro-border) !important;
+    border-radius: 18px 18px 0 0 !important;
+  }
+
+  /* 4. PEMILIHAN SOAL, SEBELUM UJIAN & UJIAN (#view-levels, #view-exam) */
+  #view-levels .glass,
+  #view-levels button {
+    border-radius: var(--wj-pro-r-lg);
+  }
+  #view-levels button.w-full {
+    min-height: 62px;
+    padding: 12px 15px;
+    border: 1px solid var(--wj-pro-border);
+  }
+  #exam-start {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #exam-lobby-best {
+    border-radius: var(--wj-pro-r-xl) !important;
+    border: 1px solid rgba(45, 212, 191, 0.28) !important;
+    padding: 14px 16px !important;
+  }
+  #ex-cfg-track,
+  #ex-cfg-lvl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #ex-cfg-track button,
+  #ex-cfg-lvl button {
+    min-height: 44px;
+    border-radius: var(--wj-pro-r-md) !important;
+    border: 1px solid var(--wj-pro-border);
+    font-weight: 700;
+  }
+  #q-prompt {
+    font-size: 1.03rem;
+    line-height: 1.92;
+    padding: 4px 2px;
+  }
+  #q-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  #q-opts button {
+    min-height: 54px;
+    border-radius: 16px !important;
+    border: 1px solid var(--wj-pro-border);
+    padding: 12px 14px;
+    text-align: left;
+  }
+  #q-exp {
+    border-radius: 16px !important;
+    border-left: 3px solid var(--wj-pro-accent) !important;
+    padding: 12px 14px !important;
+    line-height: 1.62;
+  }
+
+  /* 5. CERITA (#view-story) */
+  #story-breadcrumb {
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--wj-pro-border);
+  }
+  #sr-continue-btn {
+    border-radius: 20px !important;
+    padding: 15px !important;
+    box-shadow: 0 10px 26px rgba(244, 114, 182, 0.14);
+  }
+  #view-story .sv-btn {
+    border-radius: 20px !important;
+    padding: 15px !important;
+  }
+  #view-story .sc-btn {
+    border-radius: 16px !important;
+    min-height: 56px;
+  }
+
+  /* 6. RENSHU (#view-renshu) */
+  #renshu-mode-bar {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--wj-pro-border);
+    border-radius: 16px;
+    padding: 4px;
+    gap: 4px !important;
+  }
+  #renshu-mode-bar .rmode-btn {
+    border-radius: 12px !important;
+    min-height: 38px;
+    border: none !important;
+  }
+  #renshu-level-bar {
+    padding: 2px 2px 6px;
+    gap: 6px !important;
+  }
+  #renshu-level-bar .rlvl-btn {
+    border-radius: 999px !important;
+    padding: 6px 14px !important;
+    min-height: 36px;
+  }
+  #renshu-list .ropt {
+    min-height: 50px;
+    border-radius: 14px !important;
+  }
+
+  /* 7. PROFIL, EDIT PROFIL & RIWAYAT (#view-profile, #view-profile-edit) */
+  #vp-banner-box {
+    border-radius: 24px !important;
+    border: 1px solid var(--wj-pro-border-strong);
+    overflow: hidden;
+  }
+  #vp-avatar {
+    border-width: 3px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.40);
+  }
+  #btn-open-settings {
+    min-height: 40px;
+    min-width: 40px;
+    border-radius: 14px !important;
+    border: 1px solid var(--wj-pro-border-strong);
+  }
+  #view-profile .grid > .glass,
+  #view-profile .grid > div {
+    border-radius: 18px;
+  }
+  #view-profile-edit #ed-prev-banner {
+    border-radius: 20px !important;
+    border: 1px solid var(--wj-pro-border-strong);
+    overflow: hidden;
+  }
+  #btn-back-from-edit-profile {
+    min-height: 40px;
+    border-radius: 12px !important;
+  }
+
+  /* 8. PENGATURAN (#view-settings) */
+  #set-top-account-card {
+    border-radius: 22px !important;
+    border: 1px solid rgba(56, 189, 248, 0.28) !important;
+    padding: 16px !important;
+    background-image: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(168,85,247,0.08));
+  }
+  #set-page-main button.w-full.text-left {
+    min-height: 58px;
+    border-radius: 18px !important;
+    border: 1px solid var(--wj-pro-border) !important;
+    padding: 12px 14px !important;
+  }
+  #wj-content-status-card {
+    border-radius: 20px !important;
+    padding: 15px !important;
+  }
+  #btn-set-back {
+    min-height: 38px;
+    border-radius: 12px !important;
+  }
+
+  /* 9. PURE OLED & LIGHT MODE PARITY */
+  body.wj-oled #set-top-account-card,
+  body.wj-oled #lb-your-rank,
+  body.wj-oled #chat-panel {
+    background-color: #090c12 !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    box-shadow: none !important;
+  }
+  body.theme-light #wa-chat-search,
+  body.theme-light #renshu-mode-bar,
+  body.theme-light #story-breadcrumb {
+    background: rgba(15, 23, 42, 0.05) !important;
+    border-color: rgba(15, 23, 42, 0.10) !important;
+  }
+</style>
+
 </head>
 <body class="h-[100dvh] overflow-hidden flex flex-col">
   <!-- SPLASH PHASE 1: Smooth White Stage with Flush Edge-to-Edge Obsidian-Crimson Ribbon -->
@@ -1988,7 +2536,7 @@
         </div>
         <div>
           <div class="text-base font-extrabold text-white">Welcome Japanese</div>
-          <div id="about-ver-badge" class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-pink-400/15 border border-pink-300/30 text-[10px] font-bold text-pink-200">v5.26.0-prod • Build 58</div>
+          <div id="about-ver-badge" class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-pink-400/15 border border-pink-300/30 text-[10px] font-bold text-pink-200">v5.28.0-pro-ui • Build 60</div>
         </div>
         <div id="wj-content-status-card" class="rounded-2xl p-3.5 bg-sky-500/10 border border-sky-300/25 text-left space-y-2 text-[11px]">
           <div class="flex items-center justify-between gap-2">
