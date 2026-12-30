@@ -103,6 +103,38 @@ class MainActivity : ComponentActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // === Built-in Crash Logger (saves exact stacktrace & shows on next launch) ===
+        val crashFile = java.io.File(filesDir, "last_crash.txt")
+        val prevHandler = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
+            runCatching {
+                val info = "Thread: ${thread.name}\nTime: ${java.util.Date()}\nVersion: ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})\n\n" +
+                    throwable.stackTraceToString().take(4000)
+                crashFile.writeText(info)
+            }
+            prevHandler?.uncaughtException(thread, throwable)
+        }
+        if (crashFile.exists()) {
+            val crashLog = runCatching { crashFile.readText() }.getOrDefault("")
+            if (crashLog.isNotBlank()) {
+                window.decorView.post {
+                    if (!isFinishing && !isDestroyed) {
+                        android.app.AlertDialog.Builder(this@MainActivity)
+                            .setTitle("Log Crash Terakhir")
+                            .setMessage(crashLog.take(1800))
+                            .setPositiveButton("Salin Log") { _, _ ->
+                                val cb = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                                cb.setPrimaryClip(android.content.ClipData.newPlainText("wj_crash", crashLog))
+                                android.widget.Toast.makeText(this@MainActivity, "Log crash disalin!", android.widget.Toast.LENGTH_SHORT).show()
+                                runCatching { crashFile.delete() }
+                            }
+                            .setNegativeButton("Tutup") { _, _ -> runCatching { crashFile.delete() } }
+                            .setCancelable(false)
+                            .show()
+                    }
+                }
+            }
+        }
 
         window.statusBarColor = Color.parseColor("#060D1C")
         window.navigationBarColor = Color.parseColor("#060D1C")
