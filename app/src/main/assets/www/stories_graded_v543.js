@@ -2022,5 +2022,1031 @@ window.STORIES_GRADED_V543 = [
         "m": "ketulusan"
       }
     ]
+  },
+  {
+    "id": "g_n5_09",
+    "level": "N5",
+    "grade": "Kelas 1–2 SD Jepang",
+    "titleJp": "としょかんの ほん",
+    "titleId": "Buku di Perpustakaan",
+    "summary": "Meminjam buku bergambar yang seru di perpustakaan dekat rumah.",
+    "lines": [
+      {
+        "j": "きょうは にちようびです。",
+        "f": "きょうは にちようびです。",
+        "m": "Hari ini adalah hari Minggu."
+      },
+      {
+        "j": "わたしは としょかんへ いきました。",
+        "f": "わたしは としょかんへ いきました。",
+        "m": "Saya pergi ke perpustakaan."
+      },
+      {
+        "j": "としょかんは とても しずかです。",
+        "f": "としょかんは とても しずかです。",
+        "m": "Perpustakaan sangat tenang."
+      },
+      {
+        "j": "あおい えほんを かりました。",
+        "f": "あおい えほんを かりました。",
+        "m": "Saya meminjam buku bergambar berwarna biru."
+      },
+      {
+        "j": "いえで ゆっくり よみたいです。",
+        "f": "いえで ゆっくり よみたいです。",
+        "m": "Saya ingin membacanya dengan santai di rumah."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "図書館",
+        "r": "としょかん",
+        "m": "perpustakaan"
+      },
+      {
+        "j": "静か",
+        "r": "しずか",
+        "m": "tenang"
+      },
+      {
+        "j": "絵本",
+        "r": "えほん",
+        "m": "buku bergambar"
+      },
+      {
+        "j": "借りる",
+        "r": "かりる",
+        "m": "meminjam"
+      },
+      {
+        "j": "読む",
+        "r": "よむ",
+        "m": "membaca"
+      }
+    ]
+  },
+  {
+    "id": "g_n5_10",
+    "level": "N5",
+    "grade": "Kelas 1–2 SD Jepang",
+    "titleJp": "あたらしい くつ",
+    "titleId": "Sepatu Baru",
+    "summary": "Membeli sepatu lari baru yang ringan dan nyaman bersama ayah.",
+    "lines": [
+      {
+        "j": "きのう、ちちと デパートへ いきました。",
+        "f": "きのう、ちちと デパートへ いきました。",
+        "m": "Kemarin saya pergi ke pusat perbelanjaan bersama ayah."
+      },
+      {
+        "j": "しろい くつを みつけました。",
+        "f": "しろい くつを みつけました。",
+        "m": "Saya menemukan sepatu berwarna putih."
+      },
+      {
+        "j": "「これ、かるくて はきやすいね。」",
+        "f": "「これ、かるくて はきやすいね。」",
+        "m": "\"Ini ringan dan nyaman dipakai ya.\""
+      },
+      {
+        "j": "ちちが かってくれました。",
+        "f": "ちちが かってくれました。",
+        "m": "Ayah membelikannya untuk saya."
+      },
+      {
+        "j": "あした、がっこうで はくのが たのしみです。",
+        "f": "あした、がっこうで はくのが たのしみです。",
+        "m": "Saya tidak sabar memakainya di sekolah besok."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "靴",
+        "r": "くつ",
+        "m": "sepatu"
+      },
+      {
+        "j": "見つける",
+        "r": "みつける",
+        "m": "menemukan"
+      },
+      {
+        "j": "軽い",
+        "r": "かるい",
+        "m": "ringan"
+      },
+      {
+        "j": "買う",
+        "r": "かう",
+        "m": "membeli"
+      },
+      {
+        "j": "楽しみ",
+        "r": "たのしみ",
+        "m": "menantikan / senang"
+      }
+    ]
+  },
+  {
+    "id": "g_n5_11",
+    "level": "N5",
+    "grade": "Kelas 1–2 SD Jepang",
+    "titleJp": "でんしゃの まどから",
+    "titleId": "Dari Jendela Kereta",
+    "summary": "Melihat pemandangan gunung dan laut dari jendela kereta pagi.",
+    "lines": [
+      {
+        "j": "あさはやく でんしゃに のりました。",
+        "f": "あさはやく でんしゃに のりました。",
+        "m": "Pagi-pagi sekali saya naik kereta."
+      },
+      {
+        "j": "まどの そとに やまが みえました。",
+        "f": "まどの そとに やまが みえました。",
+        "m": "Di luar jendela terlihat gunung."
+      },
+      {
+        "j": "すこし たってから、うみも みえました。",
+        "f": "すこし たってから、うみも みえました。",
+        "m": "Tidak lama kemudian, laut pun terlihat."
+      },
+      {
+        "j": "そらは はれていて、とても きれいでした。",
+        "f": "そらは はれていて、とても きれいでした。",
+        "m": "Langit cerah dan sangat indah."
+      },
+      {
+        "j": "カメラで しゃしんを たくさん とりました。",
+        "f": "カメラで しゃしんを たくさん とりました。",
+        "m": "Saya mengambil banyak foto dengan kamera."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "電車",
+        "r": "でんしゃ",
+        "m": "kereta listrik"
+      },
+      {
+        "j": "窓",
+        "r": "まど",
+        "m": "jendela"
+      },
+      {
+        "j": "海",
+        "r": "うみ",
+        "m": "laut"
+      },
+      {
+        "j": "晴れる",
+        "r": "はれる",
+        "m": "cerah"
+      },
+      {
+        "j": "写真",
+        "r": "しゃしん",
+        "m": "foto"
+      }
+    ]
+  },
+  {
+    "id": "g_n5_12",
+    "level": "N5",
+    "grade": "Kelas 1–2 SD Jepang",
+    "titleJp": "ちいさな はなばたけ",
+    "titleId": "Kebun Bunga Kecil",
+    "summary": "Menyiram bunga matahari di halaman rumah setiap pagi.",
+    "lines": [
+      {
+        "j": "にわに ちいさな はなばたけが あります。",
+        "f": "にわに ちいさな はなばたけが あります。",
+        "m": "Di halaman ada kebun bunga kecil."
+      },
+      {
+        "j": "わたしは まいあさ みずを あげます。",
+        "f": "わたしは まいあさ みずを あげます。",
+        "m": "Setiap pagi saya menyiramkan air."
+      },
+      {
+        "j": "きょう、きいろい はなが さきました。",
+        "f": "きょう、きいろい はなが さきました。",
+        "m": "Hari ini bunga kuning mulai mekar."
+      },
+      {
+        "j": "「うわあ、おおきく なったね！」",
+        "f": "「うわあ、おおきく なったね！」",
+        "m": "\"Wah, sudah tumbuh besar ya!\""
+      },
+      {
+        "j": "ちょうちょも あそびに きました。",
+        "f": "ちょうちょも あそびに きました。",
+        "m": "Kupu-kupu juga datang bermain."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "庭",
+        "r": "にわ",
+        "m": "halaman"
+      },
+      {
+        "j": "毎朝",
+        "r": "まいあさ",
+        "m": "setiap pagi"
+      },
+      {
+        "j": "黄色い",
+        "r": "きいろい",
+        "m": "kuning"
+      },
+      {
+        "j": "咲く",
+        "r": "さく",
+        "m": "mekar"
+      },
+      {
+        "j": "蝶々",
+        "r": "ちょうちょ",
+        "m": "kupu-kupu"
+      }
+    ]
+  },
+  {
+    "id": "g_n4_08",
+    "level": "N4",
+    "grade": "Kelas 3–4 SD Jepang",
+    "titleJp": "コンビニの 仕事",
+    "titleId": "Hari Pertama di Minimarket",
+    "summary": "Belajar menyapa pelanggan dan menata barang dengan rapi di konbini.",
+    "lines": [
+      {
+        "j": "今日から駅前のコンビニで働き始めました。",
+        "f": "きょうから えきまえの こんびにで はたらきはじめました。",
+        "m": "Mulai hari ini saya bekerja di minimarket depan stasiun."
+      },
+      {
+        "j": "店長は「まず元気な挨拶が大切だよ」と教えてくれました。",
+        "f": "てんちょうは 「まず げんきな あいさつが たいせつだよ」と おしえてくれました。",
+        "m": "Manajer toko mengajari saya, \"Pertama-tama, sapaan yang bersemangat itu penting.\""
+      },
+      {
+        "j": "商品を並べる作業は思っていたより早さが求められました。",
+        "f": "しょうひんを ならべる さぎょうは おもっていたより はやさが もとめられました。",
+        "m": "Pekerjaan menata barang ternyata menuntut kecepatan lebih dari yang saya kira."
+      },
+      {
+        "j": "お客さんに「ありがとう」と言われたとき、疲れが消えました。",
+        "f": "おきゃくさんに 「ありがとう」と いわれたとき、つかれが きえました。",
+        "m": "Saat pelanggan mengucapkan \"terima kasih\", rasa lelah saya hilang."
+      },
+      {
+        "j": "明日もミスをしないように気をつけて頑張ります。",
+        "f": "あしたも みすを しないように きをつけて がんばります。",
+        "m": "Besok juga saya akan berhati-hati agar tidak membuat kesalahan dan berusaha sebaik mungkin."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "駅前",
+        "r": "えきまえ",
+        "m": "depan stasiun"
+      },
+      {
+        "j": "店長",
+        "r": "てんちょう",
+        "m": "manajer toko"
+      },
+      {
+        "j": "並べる",
+        "r": "ならべる",
+        "m": "menata / menyusun"
+      },
+      {
+        "j": "作業",
+        "r": "さぎょう",
+        "m": "pekerjaan / tugas"
+      },
+      {
+        "j": "疲れ",
+        "r": "つかれ",
+        "m": "rasa lelah"
+      }
+    ]
+  },
+  {
+    "id": "g_n4_09",
+    "level": "N4",
+    "grade": "Kelas 3–4 SD Jepang",
+    "titleJp": "雨の日のバス停",
+    "titleId": "Di Halte Bus Saat Hujan",
+    "summary": "Kebaikan kecil seorang nenek saat bus datang terlambat.",
+    "lines": [
+      {
+        "j": "帰りの時間になると、急な強い雨が降り出しました。",
+        "f": "かえりの じかんに なると、きゅうな つよい あめが ふりだしました。",
+        "m": "Saat waktu pulang tiba, hujan deras turun tiba-tiba."
+      },
+      {
+        "j": "バス停には傘を持っていない学生が一人立っていました。",
+        "f": "ばすていには かさを もっていない がくせいが ひとり たっていました。",
+        "m": "Di halte bus berdiri seorang pelajar yang tidak membawa payung."
+      },
+      {
+        "j": "そばにいたおばあさんが「よかったら入りなさい」と声をかけました。",
+        "f": "そばに いた おばあさんが 「よかったら はいりなさい」と こえを かけました。",
+        "m": "Seorang nenek di dekatnya menyapa, \"Kalau tidak keberatan, masuklah ke bawah payung ini.\""
+      },
+      {
+        "j": "二人はバスを待つ間、天気や町のことについて話しました。",
+        "f": "ふたりは ばすを まつ あいだ、てんきや まちの ことに ついて はなしました。",
+        "m": "Sambil menunggu bus, mereka berdua mengobrol tentang cuaca dan kota."
+      },
+      {
+        "j": "寒い雨の日でしたが、心はとても温かくなりました。",
+        "f": "さむい あめの ひ でしたが、こころは とても あたたかく なりました。",
+        "m": "Meski hari hujan terasa dingin, hati mereka menjadi sangat hangat."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "急な",
+        "r": "きゅうな",
+        "m": "tiba-tiba"
+      },
+      {
+        "j": "バス停",
+        "r": "ばすてい",
+        "m": "halte bus"
+      },
+      {
+        "j": "声をかける",
+        "r": "こえを かける",
+        "m": "menyapa"
+      },
+      {
+        "j": "間",
+        "r": "あいだ",
+        "m": "selama"
+      },
+      {
+        "j": "温かい",
+        "r": "あたたかい",
+        "m": "hangat"
+      }
+    ]
+  },
+  {
+    "id": "g_n4_10",
+    "level": "N4",
+    "grade": "Kelas 3–4 SD Jepang",
+    "titleJp": "誕生日のケーキ",
+    "titleId": "Kue Ulang Tahun",
+    "summary": "Kejutan sederhana dari teman-teman sepulang kerja.",
+    "lines": [
+      {
+        "j": "今日は私の二十歳の誕生日でしたが、誰にも言っていませんでした。",
+        "f": "きょうは わたしの はたちの たんじょうび でしたが、だれにも いっていませんでした。",
+        "m": "Hari ini adalah ulang tahun saya yang ke-20, tetapi saya tidak memberi tahu siapa pun."
+      },
+      {
+        "j": "夜、寮の部屋へ戻ると電気は消えていました。",
+        "f": "よる、りょうの へやへ もどると でんきは きえていました。",
+        "m": "Malamnya, saat kembali ke kamar asrama, lampu terlihat padam."
+      },
+      {
+        "j": "ドアを開けた瞬間、「おめでとう！」という大きな声が聞こえました。",
+        "f": "どあを あけた しゅんかん、「おめでとう！」と いう おおきな こえが きこえました。",
+        "m": "Begitu pintu dibuka, terdengar suara keras \"Selamat!\""
+      },
+      {
+        "j": "机の上にはイチゴの小さなケーキが置いてありました。",
+        "f": "つくえの うえには いちごの ちいさな けーきが おいてありました。",
+        "m": "Di atas meja sudah ada kue stroberi kecil."
+      },
+      {
+        "j": "遠い国で離れて暮らしていても、仲間がいる嬉しさを感じました。",
+        "f": "とおい くにで はなれて くらしていても、なかまが いる うれしさを かんじました。",
+        "m": "Meski tinggal jauh di negeri orang, saya merasakan kebahagiaan memiliki teman."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "寮",
+        "r": "りょう",
+        "m": "asrama"
+      },
+      {
+        "j": "瞬間",
+        "r": "しゅんかん",
+        "m": "detik / saat"
+      },
+      {
+        "j": "離れる",
+        "r": "はなれる",
+        "m": "terpisah / jauh"
+      },
+      {
+        "j": "仲間",
+        "r": "なかま",
+        "m": "rekan / sahabat"
+      },
+      {
+        "j": "嬉しさ",
+        "r": "うれしさ",
+        "m": "rasa senang"
+      }
+    ]
+  },
+  {
+    "id": "g_n3_07",
+    "level": "N3",
+    "grade": "Kelas 5–6 SD / SMP Awal",
+    "titleJp": "工場での小さな改善",
+    "titleId": "Perbaikan Kecil di Pabrik",
+    "summary": "Mengusulkan perubahan posisi alat kerja demi efisiensi tim.",
+    "lines": [
+      {
+        "j": "毎週の点検作業で、工具を探す時間に無駄があることに気づきました。",
+        "f": "まいしゅうの てんけんさぎょうで、こうぐを さがす じかんに むだが あることに きづきました。",
+        "m": "Saat pemeriksaan mingguan, saya menyadari ada waktu terbuang hanya untuk mencari perkakas."
+      },
+      {
+        "j": "思い切ってミーティングで収納場所を色分けする案を提案してみました。",
+        "f": "おもいきって みーてぃんぐで しゅうのうばしょを いろわけする あんを ていあんしてみました。",
+        "m": "Saya memberanikan diri mengusulkan ide pengelompokan tempat simpan berdasarkan warna di rapat."
+      },
+      {
+        "j": "最初は戸惑っていた先輩たちも、一週間後には「探す手間が減った」と笑顔になりました。",
+        "f": "さいしょは とまどっていた せんぱいたちも、いっしゅうかんごには 「さがす てまが へった」と えがおに なりました。",
+        "m": "Para senior yang awalnya ragu pun tersenyum seminggu kemudian sambil berkata, \"Repot mencari alat jadi berkurang.\""
+      },
+      {
+        "j": "大きな発明でなくても、現場を良くする工夫は誰にでもできると学びました。",
+        "f": "おおきな はつめいで なくても、げんばを よくする くふうは だれにでも できると まなびました。",
+        "m": "Saya belajar bahwa meski bukan penemuan besar, siapa pun bisa membuat inovasi kecil untuk memperbaiki tempat kerja."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "点検",
+        "r": "てんけん",
+        "m": "pemeriksaan / inspeksi"
+      },
+      {
+        "j": "収納",
+        "r": "しゅうのう",
+        "m": "penyimpanan"
+      },
+      {
+        "j": "提案",
+        "r": "ていあん",
+        "m": "usulan / proposal"
+      },
+      {
+        "j": "手間",
+        "r": "てま",
+        "m": "tenaga / kerepotan"
+      },
+      {
+        "j": "工夫",
+        "r": "くふう",
+        "m": "upaya kreatif / trik"
+      }
+    ]
+  },
+  {
+    "id": "g_n3_08",
+    "level": "N3",
+    "grade": "Kelas 5–6 SD / SMP Awal",
+    "titleJp": "古書店で見つけたメモ",
+    "titleId": "Catatan di Toko Buku Bekas",
+    "summary": "Sebuah pesan penyemangat terselip di halaman buku bekas.",
+    "lines": [
+      {
+        "j": "週末、路地裏の古書店で一冊の日本語の小説を手に取りました。",
+        "f": "しゅうまつ、ろじうらの こしょてんで いっさつの にほんごの しょうせつを てに とりました。",
+        "m": "Di akhir pekan, saya mengambil satu novel Jepang di toko buku bekas di gang kecil."
+      },
+      {
+        "j": "家に帰ってページをめくると、折りたたまれた青いメモが落ちてきました。",
+        "f": "いえに かえって ぺーじを めくると、おりたたまれた あおい めもが おちてきました。",
+        "m": "Saat pulang dan membalik halaman, selembar catatan biru terlipat jatuh."
+      },
+      {
+        "j": "そこには「苦しい時期でも、毎日一歩ずつ進めば必ず道は開ける」と書かれていました。",
+        "f": "そこには 「くるしい じきでも、まいにち いっぽずつ すすめば かならず みちは ひらける」と かかれていました。",
+        "m": "Di sana tertulis, \"Sekalipun di masa sulit, jika melangkah satu per satu setiap hari, jalan pasti terbuka.\""
+      },
+      {
+        "j": "見知らぬ誰かの言葉が、ちょうど迷っていた私の背中を押してくれた気がしました。",
+        "f": "みしらぬ だれかの ことばが、ちょうど まよっていた わたしの せなかを おしてくれた きが しました。",
+        "m": "Kata-kata dari orang tak dikenal itu terasa seperti mendorong punggung saya yang sedang bimbang."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "路地裏",
+        "r": "ろじうら",
+        "m": "gang kecil"
+      },
+      {
+        "j": "古書店",
+        "r": "こしょてん",
+        "m": "toko buku bekas"
+      },
+      {
+        "j": "折りたたむ",
+        "r": "おりたたむ",
+        "m": "melipat"
+      },
+      {
+        "j": "見知らぬ",
+        "r": "みしらぬ",
+        "m": "tidak dikenal"
+      },
+      {
+        "j": "背中を押す",
+        "r": "せなかを おす",
+        "m": "memberi dorongan / semangat"
+      }
+    ]
+  },
+  {
+    "id": "g_n3_09",
+    "level": "N3",
+    "grade": "Kelas 5–6 SD / SMP Awal",
+    "titleJp": "夜行バスの旅",
+    "titleId": "Perjalanan Bus Malam",
+    "summary": "Melakukan perjalanan pertama ke Kyoto dengan bus malam.",
+    "lines": [
+      {
+        "j": "交通費を節約するため、初めて京都行きの夜行バスを利用することにしました。",
+        "f": "こうつうひを せつやくするため、はじめて きょうといきの やこうばすを りようすることにしました。",
+        "m": "Untuk menghemat biaya transportasi, saya memutuskan naik bus malam ke Kyoto untuk pertama kalinya."
+      },
+      {
+        "j": "車内の照明が落ちると、高速道路を流れる街灯の光だけが静かに窓を照らしました。",
+        "f": "しゃないの しょうめいが おちると、こうそくどうろを ながれる がいとうの ひかりだけが しずかに まどを てらしました。",
+        "m": "Ketika lampu kabin diredupkan, hanya cahaya lampu jalan tol yang menyinari jendela dengan tenang."
+      },
+      {
+        "j": "少し眠りにくかったものの、到着した早朝の冷たい空気を吸った瞬間、疲れが吹き飛びました。",
+        "f": "すこし ねむりにくかったものの、とうちゃくした そうちょうの つめたい くうきを すった しゅんかん、つかれが ふきとびました。",
+        "m": "Meski agak sulit tidur, begitu menghirup udara dingin pagi hari saat tiba, rasa lelah langsung hilang."
+      },
+      {
+        "j": "まだ観光客の少ない静かな通りを歩くのは、特別なご褒美のように感じられました。",
+        "f": "まだ かんこうきゃくの すくない しずかな とおりを あるくのは、とくべつな ごほうびの ように かんじられました。",
+        "m": "Berjalan di jalanan tenang yang belum ramai wisatawan terasa seperti hadiah yang istimewa."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "節約",
+        "r": "せつやく",
+        "m": "penghematan"
+      },
+      {
+        "j": "夜行バス",
+        "r": "やこうばす",
+        "m": "bus malam"
+      },
+      {
+        "j": "照明",
+        "r": "しょうめい",
+        "m": "pencahayaan / lampu"
+      },
+      {
+        "j": "早朝",
+        "r": "そうちょう",
+        "m": "pagi-pagi sekali"
+      },
+      {
+        "j": "ご褒美",
+        "r": "ごほうび",
+        "m": "hadiah / apresiasi"
+      }
+    ]
+  },
+  {
+    "id": "g_n3_10",
+    "level": "N3",
+    "grade": "Kelas 5–6 SD / SMP Awal",
+    "titleJp": "料理でつながる心",
+    "titleId": "Menghubungkan Hati Lewat Masakan",
+    "summary": "Memasak hidangan Indonesia untuk teman-teman asrama Jepang.",
+    "lines": [
+      {
+        "j": "休日にインドネシアの家庭料理を作って、寮の友達を招待しました。",
+        "f": "きゅうじつに いんどねしあの かていりょうりを つくって、りょうの ともだちを しょうたいしました。",
+        "m": "Saat hari libur saya memasak masakan rumahan Indonesia dan mengundang teman-teman asrama."
+      },
+      {
+        "j": "香辛料の香りが廊下に広がると、みんなの表情がぱっと明るくなりました。",
+        "f": "こうしんりょうの かおりが ろうかに ひろがると、みんなの ひょうじょうが ぱっと あかるく なりました。",
+        "m": "Saat aroma rempah menyebar ke lorong, ekspresi semua orang langsung menjadi cerah."
+      },
+      {
+        "j": "「少し辛いけど、すごく美味しい！」と何度もおかわりをしてくれました。",
+        "f": "「すこし からいけど、すごく おいしい！」と なんども おかわりを してくれました。",
+        "m": "Mereka berkata \"Agak pedas, tapi enak sekali!\" dan berkali-kali menambah porsi."
+      },
+      {
+        "j": "言葉が完璧に通じなくても、食卓を囲めば自然と距離が縮まると実感しました。",
+        "f": "ことばが かんぺきに つうじなくても、しょくたくを かこめば しぜんと きょりが ちぢまると じっかんしました。",
+        "m": "Saya benar-benar merasakan bahwa meski bahasa belum sempurna, makan bersama secara alami mempererat jarak."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "招待",
+        "r": "しょうたい",
+        "m": "mengundang"
+      },
+      {
+        "j": "香辛料",
+        "r": "こうしんりょう",
+        "m": "rempah-rempah"
+      },
+      {
+        "j": "おかわり",
+        "r": "おかわり",
+        "m": "nambah porsi"
+      },
+      {
+        "j": "食卓",
+        "r": "しょくたく",
+        "m": "meja makan"
+      },
+      {
+        "j": "実感",
+        "r": "じっかん",
+        "m": "merasakan nyata"
+      }
+    ]
+  },
+  {
+    "id": "g_n2_07",
+    "level": "N2",
+    "grade": "SMP–SMA Jepang",
+    "titleJp": "効率と丁寧さの調和",
+    "titleId": "Keseimbangan Efisiensi dan Ketelitian",
+    "summary": "Refleksi tentang bekerja cepat tanpa mengorbankan kualitas.",
+    "lines": [
+      {
+        "j": "業務に慣れてくるほど、スピードを優先して確認作業を省略したくなる瞬間があります。",
+        "f": "ぎょうむに なれてくるほど、すぴーどを ゆうせんして かくにんさぎょうを しょうりゃくしたくなる しゅんかんが あります。",
+        "m": "Semakin terbiasa dengan pekerjaan, ada saat kita tergoda mengutamakan kecepatan dan melewatkan pengecekan."
+      },
+      {
+        "j": "しかし、わずかな見落としが後工程に大きな負担をかけ、結果的に時間を失うことになります。",
+        "f": "しかし、わずかな みおとしが あとこうていに おおきな ふたんを かけ、けっかてきに じかんを うしなうことに なります。",
+        "m": "Namun, kelalaian kecil justru membebani proses berikutnya dan akhirnya membuang lebih banyak waktu."
+      },
+      {
+        "j": "真の効率とは急ぐことではなく、最初から正確な手順を守り抜く姿勢にこそ宿るのです。",
+        "f": "しんの こうりつとは いそぐことではなく、さいしょから せいかくな てじゅんを まもりぬく しせいにこそ やどるのです。",
+        "m": "Efisiensi sejati bukan berarti terburu-buru, melainkan bersemayam pada sikap menjaga prosedur yang tepat sejak awal."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "省略",
+        "r": "しょうりゃく",
+        "m": "menghilangkan / melewatkan"
+      },
+      {
+        "j": "見落とし",
+        "r": "みおとし",
+        "m": "terlewat / kelalaian"
+      },
+      {
+        "j": "負担",
+        "r": "ふたん",
+        "m": "beban"
+      },
+      {
+        "j": "手順",
+        "r": "てじゅん",
+        "m": "prosedur / urutan"
+      },
+      {
+        "j": "宿る",
+        "r": "やどる",
+        "m": "bersemayam"
+      }
+    ]
+  },
+  {
+    "id": "g_n2_08",
+    "level": "N2",
+    "grade": "SMP–SMA Jepang",
+    "titleJp": "デジタル時代の集中力",
+    "titleId": "Fokus di Era Digital",
+    "summary": "Mengatur waktu layar agar kualitas belajar tetap dalam.",
+    "lines": [
+      {
+        "j": "通知一つで思考が途切れてしまう現代において、深く集中する力はますます希少になっています。",
+        "f": "つうち ひとつで しこうが とぎれてしまう げんだいにおいて、ふかく しゅうちゅうする ちからは ますます きしょうに なっています。",
+        "m": "Di era modern saat satu notifikasi dapat memutus pikiran, kemampuan fokus mendalam kian menjadi langka."
+      },
+      {
+        "j": "学習を始めるときにスマートフォンを別の部屋へ置くだけで、記憶の定着率は大きく変わります。",
+        "f": "がくしゅうを はじめるときに すまーとふぉんを べつの へやへ おくだけで、きおくの ていちゃくりつは おおきく かわります。",
+        "m": "Hanya dengan menaruh ponsel di ruangan lain saat mulai belajar, tingkat retensi ingatan berubah signifikan."
+      },
+      {
+        "j": "情報を追いかける時間よりも、自分の頭で咀嚼して整理する時間こそ大切にしたいものです。",
+        "f": "じょうほうを おいかける じかんよりも、じぶんの あたまで そしゃくして せいりする じかんこそ たいせつに したいものです。",
+        "m": "Dibanding waktu mengejar informasi, waktu untuk mencerna dan merapikannya dengan pikiran sendiri jauh lebih berharga."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "途切れる",
+        "r": "とぎれる",
+        "m": "terputus"
+      },
+      {
+        "j": "希少",
+        "r": "きしょう",
+        "m": "langka"
+      },
+      {
+        "j": "定着",
+        "r": "ていちゃく",
+        "m": "melekat / menetap"
+      },
+      {
+        "j": "咀嚼",
+        "r": "そしゃく",
+        "m": "mencerna (informasi)"
+      },
+      {
+        "j": "整理",
+        "r": "せいり",
+        "m": "merapikan / menata"
+      }
+    ]
+  },
+  {
+    "id": "g_n2_09",
+    "level": "N2",
+    "grade": "SMP–SMA Jepang",
+    "titleJp": "地方の祭りを守る人々",
+    "titleId": "Penjaga Festival Daerah",
+    "summary": "Upaya generasi muda menghidupkan kembali tradisi lokal.",
+    "lines": [
+      {
+        "j": "少子高齢化が進む中、多くの地域で伝統的な祭りの存続が危ぶまれています。",
+        "f": "しょうしこうれいかが すすむ なか、おおくの ちいきで でんとうてきな まつりの そんぞくが あやぶまれています。",
+        "m": "Di tengah penuaan populasi, keberlangsungan festival tradisional di banyak daerah mulai terancam."
+      },
+      {
+        "j": "それでも近年、SNSを通じて魅力を発信し、県外から参加者を招く若者たちが増えました。",
+        "f": "それでも きんねん、えすえぬえすを つうじて みりょくを はっしんし、けんがいから さんかしゃを まねく わかものたちが ふえました。",
+        "m": "Meski begitu, belakangan makin banyak anak muda yang mempromosikan daya tariknya lewat media sosial dan mengundang peserta dari luar prefektur."
+      },
+      {
+        "j": "形を少しずつ現代に合わせながら、受け継がれてきた精神は次代へと確かに繋がれています。",
+        "f": "かたちを すこしずつ げんだいに あわせながら、うけつがれてきた せいしんは じだいへと たしかに つながれています。",
+        "m": "Sambil menyesuaikan bentuk secara bertahap dengan zaman modern, semangat yang diwariskan tetap terhubung erat ke generasi berikutnya."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "存続",
+        "r": "そんぞく",
+        "m": "keberlangsungan"
+      },
+      {
+        "j": "危ぶむ",
+        "r": "あやぶむ",
+        "m": "mengkhawatirkan"
+      },
+      {
+        "j": "魅力",
+        "r": "みりょく",
+        "m": "daya tarik"
+      },
+      {
+        "j": "受け継ぐ",
+        "r": "うけつぐ",
+        "m": "mewarisi"
+      },
+      {
+        "j": "次代",
+        "r": "じだい",
+        "m": "generasi berikutnya"
+      }
+    ]
+  },
+  {
+    "id": "g_n1_06",
+    "level": "N1",
+    "grade": "SMA–Sastra Jepang",
+    "titleJp": "沈黙が語るもの",
+    "titleId": "Apa yang Dituturkan Keheningan",
+    "summary": "Esai singkat mengenai nilai diam dalam komunikasi Jepang.",
+    "lines": [
+      {
+        "j": "饒舌さが知性の証とされがちな現代社会において、あえて沈黙を選ぶ態度はしばしば誤解を招く。",
+        "f": "じょうぜつさが ちせいの あかしと されがちな げんだいしゃかいにおいて、あえて ちんもくを えらぶ たいどは しばしば ごかいを まねく。",
+        "m": "Dalam masyarakat modern yang kerap menganggap kefasihan bicara sebagai bukti kecerdasan, sikap memilih diam sering kali memicu salah paham."
+      },
+      {
+        "j": "しかし、言葉を尽くすことでこぼれ落ちてしまう繊細な感情こそ、間合いのうちに静かに立ち現れる。",
+        "f": "しかし、ことばを つくすことで こぼれおちてしまう せんさいな かんじょうこそ、まあいの うちに しずかに たちあらわれる。",
+        "m": "Namun, emosi halus yang justru tercecer ketika terlalu banyak dijelaskan akan muncul dengan tenang di dalam jeda."
+      },
+      {
+        "j": "互いの沈黙を心地よく分かち合える関係性は、信頼の到達点と言っても過言ではない。",
+        "f": "たがいの ちんもくを ここちよく わかちあえる かんけいせいは、しんらいの とうたつてんと いっても かごんではない。",
+        "m": "Hubungan yang mampu berbagi keheningan dengan nyaman tidak berlebihan jika disebut puncak dari sebuah kepercayaan."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "饒舌",
+        "r": "じょうぜつ",
+        "m": "banyak bicara / fasih"
+      },
+      {
+        "j": "誤解",
+        "r": "ごかい",
+        "m": "salah paham"
+      },
+      {
+        "j": "繊細",
+        "r": "せんさい",
+        "m": "halus / peka"
+      },
+      {
+        "j": "間合い",
+        "r": "まあい",
+        "m": "jeda / jarak waktu"
+      },
+      {
+        "j": "過言",
+        "r": "かごん",
+        "m": "berlebihan"
+      }
+    ]
+  },
+  {
+    "id": "g_n1_07",
+    "level": "N1",
+    "grade": "SMA–Sastra Jepang",
+    "titleJp": "雨音の記憶",
+    "titleId": "Kenangan Suara Hujan",
+    "summary": "Prosa liris tentang ingatan masa lalu yang bangkit saat hujan.",
+    "lines": [
+      {
+        "j": "軒先を叩く一定の雨音を聴いていると、遠い記憶の輪郭が不思議と鮮明に蘇ってくる。",
+        "f": "のきさきを たたく いっていの あまおとを きいていると、とおい きおくの りんかくが ふしぎと せんめいに よみがえってくる。",
+        "m": "Mendengarkan ketukan ritmis hujan di atap beranda, kontur kenangan jauh entah mengapa bangkit dengan begitu jelas."
+      },
+      {
+        "j": "人は忘却という恵みによって日常を保ちつつも、心の奥底では過ぎ去った情景を静かに抱えている。",
+        "f": "ひとは ぼうきゃくという めぐみによって にちじょうを たもちつつも、こころの おくそこでは すぎさった じょうけいを しずかに かかえている。",
+        "m": "Manusia menjaga keseharian berkat anugerah kelupaan, namun di lubuk hati tetap menyimpan pemandangan masa lalu dengan tenang."
+      },
+      {
+        "j": "雨上がりの澄んだ空を見上げたとき、過去と現在が一本の細い糸で結ばれているのを覚えた。",
+        "f": "あめあがりの すんだ そらを みあげたとき、かこと げんざいが いっぽんの ほそい いとで むすばれているのを おぼえた。",
+        "m": "Saat menatap langit jernih selepas hujan, terasa bahwa masa lalu dan masa kini terikat oleh seutas benang halus."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "軒先",
+        "r": "のきさき",
+        "m": "ujung atap / teras"
+      },
+      {
+        "j": "輪郭",
+        "r": "りんかく",
+        "m": "garis luar / kontur"
+      },
+      {
+        "j": "蘇る",
+        "r": "よみがえる",
+        "m": "bangkit kembali"
+      },
+      {
+        "j": "忘却",
+        "r": "ぼうきゃく",
+        "m": "melupakan"
+      },
+      {
+        "j": "澄んだ",
+        "r": "すんだ",
+        "m": "jernih"
+      }
+    ]
+  },
+  {
+    "id": "g_n1_08",
+    "level": "N1",
+    "grade": "SMA–Sastra Jepang",
+    "titleJp": "職人の手仕事",
+    "titleId": "Karya Tangan Seorang Pengrajin",
+    "summary": "Refleksi mengenai ketekunan jangka panjang dalam tradisi kerajinan.",
+    "lines": [
+      {
+        "j": "効率化が至上命題となる時代にあっても、長年の修練に裏打ちされた手仕事の価値は揺るがない。",
+        "f": "こうりつかが しじょうめいだいと なる じだいに あっても、ながねんの しゅうれんに うらうちされた てしごとの かちは ゆるがない。",
+        "m": "Bahkan di zaman ketika efisiensi menjadi tujuan utama, nilai karya tangan yang ditopang latihan bertahun-tahun tetap tak tergoyahkan."
+      },
+      {
+        "j": "道具のわずかな重心の偏りさえ指先で感知し、微調整を重ねる姿勢は一種の哲学と呼べる。",
+        "f": "どうぐの わずかな じゅうしんの かたよりさえ ゆびさきで かんちし、びちょうせいを かさねる しせいは いっしゅの てつがくと よべる。",
+        "m": "Sikap merasakan pergeseran titik berat alat sekecil apa pun dengan ujung jari lalu terus menyempurnakannya layak disebut sebuah filosofi."
+      },
+      {
+        "j": "完成品に宿る静謐な佇まいは、作り手が費やした無数の時間と誠意の結晶にほかならない。",
+        "f": "かんせいひんに やどる せいひつな たたずまいは、つくりてが ついやした むすうの じかんと せいいの けっしょうに ほかならない。",
+        "m": "Kewibawaan tenang yang bersemayam pada karya jadi tak lain adalah kristalisasi waktu tak terhitung dan ketulusan pembuatnya."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "至上命題",
+        "r": "しじょうめいだい",
+        "m": "keharusan tertinggi"
+      },
+      {
+        "j": "修練",
+        "r": "しゅうれん",
+        "m": "latihan tekun"
+      },
+      {
+        "j": "感知",
+        "r": "かんち",
+        "m": "merasakan / mendeteksi"
+      },
+      {
+        "j": "静謐",
+        "r": "せいひつ",
+        "m": "tenang dan hening"
+      },
+      {
+        "j": "結晶",
+        "r": "けっしょう",
+        "m": "kristalisasi / buah"
+      }
+    ]
+  },
+  {
+    "id": "g_n1_09",
+    "level": "N1",
+    "grade": "SMA–Sastra Jepang",
+    "titleJp": "旅の意味を問う",
+    "titleId": "Mempertanyakan Makna Perjalanan",
+    "summary": "Esai singkat tentang bagaimana perjalanan mengubah cara pandang.",
+    "lines": [
+      {
+        "j": "旅の本質は未知の風景を消費することではなく、自らの当たり前を相対化する契機にある。",
+        "f": "たびの ほんしつは みちの ふうけいを しょうひすることではなく、みずからの あたりまえを そうたいかする けいきに ある。",
+        "m": "Esensi perjalanan bukanlah mengonsumsi pemandangan asing, melainkan momentum untuk merelatifkan hal yang selama ini kita anggap wajar."
+      },
+      {
+        "j": "異なる価値観や生活様式に触れることで、閉じていた視野に新たな風穴が開かれる。",
+        "f": "ことなる かちかんや せいかつようしきに ふれることで、とじていた しやに あらたな かざあなが ひらかれる。",
+        "m": "Dengan bersentuhan pada nilai dan gaya hidup yang berbeda, celah udara baru terbuka pada sudut pandang yang tadinya tertutup."
+      },
+      {
+        "j": "帰途につくとき、風景そのものは変わらなくとも、それを見つめる自身の眼差しが確かに変容している。",
+        "f": "きとに つくとき、ふうけいそのものは かわらずとも、それを みつめる じしんの まなざしが たしかに へんようしている。",
+        "m": "Saat melangkah pulang, meski pemandangan itu sendiri tak berubah, cara pandang diri sendiri yang menatapnya pasti telah bertransformasi."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "相対化",
+        "r": "そうたいか",
+        "m": "merelatifkan"
+      },
+      {
+        "j": "契機",
+        "r": "けいき",
+        "m": "momentum / pemicu"
+      },
+      {
+        "j": "風穴",
+        "r": "かざあな",
+        "m": "terobosan / celah udara"
+      },
+      {
+        "j": "帰途",
+        "r": "きと",
+        "m": "perjalanan pulang"
+      },
+      {
+        "j": "変容",
+        "r": "へんよう",
+        "m": "transformasi / perubahan"
+      }
+    ]
   }
 ];

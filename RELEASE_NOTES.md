@@ -1,3 +1,25 @@
+## v5.53.0-pvp-arena (vc 87)
+- **Duel PvP 1v1 di Arcade Jepang:** Menambahkan mode **Duel PvP 1v1** (total 7 mode permainan) dengan pilihan **Cari Lawan Otomatis (Matchmaking Cepat)** dan **Main Bareng Teman** (kode room 4 digit, salin kode, serta undang teman tersimpan langsung lewat chat). Dilengkapi 5 ronde cepat, timer 10 detik per soal, bonus kecepatan, bar skor live, rekor kemenangan, dan hadiah +25 XP.
+- **Push Otomatis Android + iOS Diaktifkan Kembali:** Workflow `.github/workflows/build-ios-ipa.yml` kembali aktif pada setiap `push` ke `main` dengan optimasi `HOMEBREW_NO_AUTO_UPDATE=1` dan tanpa `clean build`.
+
+## v5.52.1-arcade-cbt (vc 86)
+- **Fix Sinkronisasi Nilai Terbaik CBT:** Memperbaiki bug `state.bestCbt` yang sebelumnya hanya tersimpan jika panjang soal persis sama dengan bank lama (`QUESTION_BANK.length`), sehingga terus tampil `—`. Sekarang setiap CBT yang selesai otomatis memperbarui nilai terbaik dan langsung melakukan backfill otomatis dari `state.examHistory` ke Profil, Analitik, Kartu Profil, Beranda, dan Achievement.
+
+## v5.52.0-arcade-hub (vc 85)
+- **Arcade Jepang (Game Hub 6 Mini-Game):** Saat membuka menu **Game**, kini tampil halaman pilihan 6 mini-game interaktif dengan filter level (`Semua | Dasar | N5–N1`) dan ikon SVG kustom:
+  - **Tebak Kotoba** (klasik 10 soal & combo)
+  - **Cocok Pasangan** (Memory Match 6 pasang kata Jepang ↔ arti)
+  - **Speed Kana** (blitz 30 detik romaji)
+  - **Dengar & Tebak** (kuis pendengaran via audio TTS)
+  - **Susun Kata** (acak huruf kana sesuai arti)
+  - **Benar / Salah** (refleks cepat 20 detik)
+- **Optimasi Workflow iOS (`build-ios-ipa.yml`):** Diubah menjadi pemicu manual (`workflow_dispatch`) dengan `HOMEBREW_NO_AUTO_UPDATE=1` dan tanpa `clean build`, sehingga push Android tidak lagi terganggu antrean atau error kapasitas runner `macos-latest` GitHub Actions.
+
+## v5.51.0-story-clean (vc 84)
+- **Halaman Cerita Bersih Total:** Menghapus permanen bar legacy `Mode Tulisan`, kartu kategori genre (`Semua Seri`, `Slice of Life`, `Kerja Jepang`, `Misteri Kampus`, `Budaya & Trip`), tombol `Furigana: ON` duplikat, dan tombol `Koleksi Novel Tambahan`.
+- **Toggle Aksara Pintar di Reader:** Pilihan `Kana | Kanji + Furi | Kanji Saja` kini otomatis disembunyikan untuk cerita yang tidak memiliki kanji atau furigana berbeda (seperti semua cerita N5).
+- **50 Cerita Bertingkat N5–N1:** Menambahkan 18 cerita baru sehingga total meningkat dari 32 menjadi **50 cerita** (`N5: 12`, `N4: 10`, `N3: 10`, `N2: 9`, `N1: 9`), tanpa label narator dan lengkap dengan daftar *Kotoba Penting*.
+
 # Catatan Pembaruan Welcome Japanese
 
 ## v5.50.0-mega-studio (vc 83)

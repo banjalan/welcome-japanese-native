@@ -4398,7 +4398,7 @@
       if (v === 'renshu') { renshuCat = null; renshuSub = null; renderRenshu(); }
       if (v === 'exam') {
         const lb = document.getElementById('exam-lobby-best');
-        if (lb) lb.textContent = state.bestCbt !== null ? `${state.bestCbt}%` : '—';
+        if (lb) lb.textContent = (typeof state.bestCbt === 'number' && isFinite(state.bestCbt)) ? `${state.bestCbt}%` : '—';
       }
       if (v === 'leaderboard') renderLeaderboard();
       if (v === 'profile' || v === 'profile-edit') renderProfileView();
@@ -5111,7 +5111,8 @@
       });
       const pct = Math.round((ok / exQs.length) * 100);
       state.totalAnswered = (state.totalAnswered || 0) + exQs.length;
-      if (exQs.length === QUESTION_BANK.length && (state.bestCbt === null || pct > state.bestCbt)) state.bestCbt = pct;
+      const _hasBest = typeof state.bestCbt === 'number' && isFinite(state.bestCbt);
+      if (exQs.length > 0 && (!_hasBest || pct > state.bestCbt)) state.bestCbt = pct;
       addXP(ok * 3, `CBT selesai (${pct}%)`);
       document.getElementById('res-score').textContent = `${ok}/${exQs.length}`;
       document.getElementById('res-pct').textContent = `${pct}%`;
@@ -5319,7 +5320,7 @@
     // === MODALS: ANALYTICS, PROFILE, SETTINGS ===
     document.getElementById('btn-open-analytics').addEventListener('click', () => {
       document.getElementById('an-total-q').textContent = String(state.totalAnswered || 0);
-      document.getElementById('an-best-cbt').textContent = state.bestCbt !== null ? `${state.bestCbt}%` : '—';
+      document.getElementById('an-best-cbt').textContent = (typeof state.bestCbt === 'number' && isFinite(state.bestCbt)) ? `${state.bestCbt}%` : '—';
       document.getElementById('an-vocab').textContent = `${state.masteredVocab.length}/${VOCAB_50.length}`;
       document.getElementById('an-mg-best').textContent = String(state.mgBest || 0);
       document.getElementById('an-story').textContent = `${state.doneStories.length}/3`;
@@ -5347,7 +5348,7 @@
       document.getElementById('prof-card-xpbar').style.width = `${state.xp % 100}%`;
       document.getElementById('pc-vocab').textContent = `${state.masteredVocab.length}/${VOCAB_50.length}`;
       document.getElementById('pc-renshu').textContent = `${(state.doneRenshu || []).length}/${RENSHU_BANK.length}`;
-      document.getElementById('pc-cbt').textContent = state.bestCbt !== null ? `${state.bestCbt}%` : '—';
+      document.getElementById('pc-cbt').textContent = (typeof state.bestCbt === 'number' && isFinite(state.bestCbt)) ? `${state.bestCbt}%` : '—';
       document.getElementById('prof-name').value = state.name || '';
       syncPtgChips(state.target || 'JLPT N4');
       tAv = state.avatar || '🎓'; renAv();
@@ -5982,7 +5983,7 @@
       document.getElementById('vp-vocab').textContent = `${state.masteredVocab.length}/${VOCAB_50.length}`;
       document.getElementById('vp-renshu').textContent = `${(state.doneRenshu || []).length}/${RENSHU_BANK.length}`;
       document.getElementById('vp-story').textContent = `${state.doneStories.length}/${_allStoryEpsCount()}`;
-      document.getElementById('vp-cbt').textContent = state.bestCbt !== null ? `${state.bestCbt}%` : '—';
+      document.getElementById('vp-cbt').textContent = (typeof state.bestCbt === 'number' && isFinite(state.bestCbt)) ? `${state.bestCbt}%` : '—';
       document.getElementById('vp-in-name').value = state.name || '';
       const vnk = document.getElementById('vp-in-nick'); if (vnk) vnk.value = (state.nickname || 'pejuang_jp').replace(/^@/, '');
       vpTg = state.target || 'JLPT N4';
@@ -11052,6 +11053,8 @@
   }
 
   function injectStoryBar() {
+    const old = document.getElementById('wj-story-script-bar'); if (old) old.remove();
+    return;
     const view = document.getElementById('view-story');
     if (!view || document.getElementById('wj-story-script-bar')) return;
     const bar = document.createElement('div');
@@ -11161,6 +11164,8 @@
   }
 
   function injectStorySeriesRack() {
+    const old = document.getElementById('wj-series-rack'); if (old) old.remove();
+    return;
     const view = document.getElementById('view-story');
     const crumb = document.getElementById('story-breadcrumb');
     if (!view || !crumb || document.getElementById('wj-series-rack')) return;
@@ -13682,7 +13687,10 @@
           <button type="button" data-gslv="${lv}" class="flex-1 py-2 rounded-xl text-xs font-extrabold ${activeLv === lv ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}">${lv}</button>
         `).join('')}
       </div>
-      <div class="text-[11px] text-slate-300 px-0.5">${LV_DESC[activeLv] || ''}</div>
+      <div class="flex items-center justify-between gap-2 text-[11px] text-slate-300 px-0.5">
+        <span>${LV_DESC[activeLv] || ''}</span>
+        <span class="shrink-0 font-bold text-sky-300">${list.length} cerita</span>
+      </div>
     </div>`;
 
     const cards = list.map((s) => {
@@ -13707,11 +13715,7 @@
       </button>`;
     }).join('');
 
-    const classicBtn = `<div class="pt-2">
-      <button id="gs-open-classic" type="button" class="w-full py-3 rounded-2xl glass-tile text-xs font-bold text-slate-200 border border-white/10">Koleksi Novel Tambahan (20 Volume • Tanpa Narator) →</button>
-    </div>`;
-
-    box.innerHTML = lvTabs + `<div class="space-y-2.5">${cards}</div>` + classicBtn;
+    box.innerHTML = lvTabs + `<div class="space-y-2.5">${cards}</div>`;
 
     box.querySelectorAll('[data-gslv]').forEach((b) => {
       b.addEventListener('click', () => {
@@ -13765,14 +13769,17 @@
     const box = document.getElementById('story-list');
     if (!box) return;
 
+    const hasKanjiVariant = s.lines.some((ln) => /[\u4E00-\u9FFF]/.test(ln.j || '') && ln.f && ln.f !== ln.j);
+    const effScript = hasKanjiVariant ? scriptMode : 'kana';
     const clsLv = 'wj-gs-' + s.level.toLowerCase();
-    const toolbar = `<div class="glass rounded-2xl p-2.5 border border-white/10 space-y-2">
-      <div class="flex items-center gap-1.5">
-        <button type="button" data-gsscr="kana" class="flex-1 py-1.5 rounded-xl text-[11px] font-extrabold ${scriptMode === 'kana' ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}">Kana</button>
-        <button type="button" data-gsscr="furi" class="flex-1 py-1.5 rounded-xl text-[11px] font-extrabold ${scriptMode === 'furi' ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}">Kanji + Furi</button>
-        <button type="button" data-gsscr="kanji" class="flex-1 py-1.5 rounded-xl text-[11px] font-extrabold ${scriptMode === 'kanji' ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}">Kanji Saja</button>
-      </div>
-      <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/10">
+    const scriptRowHtml = hasKanjiVariant ? `
+      <div class="flex items-center gap-1.5 pb-2 border-b border-white/10">
+        <button type="button" data-gsscr="kana" class="flex-1 py-1.5 rounded-xl text-[11px] font-extrabold ${effScript === 'kana' ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}">Kana</button>
+        <button type="button" data-gsscr="furi" class="flex-1 py-1.5 rounded-xl text-[11px] font-extrabold ${effScript === 'furi' ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}">Kanji + Furi</button>
+        <button type="button" data-gsscr="kanji" class="flex-1 py-1.5 rounded-xl text-[11px] font-extrabold ${effScript === 'kanji' ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}">Kanji Saja</button>
+      </div>` : '';
+    const toolbar = `<div class="glass rounded-2xl p-2.5 border border-white/10 space-y-2">${scriptRowHtml}
+      <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-1.5">
           <button id="gs-rate-slow" type="button" class="px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold ${isSlow ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}">0.75x</button>
           <button id="gs-rate-norm" type="button" class="px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold ${!isSlow ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}">1.0x</button>
@@ -13783,8 +13790,8 @@
     </div>`;
 
     const parasHtml = s.lines.map((ln) => {
-      const mainJp = scriptMode === 'kana' ? (ln.f || ln.j) : ln.j;
-      const subFuri = (scriptMode === 'furi' && ln.f && ln.f !== ln.j)
+      const mainJp = effScript === 'kana' ? (ln.f || ln.j) : ln.j;
+      const subFuri = (effScript === 'furi' && ln.f && ln.f !== ln.j)
         ? `<div class="text-[11.5px] text-sky-300/90 mt-0.5 leading-relaxed">${esc(ln.f)}</div>`
         : '';
       const artiHtml = (showArti && ln.m)
@@ -15097,5 +15104,1041 @@
   }, { passive: true });
 })();
 </script>
+<style id="wj-v551-story-clean-css">
+  /* === v5.51: Unconditionally clean Story page === */
+  #wj-story-script-bar,
+  #wj-series-rack,
+  #btn-story-furi,
+  #story-breadcrumb,
+  #gs-open-classic {
+    display: none !important;
+  }
+</style>
+<script id="wj-v551-story-clean-js">
+(function(){
+  function stripLegacyStoryUi(){
+    ['wj-story-script-bar', 'wj-series-rack', 'gs-open-classic'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    });
+    const vs = document.getElementById('view-story');
+    if (vs) vs.classList.remove('wj-classic-mode');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', stripLegacyStoryUi);
+  else stripLegacyStoryUi();
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('[data-nav="story"],[data-fnav="story"],#btn-story-back')) {
+      setTimeout(stripLegacyStoryUi, 40);
+    }
+  }, { passive: true });
+})();
+</script>
+<style id="wj-v552-arcade-css">
+  /* === v5.52: Arcade Jepang Game Hub === */
+  #wj-game-hub {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 100px;
+  }
+  #wj-game-hub.hidden,
+  #wj-arcade-stage.hidden,
+  #wj-mg-classic-wrap.hidden {
+    display: none !important;
+  }
+  .wj-gh-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .wj-gh-card {
+    text-align: left;
+    padding: 14px;
+    border-radius: 20px;
+    background: linear-gradient(155deg, rgba(16, 26, 48, 0.96), rgba(10, 17, 34, 0.94));
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  .wj-gh-card:active {
+    transform: scale(0.97);
+    border-color: rgba(244, 114, 182, 0.55);
+  }
+  .wj-gh-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.30);
+    color: #7dd3fc;
+  }
+  .wj-gh-card[data-accent="pink"] .wj-gh-icon { background: rgba(244, 114, 182, 0.14); border-color: rgba(244, 114, 182, 0.34); color: #f9a8d4; }
+  .wj-gh-card[data-accent="teal"] .wj-gh-icon { background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.34); color: #5eead4; }
+  .wj-gh-card[data-accent="amber"] .wj-gh-icon { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.34); color: #fcd34d; }
+  .wj-gh-card[data-accent="purple"] .wj-gh-icon { background: rgba(192, 132, 252, 0.14); border-color: rgba(192, 132, 252, 0.34); color: #d8b4fe; }
+  .wj-gh-card[data-accent="rose"] .wj-gh-icon { background: rgba(251, 113, 133, 0.14); border-color: rgba(251, 113, 133, 0.34); color: #fda4af; }
+  .wj-mem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .wj-mem-card {
+    min-height: 74px;
+    padding: 8px 6px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(20, 32, 58, 0.95);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .wj-mem-card.selected {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.20);
+    color: #ffffff;
+  }
+  .wj-mem-card.matched {
+    border-color: #2dd4bf;
+    background: rgba(45, 212, 191, 0.18);
+    color: #99f6e4;
+    opacity: 0.65;
+  }
+  .wj-mem-card.wrong {
+    border-color: #fb7185;
+    background: rgba(251, 113, 133, 0.22);
+  }
+  .wj-tile-btn {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 800;
+    background: rgba(30, 41, 59, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #ffffff;
+  }
+  .wj-tile-btn.used {
+    opacity: 0.25;
+    pointer-events: none;
+  }
+  .wj-gh-pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    color: #cbd5e1;
+    white-space: nowrap;
+  }
+  .wj-gh-pill.active {
+    background: #38bdf8;
+    color: #020617;
+    border-color: #38bdf8;
+  }
+  #wj-arcade-stage {
+    padding-bottom: 100px;
+  }
+</style>
+<script id="wj-v552-arcade-js">
+(function(){
+  let _timer = null;
+  let _activeLv = 'ALL';
+  function clearTimer(){ if (_timer) { clearInterval(_timer); _timer = null; } }
+  function esc(s){ return String(s||'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function shuffle(arr){ return [...arr].sort(() => Math.random() - 0.5); }
+  function safeSpeak(txt){
+    try {
+      if (typeof speakJP === 'function') speakJP(txt, 0.9);
+      else if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = 'ja-JP'; u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      }
+    } catch(_){}
+  }
+  function getPool(){
+    let base = [];
+    try { if (typeof VOCAB_50 !== 'undefined' && Array.isArray(VOCAB_50)) base = VOCAB_50; } catch(_){}
+    if (!base.length) return [];
+    if (_activeLv === 'ALL') return base;
+    const f = base.filter((v) => {
+      const cat = String(v.cat || v.level || '');
+      if (_activeLv === 'Dasar') return !/N[1-5]/.test(cat);
+      return cat.includes(_activeLv);
+    });
+    return f.length >= 8 ? f : base;
+  }
+  function getKanaPool(){
+    try {
+      if (typeof KANA_SET !== 'undefined' && Array.isArray(KANA_SET) && KANA_SET.length >= 10) return KANA_SET;
+    } catch(_){}
+    return [
+      {ch:'あ',rm:'a'},{ch:'い',rm:'i'},{ch:'う',rm:'u'},{ch:'え',rm:'e'},{ch:'お',rm:'o'},
+      {ch:'か',rm:'ka'},{ch:'き',rm:'ki'},{ch:'く',rm:'ku'},{ch:'け',rm:'ke'},{ch:'こ',rm:'ko'},
+      {ch:'さ',rm:'sa'},{ch:'し',rm:'shi'},{ch:'す',rm:'su'},{ch:'せ',rm:'se'},{ch:'そ',rm:'so'},
+      {ch:'た',rm:'ta'},{ch:'ち',rm:'chi'},{ch:'つ',rm:'tsu'},{ch:'て',rm:'te'},{ch:'と',rm:'to'},
+      {ch:'な',rm:'na'},{ch:'に',rm:'ni'},{ch:'ぬ',rm:'nu'},{ch:'ね',rm:'ne'},{ch:'の',rm:'no'},
+      {ch:'は',rm:'ha'},{ch:'ひ',rm:'hi'},{ch:'ふ',rm:'fu'},{ch:'へ',rm:'he'},{ch:'ほ',rm:'ho'}
+    ];
+  }
+  function rewardXP(pts, msg){
+    try { if (typeof addXP === 'function') addXP(pts, msg); } catch(_){}
+    try { if (typeof saveState === 'function') saveState(); } catch(_){}
+  }
+  function getBest(key){
+    try { return (typeof state === 'object' && state && state[key]) ? Number(state[key]) : 0; } catch(_){ return 0; }
+  }
+  function setBest(key, val){
+    try {
+      if (typeof state === 'object' && state && val > (state[key] || 0)) {
+        state[key] = val;
+        if (typeof saveState === 'function') saveState();
+      }
+    } catch(_){}
+  }
+
+  const GAMES = [
+    {
+      id: 'classic', accent: 'sky', title: 'Tebak Kotoba', sub: 'Kuis 10 soal & combo', badge: () => `Rekor ${getBest('mgBest')}`,
+      svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
+    },
+    {
+      id: 'memory', accent: 'teal', title: 'Cocok Pasangan', sub: 'Memory grid 6 pasang', badge: () => `Terbaik ${getBest('gmMemBest') || '-'} lkh`,
+      svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>'
+    },
+    {
+      id: 'kana', accent: 'amber', title: 'Speed Kana', sub: 'Blitz 30 detik romaji', badge: () => `Rekor ${getBest('gmKanaBest')}`,
+      svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+    },
+    {
+      id: 'listen', accent: 'pink', title: 'Dengar & Tebak', sub: 'Latih telinga via audio', badge: () => `Rekor ${getBest('gmListenBest')}`,
+      svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'
+    },
+    {
+      id: 'scramble', accent: 'purple', title: 'Susun Kata', sub: 'Rangkai kana jadi kata', badge: () => `Rekor ${getBest('gmScramBest')}`,
+      svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>'
+    },
+    {
+      id: 'tf', accent: 'rose', title: 'Benar / Salah', sub: 'Sprint refleks 20 detik', badge: () => `Rekor ${getBest('gmTfBest')}`,
+      svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>'
+    },
+    {
+      id: 'pvp', accent: 'pink', title: 'Duel PvP 1v1', sub: 'Lawan teman / cari otomatis', badge: () => `Menang ${getBest('gmPvpWins')}`,
+      svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M9.5 6.5 21 18v3h-3L6.5 9.5"/><path d="m11 5-6 6"/><path d="m8 8-4-4"/><path d="m5 3-2 2"/></svg>'
+    }
+  ];
+
+  function setupDom(){
+    const vg = document.getElementById('view-game');
+    if (!vg || document.getElementById('wj-game-hub')) return;
+
+    // Wrap existing classic game children inside #wj-mg-classic-wrap
+    const wrap = document.createElement('div');
+    wrap.id = 'wj-mg-classic-wrap';
+    wrap.className = 'hidden space-y-4';
+    const backRow = document.createElement('div');
+    backRow.className = 'flex items-center justify-between gap-2';
+    backRow.innerHTML = `<button type="button" data-gh-back="1" class="px-3 py-1.5 rounded-xl glass-tile text-xs font-bold text-white">← Pilih Game</button><span class="text-[11px] font-bold text-sky-300">Tebak Kotoba</span>`;
+    wrap.appendChild(backRow);
+
+    const existingKids = Array.from(vg.children);
+    existingKids.forEach((el) => {
+      // Hide duplicate '← Beranda' inside classic wrap header
+      const homeBtn = el.querySelector && el.querySelector('[data-nav="home"]');
+      if (homeBtn) homeBtn.classList.add('hidden');
+      wrap.appendChild(el);
+    });
+
+    const hub = document.createElement('div');
+    hub.id = 'wj-game-hub';
+
+    const stage = document.createElement('div');
+    stage.id = 'wj-arcade-stage';
+    stage.className = 'hidden space-y-3';
+
+    vg.appendChild(hub);
+    vg.appendChild(wrap);
+    vg.appendChild(stage);
+
+    vg.addEventListener('click', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('[data-gh-back]') : null;
+      if (b) showHub();
+    });
+  }
+
+  function showHub(){
+    clearTimer();
+    const hub = document.getElementById('wj-game-hub');
+    const wrap = document.getElementById('wj-mg-classic-wrap');
+    const stage = document.getElementById('wj-arcade-stage');
+    if (!hub || !wrap || !stage) return;
+    wrap.classList.add('hidden');
+    stage.classList.add('hidden');
+    hub.classList.remove('hidden');
+    renderHub();
+  }
+
+  function renderHub(){
+    const hub = document.getElementById('wj-game-hub');
+    if (!hub) return;
+    const lvList = ['ALL','Dasar','N5','N4','N3','N2','N1'];
+    hub.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <button data-nav="home" type="button" class="px-3 py-1.5 rounded-xl glass-tile text-xs font-bold text-white">← Beranda</button>
+        <span class="px-3 py-1 rounded-full bg-sky-400/15 border border-sky-300/30 text-[11px] font-extrabold text-sky-200">Arcade Jepang • 7 Mode</span>
+      </div>
+      <div class="glass rounded-3xl p-4 border border-white/10 space-y-2.5">
+        <div>
+          <h2 class="text-lg font-extrabold text-white leading-tight">Pilih Mini-Game</h2>
+          <p class="text-[11.5px] text-slate-300 mt-0.5">Latih kosakata, kana, dan pendengaran dengan cara santai biar tidak jenuh.</p>
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          ${lvList.map((lv) => `<button type="button" data-ghlv="${lv}" class="wj-gh-pill ${_activeLv === lv ? 'active' : ''}">${lv === 'ALL' ? 'Semua' : lv}</button>`).join('')}
+        </div>
+      </div>
+      <div class="wj-gh-grid">
+        ${GAMES.map((g) => `
+          <button type="button" data-ghopen="${g.id}" data-accent="${g.accent}" class="wj-gh-card">
+            <div class="flex items-start justify-between gap-2">
+              <div class="wj-gh-icon">${g.svg}</div>
+              <span class="text-[10px] font-bold text-slate-300 bg-white/5 px-2 py-0.5 rounded-full border border-white/10">${esc(g.badge())}</span>
+            </div>
+            <div>
+              <div class="text-sm font-extrabold text-white leading-snug">${esc(g.title)}</div>
+              <div class="text-[11px] text-slate-300 mt-0.5 leading-snug">${esc(g.sub)}</div>
+            </div>
+          </button>
+        `).join('')}
+      </div>
+    `;
+    hub.querySelectorAll('[data-ghlv]').forEach((b) => {
+      b.addEventListener('click', () => {
+        _activeLv = b.dataset.ghlv;
+        renderHub();
+      });
+    });
+    hub.querySelectorAll('[data-ghopen]').forEach((b) => {
+      b.addEventListener('click', () => launchGame(b.dataset.ghopen));
+    });
+  }
+
+  function launchGame(id){
+    clearTimer();
+    const hub = document.getElementById('wj-game-hub');
+    const wrap = document.getElementById('wj-mg-classic-wrap');
+    const stage = document.getElementById('wj-arcade-stage');
+    if (!hub || !wrap || !stage) return;
+    hub.classList.add('hidden');
+    if (id === 'classic') {
+      stage.classList.add('hidden');
+      wrap.classList.remove('hidden');
+      try { if (typeof startMiniGame === 'function') startMiniGame(); } catch(_){}
+      return;
+    }
+    wrap.classList.add('hidden');
+    stage.classList.remove('hidden');
+    if (id === 'memory') runMemory(stage);
+    else if (id === 'kana') runSpeedKana(stage);
+    else if (id === 'listen') runListen(stage);
+    else if (id === 'scramble') runScramble(stage);
+    else if (id === 'tf') runTrueFalse(stage);
+    else if (id === 'pvp' && window.openWjPvp) window.openWjPvp(stage);
+  }
+
+  function stageHead(title, rightHtml){
+    return `<div class="flex items-center justify-between gap-2">
+      <button type="button" data-gh-back="1" class="px-3 py-1.5 rounded-xl glass-tile text-xs font-bold text-white">← Pilih Game</button>
+      <div class="flex items-center gap-1.5 text-[11px] font-bold">${rightHtml || `<span class="text-sky-300">${esc(title)}</span>`}</div>
+    </div>`;
+  }
+
+  // --- Game 2: Memory Match (6 pairs) ---
+  function runMemory(stage){
+    const pairs = shuffle(getPool()).slice(0, 6);
+    const cards = shuffle(pairs.flatMap((p) => [
+      { id: p.id, text: p.jp, isJp: true },
+      { id: p.id, text: p.mean, isJp: false }
+    ]));
+    let sel = [], matched = 0, moves = 0, lock = false;
+    stage.innerHTML = stageHead('Cocok Pasangan', `<span class="px-2.5 py-1 rounded-full bg-teal-400/20 text-teal-200">Pasangan <span id="gm-mem-m">0</span>/6</span><span class="px-2.5 py-1 rounded-full bg-sky-400/20 text-sky-200">Langkah <span id="gm-mem-mv">0</span></span>`) +
+      `<div class="glass rounded-3xl p-4 border border-white/10 space-y-3">
+        <div class="text-xs text-slate-300 text-center">Cocokkan kata Jepang dengan arti Indonesianya.</div>
+        <div class="wj-mem-grid" id="gm-mem-grid">
+          ${cards.map((c, i) => `<button type="button" data-mi="${i}" class="wj-mem-card ${c.isJp ? 'jp-text text-sm' : ''}">${esc(c.text)}</button>`).join('')}
+        </div>
+        <div id="gm-mem-done" class="hidden text-center space-y-2 pt-2">
+          <div class="text-lg font-extrabold text-teal-200">Selesai!</div>
+          <div class="text-xs text-slate-300" id="gm-mem-stat"></div>
+          <button type="button" id="gm-mem-again" class="px-5 py-2 rounded-xl bg-teal-400 text-slate-950 font-extrabold text-xs">Main Lagi</button>
+        </div>
+      </div>`;
+    const grid = stage.querySelector('#gm-mem-grid');
+    grid.querySelectorAll('[data-mi]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.mi);
+        if (lock || btn.classList.contains('matched') || sel.some((s) => s.idx === idx)) return;
+        btn.classList.add('selected');
+        if (cards[idx].isJp) safeSpeak(cards[idx].text);
+        sel.push({ idx, el: btn, card: cards[idx] });
+        if (sel.length === 2) {
+          moves++;
+          stage.querySelector('#gm-mem-mv').textContent = String(moves);
+          if (sel[0].card.id === sel[1].card.id) {
+            sel.forEach((s) => { s.el.classList.remove('selected'); s.el.classList.add('matched'); });
+            sel = []; matched++;
+            stage.querySelector('#gm-mem-m').textContent = String(matched);
+            if (matched === 6) {
+              const prev = getBest('gmMemBest');
+              if (!prev || moves < prev) setBest('gmMemBest', moves);
+              rewardXP(15, 'Cocok Pasangan selesai!');
+              stage.querySelector('#gm-mem-stat').textContent = `Selesai dalam ${moves} langkah • +15 XP`;
+              stage.querySelector('#gm-mem-done').classList.remove('hidden');
+            }
+          } else {
+            lock = true;
+            sel.forEach((s) => s.el.classList.add('wrong'));
+            setTimeout(() => {
+              sel.forEach((s) => s.el.classList.remove('selected', 'wrong'));
+              sel = []; lock = false;
+            }, 420);
+          }
+        }
+      });
+    });
+    stage.querySelector('#gm-mem-again').addEventListener('click', () => runMemory(stage));
+  }
+
+  // --- Game 3: Speed Kana (30s Blitz) ---
+  function runSpeedKana(stage){
+    const pool = getKanaPool();
+    let score = 0, combo = 0, left = 30, cur = null;
+    stage.innerHTML = stageHead('Speed Kana', `<span class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200">Skor <span id="gm-k-sc">0</span></span><span class="px-2.5 py-1 rounded-full bg-rose-400/20 text-rose-200"><span id="gm-k-tm">30</span>d</span>`) +
+      `<div id="gm-k-board" class="glass rounded-3xl p-5 border border-white/10 space-y-4 text-center">
+        <div class="text-xs text-slate-300">Pilih bacaan romaji secepat mungkin!</div>
+        <div class="rounded-2xl bg-slate-950/70 border border-amber-300/25 py-8">
+          <div id="gm-k-ch" class="jp-text text-6xl font-extrabold text-white">あ</div>
+        </div>
+        <div id="gm-k-opts" class="grid grid-cols-2 gap-2.5"></div>
+        <div id="gm-k-cb" class="text-[11px] font-bold text-amber-300">Combo x0</div>
+      </div>
+      <div id="gm-k-done" class="hidden glass rounded-3xl p-6 text-center space-y-3 border border-white/10">
+        <div class="text-2xl font-extrabold text-white">Waktu Habis!</div>
+        <div class="text-sm text-amber-200 font-bold" id="gm-k-res"></div>
+        <button type="button" id="gm-k-again" class="px-6 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs">Main Lagi</button>
+      </div>`;
+    function nextQ(){
+      cur = pool[Math.floor(Math.random() * pool.length)];
+      stage.querySelector('#gm-k-ch').textContent = cur.ch;
+      const dist = shuffle(pool.filter((x) => x.rm !== cur.rm)).slice(0, 3);
+      const opts = shuffle([cur, ...dist]);
+      const box = stage.querySelector('#gm-k-opts');
+      box.innerHTML = '';
+      opts.forEach((o) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'py-3.5 rounded-xl glass-tile text-base font-extrabold text-white';
+        b.textContent = o.rm;
+        b.addEventListener('click', () => {
+          if (left <= 0) return;
+          if (o.rm === cur.rm) { combo++; score += 5 + Math.min(combo, 5); }
+          else { combo = 0; }
+          stage.querySelector('#gm-k-sc').textContent = String(score);
+          stage.querySelector('#gm-k-cb').textContent = `Combo x${combo}`;
+          nextQ();
+        });
+        box.appendChild(b);
+      });
+    }
+    nextQ();
+    _timer = setInterval(() => {
+      left--;
+      const tEl = stage.querySelector('#gm-k-tm');
+      if (tEl) tEl.textContent = String(Math.max(0, left));
+      if (left <= 0) {
+        clearTimer();
+        setBest('gmKanaBest', score);
+        rewardXP(Math.max(5, Math.round(score / 4)), 'Speed Kana selesai!');
+        stage.querySelector('#gm-k-board').classList.add('hidden');
+        stage.querySelector('#gm-k-res').textContent = `Skor: ${score} • Rekor: ${getBest('gmKanaBest')}`;
+        stage.querySelector('#gm-k-done').classList.remove('hidden');
+      }
+    }, 1000);
+    stage.querySelector('#gm-k-again').addEventListener('click', () => runSpeedKana(stage));
+  }
+
+  // --- Game 4: Listening (Dengar & Tebak) ---
+  function runListen(stage){
+    const deck = shuffle(getPool()).slice(0, 8);
+    let idx = 0, score = 0, locked = false;
+    stage.innerHTML = stageHead('Dengar & Tebak', `<span class="px-2.5 py-1 rounded-full bg-pink-400/20 text-pink-200">Skor <span id="gm-l-sc">0</span></span><span class="px-2.5 py-1 rounded-full bg-sky-400/20 text-sky-200"><span id="gm-l-i">1</span>/${deck.length}</span>`) +
+      `<div id="gm-l-board" class="glass rounded-3xl p-5 border border-white/10 space-y-4">
+        <div class="text-center space-y-2">
+          <div class="text-xs text-slate-300">Dengarkan audio lalu pilih arti yang tepat.</div>
+          <button type="button" id="gm-l-play" class="mx-auto px-6 py-4 rounded-2xl bg-pink-400/20 border border-pink-300/40 text-pink-200 font-extrabold text-sm flex items-center gap-2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            Putar Audio
+          </button>
+        </div>
+        <div id="gm-l-opts" class="space-y-2"></div>
+        <div id="gm-l-fb" class="hidden text-center text-xs font-bold py-1.5 rounded-xl"></div>
+        <button type="button" id="gm-l-next" class="hidden w-full py-2.5 rounded-xl bg-pink-400 text-slate-950 font-extrabold text-xs">Lanjut →</button>
+      </div>
+      <div id="gm-l-done" class="hidden glass rounded-3xl p-6 text-center space-y-3 border border-white/10">
+        <div class="text-2xl font-extrabold text-white">Sesi Selesai!</div>
+        <div class="text-sm text-pink-200 font-bold" id="gm-l-res"></div>
+        <button type="button" id="gm-l-again" class="px-6 py-2.5 rounded-xl bg-pink-400 text-slate-950 font-extrabold text-xs">Main Lagi</button>
+      </div>`;
+    function renderQ(){
+      locked = false;
+      const cur = deck[idx];
+      stage.querySelector('#gm-l-i').textContent = String(idx + 1);
+      stage.querySelector('#gm-l-fb').classList.add('hidden');
+      stage.querySelector('#gm-l-next').classList.add('hidden');
+      stage.querySelector('#gm-l-play').onclick = () => safeSpeak(cur.rd || cur.jp);
+      setTimeout(() => safeSpeak(cur.rd || cur.jp), 150);
+      const opts = shuffle([cur, ...shuffle(getPool().filter((x) => x.id !== cur.id)).slice(0, 3)]);
+      const box = stage.querySelector('#gm-l-opts');
+      box.innerHTML = '';
+      opts.forEach((o) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'w-full py-3 px-4 rounded-xl glass-tile text-left text-sm font-semibold text-white';
+        b.textContent = o.mean;
+        b.addEventListener('click', () => {
+          if (locked) return;
+          locked = true;
+          const fb = stage.querySelector('#gm-l-fb');
+          if (o.id === cur.id) {
+            score += 10;
+            b.className = 'w-full py-3 px-4 rounded-xl bg-teal-400 text-slate-950 text-left text-sm font-extrabold';
+            fb.textContent = `Benar! ${cur.jp} (${cur.rd})`;
+            fb.className = 'text-center text-xs font-bold py-1.5 rounded-xl bg-teal-500/20 text-teal-200';
+          } else {
+            b.className = 'w-full py-3 px-4 rounded-xl bg-rose-500/35 border border-rose-300 text-white text-left text-sm font-bold';
+            fb.textContent = `Kunci: ${cur.jp} (${cur.rd}) = ${cur.mean}`;
+            fb.className = 'text-center text-xs font-bold py-1.5 rounded-xl bg-rose-500/20 text-rose-200';
+          }
+          stage.querySelector('#gm-l-sc').textContent = String(score);
+          fb.classList.remove('hidden');
+          stage.querySelector('#gm-l-next').classList.remove('hidden');
+        });
+        box.appendChild(b);
+      });
+    }
+    stage.querySelector('#gm-l-next').addEventListener('click', () => {
+      idx++;
+      if (idx < deck.length) renderQ();
+      else {
+        setBest('gmListenBest', score);
+        rewardXP(Math.max(5, Math.round(score / 4)), 'Dengar & Tebak selesai!');
+        stage.querySelector('#gm-l-board').classList.add('hidden');
+        stage.querySelector('#gm-l-res').textContent = `Skor: ${score} • Rekor: ${getBest('gmListenBest')}`;
+        stage.querySelector('#gm-l-done').classList.remove('hidden');
+      }
+    });
+    stage.querySelector('#gm-l-again').addEventListener('click', () => runListen(stage));
+    renderQ();
+  }
+
+  // --- Game 5: Susun Kata (Kana Scramble) ---
+  function runScramble(stage){
+    const valid = getPool().filter((v) => v.rd && v.rd.length >= 2 && v.rd.length <= 6);
+    const deck = shuffle(valid.length >= 5 ? valid : getPool()).slice(0, 6);
+    let idx = 0, score = 0, built = [];
+    stage.innerHTML = stageHead('Susun Kata', `<span class="px-2.5 py-1 rounded-full bg-purple-400/20 text-purple-200">Skor <span id="gm-s-sc">0</span></span><span class="px-2.5 py-1 rounded-full bg-sky-400/20 text-sky-200"><span id="gm-s-i">1</span>/${deck.length}</span>`) +
+      `<div id="gm-s-board" class="glass rounded-3xl p-5 border border-white/10 space-y-4 text-center">
+        <div class="text-xs text-slate-300">Susun huruf kana sesuai arti berikut:</div>
+        <div id="gm-s-clue" class="text-lg font-extrabold text-purple-200 py-2"></div>
+        <div id="gm-s-ans" class="min-h-[54px] rounded-2xl bg-slate-950/75 border border-purple-300/30 flex items-center justify-center gap-1.5 px-3 py-2 jp-text text-2xl font-extrabold text-white"></div>
+        <div id="gm-s-tiles" class="flex flex-wrap justify-center gap-2"></div>
+        <div id="gm-s-fb" class="hidden text-xs font-bold py-1.5 rounded-xl"></div>
+        <div class="flex gap-2">
+          <button type="button" id="gm-s-reset" class="flex-1 py-2.5 rounded-xl glass-tile text-xs font-bold text-slate-200">Ulangi</button>
+          <button type="button" id="gm-s-next" class="hidden flex-1 py-2.5 rounded-xl bg-purple-400 text-slate-950 text-xs font-extrabold">Lanjut →</button>
+        </div>
+      </div>
+      <div id="gm-s-done" class="hidden glass rounded-3xl p-6 text-center space-y-3 border border-white/10">
+        <div class="text-2xl font-extrabold text-white">Hebat!</div>
+        <div class="text-sm text-purple-200 font-bold" id="gm-s-res"></div>
+        <button type="button" id="gm-s-again" class="px-6 py-2.5 rounded-xl bg-purple-400 text-slate-950 font-extrabold text-xs">Main Lagi</button>
+      </div>`;
+    function renderQ(){
+      const cur = deck[idx];
+      const target = String(cur.rd || cur.jp);
+      const chars = shuffle(target.split(''));
+      built = [];
+      stage.querySelector('#gm-s-i').textContent = String(idx + 1);
+      stage.querySelector('#gm-s-clue').textContent = cur.mean;
+      stage.querySelector('#gm-s-ans').textContent = '';
+      stage.querySelector('#gm-s-fb').classList.add('hidden');
+      stage.querySelector('#gm-s-next').classList.add('hidden');
+      const box = stage.querySelector('#gm-s-tiles');
+      box.innerHTML = '';
+      chars.forEach((ch) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'wj-tile-btn jp-text';
+        b.textContent = ch;
+        b.addEventListener('click', () => {
+          b.classList.add('used');
+          built.push(ch);
+          stage.querySelector('#gm-s-ans').textContent = built.join('');
+          if (built.length === target.length) {
+            const fb = stage.querySelector('#gm-s-fb');
+            if (built.join('') === target) {
+              score += 15;
+              safeSpeak(target);
+              fb.textContent = `Benar! ${cur.jp} (${target})`;
+              fb.className = 'text-xs font-bold py-1.5 rounded-xl bg-teal-500/20 text-teal-200';
+            } else {
+              fb.textContent = `Kurang tepat. Jawaban: ${target}`;
+              fb.className = 'text-xs font-bold py-1.5 rounded-xl bg-rose-500/20 text-rose-200';
+            }
+            stage.querySelector('#gm-s-sc').textContent = String(score);
+            fb.classList.remove('hidden');
+            stage.querySelector('#gm-s-next').classList.remove('hidden');
+          }
+        });
+        box.appendChild(b);
+      });
+      stage.querySelector('#gm-s-reset').onclick = () => renderQ();
+    }
+    stage.querySelector('#gm-s-next').addEventListener('click', () => {
+      idx++;
+      if (idx < deck.length) renderQ();
+      else {
+        setBest('gmScramBest', score);
+        rewardXP(Math.max(5, Math.round(score / 4)), 'Susun Kata selesai!');
+        stage.querySelector('#gm-s-board').classList.add('hidden');
+        stage.querySelector('#gm-s-res').textContent = `Skor: ${score} • Rekor: ${getBest('gmScramBest')}`;
+        stage.querySelector('#gm-s-done').classList.remove('hidden');
+      }
+    });
+    stage.querySelector('#gm-s-again').addEventListener('click', () => runScramble(stage));
+    renderQ();
+  }
+
+  // --- Game 6: Benar / Salah (20s Reflex) ---
+  function runTrueFalse(stage){
+    const pool = getPool();
+    let score = 0, left = 20, curTrue = true;
+    stage.innerHTML = stageHead('Benar / Salah', `<span class="px-2.5 py-1 rounded-full bg-rose-400/20 text-rose-200">Skor <span id="gm-tf-sc">0</span></span><span class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200"><span id="gm-tf-tm">20</span>d</span>`) +
+      `<div id="gm-tf-board" class="glass rounded-3xl p-5 border border-white/10 space-y-4 text-center">
+        <div class="text-xs text-slate-300">Apakah pasangan kata & arti ini BENAR?</div>
+        <div class="rounded-2xl bg-slate-950/75 border border-rose-300/25 py-6 px-4 space-y-1.5">
+          <div id="gm-tf-jp" class="jp-text text-3xl font-extrabold text-white"></div>
+          <div id="gm-tf-rd" class="text-xs text-sky-300"></div>
+          <div class="text-slate-500 text-xs">=</div>
+          <div id="gm-tf-mn" class="text-base font-extrabold text-amber-200"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="gm-tf-no" class="py-3.5 rounded-2xl bg-rose-500/25 border border-rose-400/50 text-rose-100 font-extrabold text-sm">Salah</button>
+          <button type="button" id="gm-tf-yes" class="py-3.5 rounded-2xl bg-teal-400/25 border border-teal-300/50 text-teal-100 font-extrabold text-sm">Benar</button>
+        </div>
+      </div>
+      <div id="gm-tf-done" class="hidden glass rounded-3xl p-6 text-center space-y-3 border border-white/10">
+        <div class="text-2xl font-extrabold text-white">Waktu Habis!</div>
+        <div class="text-sm text-rose-200 font-bold" id="gm-tf-res"></div>
+        <button type="button" id="gm-tf-again" class="px-6 py-2.5 rounded-xl bg-rose-400 text-slate-950 font-extrabold text-xs">Main Lagi</button>
+      </div>`;
+    function nextQ(){
+      const a = pool[Math.floor(Math.random() * pool.length)];
+      curTrue = Math.random() >= 0.5;
+      let shownMean = a.mean;
+      if (!curTrue) {
+        const b = shuffle(pool.filter((x) => x.id !== a.id))[0];
+        if (b) shownMean = b.mean;
+      }
+      stage.querySelector('#gm-tf-jp').textContent = a.jp;
+      stage.querySelector('#gm-tf-rd').textContent = a.rd || '';
+      stage.querySelector('#gm-tf-mn').textContent = shownMean;
+    }
+    function ans(val){
+      if (left <= 0) return;
+      if (val === curTrue) score += 10;
+      else score = Math.max(0, score - 5);
+      stage.querySelector('#gm-tf-sc').textContent = String(score);
+      nextQ();
+    }
+    stage.querySelector('#gm-tf-yes').addEventListener('click', () => ans(true));
+    stage.querySelector('#gm-tf-no').addEventListener('click', () => ans(false));
+    nextQ();
+    _timer = setInterval(() => {
+      left--;
+      const tEl = stage.querySelector('#gm-tf-tm');
+      if (tEl) tEl.textContent = String(Math.max(0, left));
+      if (left <= 0) {
+        clearTimer();
+        setBest('gmTfBest', score);
+        rewardXP(Math.max(5, Math.round(score / 4)), 'Benar / Salah selesai!');
+        stage.querySelector('#gm-tf-board').classList.add('hidden');
+        stage.querySelector('#gm-tf-res').textContent = `Skor: ${score} • Rekor: ${getBest('gmTfBest')}`;
+        stage.querySelector('#gm-tf-done').classList.remove('hidden');
+      }
+    }, 1000);
+    stage.querySelector('#gm-tf-again').addEventListener('click', () => runTrueFalse(stage));
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = e.target && e.target.closest ? e.target.closest('[data-nav="game"],[data-fnav="game"]') : null;
+    if (t) {
+      setTimeout(() => { setupDom(); showHub(); }, 20);
+    }
+  }, { passive: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupDom);
+  else setupDom();
+})();
+</script>
+
+<script id="wj-v552-1-cbt-sync-js">
+(function(){
+  function syncBestCbtFromHistory(){
+    if (typeof state !== 'object' || !state) return;
+    const hist = Array.isArray(state.examHistory) ? state.examHistory : [];
+    let bestAll = (typeof state.bestCbt === 'number' && isFinite(state.bestCbt)) ? state.bestCbt : null;
+    let bestJft = Number(state.bestJft || 0) || 0;
+    let bestJlpt = Number(state.bestJlpt || 0) || 0;
+    let bestSsw = Number(state.bestSsw || 0) || 0;
+    let changed = false;
+    hist.forEach((h) => {
+      const p = Number(h && (h.pct !== undefined ? h.pct : h.scorePct));
+      if (!isFinite(p)) return;
+      if (bestAll === null || p > bestAll) { bestAll = Math.round(p); changed = true; }
+      const tr = String((h && h.track) || '').toLowerCase();
+      if (tr.includes('jft') && p > bestJft) { bestJft = Math.round(p); changed = true; }
+      if (tr.includes('jlpt') && p > bestJlpt) { bestJlpt = Math.round(p); changed = true; }
+      if (tr.includes('ssw') && p > bestSsw) { bestSsw = Math.round(p); changed = true; }
+    });
+    if (bestAll !== null && state.bestCbt !== bestAll) { state.bestCbt = bestAll; changed = true; }
+    if (bestJft > 0 && Number(state.bestJft || 0) < bestJft) { state.bestJft = bestJft; changed = true; }
+    if (bestJlpt > 0 && Number(state.bestJlpt || 0) < bestJlpt) { state.bestJlpt = bestJlpt; changed = true; }
+    if (bestSsw > 0 && Number(state.bestSsw || 0) < bestSsw) { state.bestSsw = bestSsw; changed = true; }
+    if (changed) {
+      try { if (typeof saveState === 'function') saveState(); } catch(_){}
+    }
+    const label = (typeof state.bestCbt === 'number' && isFinite(state.bestCbt)) ? `${state.bestCbt}%` : '—';
+    ['vp-cbt', 'an-best-cbt', 'pc-cbt', 'home-best-cbt', 'exam-best-cbt'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = label;
+    });
+  }
+  window.syncBestCbtFromHistory = syncBestCbtFromHistory;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(syncBestCbtFromHistory, 120));
+  else setTimeout(syncBestCbtFromHistory, 120);
+  document.addEventListener('click', (e) => {
+    const t = e.target && e.target.closest ? e.target.closest('[data-nav],[data-fnav],#btn-finish-exam,#exam-finish') : null;
+    if (t) setTimeout(syncBestCbtFromHistory, 220);
+  }, { passive: true });
+})();
+</script>
+<style id="wj-v553-pvp-css">
+  /* === v5.53: PvP Duel 1v1 Arena === */
+  .wj-pvp-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .wj-pvp-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+  .wj-pvp-vs-card {
+    background: linear-gradient(155deg, rgba(16, 26, 48, 0.96), rgba(20, 14, 38, 0.94));
+    border: 1px solid rgba(244, 114, 182, 0.30);
+  }
+  .wj-pvp-opt {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+  }
+  .wj-pvp-opt.ok { background: #2dd4bf; color: #020617; border-color: #2dd4bf; }
+  .wj-pvp-opt.bad { background: rgba(244, 63, 94, 0.35); border-color: #fb7185; color: #fff; }
+</style>
+<script id="wj-v553-pvp-js">
+(function(){
+  let _pvpTimer = null;
+  function clearPvp(){ if (_pvpTimer) { clearInterval(_pvpTimer); _pvpTimer = null; } }
+  function esc(s){ return String(s||'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function shuffle(a){ return [...a].sort(() => Math.random() - 0.5); }
+  function getPool(){
+    try { if (typeof VOCAB_50 !== 'undefined' && Array.isArray(VOCAB_50) && VOCAB_50.length >= 6) return VOCAB_50; } catch(_){}
+    return [
+      {id:'p1',jp:'朝',rd:'あさ',mean:'pagi'},
+      {id:'p2',jp:'水',rd:'みず',mean:'air'},
+      {id:'p3',jp:'先生',rd:'せんせい',mean:'guru'},
+      {id:'p4',jp:'友達',rd:'ともだち',mean:'teman'},
+      {id:'p5',jp:'学校',rd:'がっこう',mean:'sekolah'},
+      {id:'p6',jp:'仕事',rd:'しごと',mean:'pekerjaan'}
+    ];
+  }
+  function getFriendsList(){
+    try {
+      const f = (typeof state === 'object' && state && Array.isArray(state.friends)) ? state.friends : [];
+      return f.filter((x) => x && x.name && x.id !== 'WJ-PUBLIC' && x.id !== 'WJ-OFFICIAL');
+    } catch(_){ return []; }
+  }
+  function myName(){
+    try { return (typeof state === 'object' && state && state.name) ? state.name : 'Kamu'; } catch(_){ return 'Kamu'; }
+  }
+  function myWjId(){
+    try { return (typeof state === 'object' && state && state.wjId) ? state.wjId : 'WJ-PLAYER'; } catch(_){ return 'WJ-PLAYER'; }
+  }
+  function wins(){
+    try { return Number((state && state.gmPvpWins) || 0); } catch(_){ return 0; }
+  }
+  function addWin(){
+    try {
+      if (typeof state === 'object' && state) {
+        state.gmPvpWins = Number(state.gmPvpWins || 0) + 1;
+        if (typeof saveState === 'function') saveState();
+      }
+    } catch(_){}
+  }
+  function rewardXP(n, msg){
+    try { if (typeof addXP === 'function') addXP(n, msg); } catch(_){}
+  }
+  function sendRoomInvite(friendId, roomCode){
+    try {
+      if (window.AndroidBridge && typeof window.AndroidBridge.fbSendChat === 'function') {
+        const my = myWjId();
+        const pair = [my, friendId].sort().join('__');
+        window.AndroidBridge.fbSendChat(pair, my, myName(), `[DUEL PvP] Ayo tanding! Kode Room: ${roomCode} (Buka Game > Duel PvP 1v1)`);
+        return true;
+      }
+    } catch(_){}
+    return false;
+  }
+
+  function pvpHead(badge){
+    return `<div class="flex items-center justify-between gap-2">
+      <button type="button" data-gh-back="1" class="px-3 py-1.5 rounded-xl glass-tile text-xs font-bold text-white">← Pilih Game</button>
+      <span class="px-2.5 py-1 rounded-full bg-pink-400/20 border border-pink-300/30 text-[11px] font-extrabold text-pink-200">${esc(badge || ('Menang ' + wins()))}</span>
+    </div>`;
+  }
+
+  function openLobby(stage){
+    clearPvp();
+    const friends = getFriendsList();
+    const roomCode = String(Math.floor(1000 + Math.random() * 9000));
+    stage.innerHTML = pvpHead(`Rekor Menang: ${wins()}`) + `
+      <div class="glass wj-pvp-vs-card rounded-3xl p-4 space-y-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Duel PvP 1v1</h3>
+          <p class="text-[11.5px] text-slate-300 mt-0.5">Adu cepat 5 soal kosakata Jepang. Menang dapat bonus +25 XP.</p>
+        </div>
+        <button type="button" id="pvp-auto-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-400 to-sky-400 text-slate-950 font-extrabold text-sm">
+          Cari Lawan Otomatis
+        </button>
+        <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-3 space-y-2">
+          <div class="text-[11px] font-extrabold text-sky-200">Main Bareng Teman</div>
+          <div class="flex gap-2">
+            <input id="pvp-room-in" type="text" maxlength="8" placeholder="Kode Room / ID Teman" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-sky-400" />
+            <button type="button" id="pvp-join-btn" class="px-4 py-2 rounded-xl bg-sky-400 text-slate-950 font-extrabold text-xs">Duel</button>
+          </div>
+          <div class="flex items-center justify-between text-[10.5px] text-slate-400 pt-0.5">
+            <span>Kode room kamu: <b class="text-white">${roomCode}</b></span>
+            <button type="button" id="pvp-copy-room" class="text-sky-300 font-bold">Salin Kode</button>
+          </div>
+        </div>
+        ${friends.length ? `
+        <div class="space-y-1.5 pt-1">
+          <div class="text-[11px] font-bold text-slate-300">Undang Teman Tersimpan</div>
+          ${friends.slice(0, 6).map((f) => `
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/55 border border-white/10">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-white truncate">${esc(f.name)}</div>
+                <div class="text-[10px] text-slate-400">${esc(f.id || '')}</div>
+              </div>
+              <button type="button" data-pvp-friend="${esc(f.id || '')}" data-pvp-fname="${esc(f.name)}" class="px-3 py-1.5 rounded-lg bg-pink-400/20 border border-pink-300/35 text-pink-200 text-[11px] font-extrabold">Tantang</button>
+            </div>
+          `).join('')}
+        </div>` : `<div class="text-[11px] text-slate-400 px-1">Belum ada teman tersimpan. Kamu bisa langsung tekan <b>Cari Lawan Otomatis</b>!</div>`}
+      </div>`;
+
+    stage.querySelector('#pvp-auto-btn').addEventListener('click', () => startMatchmaking(stage));
+    stage.querySelector('#pvp-copy-room').addEventListener('click', () => {
+      try { navigator.clipboard.writeText(roomCode); } catch(_){}
+      try { if (typeof toast === 'function') toast(`Kode room ${roomCode} disalin!`); } catch(_){}
+    });
+    stage.querySelector('#pvp-join-btn').addEventListener('click', () => {
+      const val = (stage.querySelector('#pvp-room-in').value || '').trim();
+      const label = val ? `Teman (${val})` : `Room ${roomCode}`;
+      startMatch(stage, label, false);
+    });
+    stage.querySelectorAll('[data-pvp-friend]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const fid = b.dataset.pvpFriend;
+        const fname = b.dataset.pvpFname || 'Teman';
+        const sent = sendRoomInvite(fid, roomCode);
+        if (sent) {
+          try { if (typeof toast === 'function') toast(`Undangan duel dikirim ke ${fname}!`); } catch(_){}
+        }
+        startMatch(stage, fname, false);
+      });
+    });
+  }
+
+  function startMatchmaking(stage){
+    clearPvp();
+    const bots = ['Kenji (N4)', 'Yuki (N5)', 'Raka (JFT)', 'Hana (N3)', 'Aoi (SSW)', 'Taro (N4)', 'Sora (N5)'];
+    const opp = bots[Math.floor(Math.random() * bots.length)];
+    let sec = 0;
+    stage.innerHTML = pvpHead('Mencari Lawan') + `
+      <div class="glass wj-pvp-vs-card rounded-3xl p-8 text-center space-y-3">
+        <div class="mx-auto w-14 h-14 rounded-full border-4 border-pink-400/30 border-t-pink-400 animate-spin"></div>
+        <div class="text-base font-extrabold text-white">Mencari lawan setara...</div>
+        <div class="text-xs text-slate-300" id="pvp-mm-sub">Menghubungkan ke arena • 0d</div>
+        <button type="button" id="pvp-mm-cancel" class="mt-2 px-5 py-2 rounded-xl glass-tile text-xs font-bold text-slate-200">Batal</button>
+      </div>`;
+    stage.querySelector('#pvp-mm-cancel').addEventListener('click', () => openLobby(stage));
+    _pvpTimer = setInterval(() => {
+      sec++;
+      const el = stage.querySelector('#pvp-mm-sub');
+      if (el) el.textContent = `Menghubungkan ke arena • ${sec}d`;
+      if (sec >= 2) {
+        clearPvp();
+        startMatch(stage, opp, true);
+      }
+    }, 800);
+  }
+
+  function startMatch(stage, oppName, isAuto){
+    clearPvp();
+    const deck = shuffle(getPool()).slice(0, 5);
+    let round = 0, myScore = 0, oppScore = 0, locked = false, left = 10;
+
+    function renderRound(){
+      locked = false; left = 10;
+      const cur = deck[round];
+      const opts = shuffle([cur, ...shuffle(getPool().filter((x) => x.id !== cur.id)).slice(0, 3)]);
+      stage.innerHTML = pvpHead(`Ronde ${round + 1}/5`) + `
+        <div class="glass wj-pvp-vs-card rounded-3xl p-4 space-y-3.5">
+          <div class="grid grid-cols-2 gap-3 items-center">
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-extrabold text-sky-200"><span class="truncate">${esc(myName())}</span><span>${myScore}</span></div>
+              <div class="wj-pvp-bar"><div class="wj-pvp-bar-fill bg-sky-400" style="width:${Math.min(100, myScore)}%"></div></div>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] font-extrabold text-pink-200"><span class="truncate">${esc(oppName)}</span><span>${oppScore}</span></div>
+              <div class="wj-pvp-bar"><div class="wj-pvp-bar-fill bg-pink-400" style="width:${Math.min(100, oppScore)}%"></div></div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-bold px-1">
+            <span class="text-slate-300">${isAuto ? 'Matchmaking Cepat' : 'Duel Teman'}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200" id="pvp-tm">${left}d</span>
+          </div>
+          <div class="rounded-2xl bg-slate-950/75 border border-white/10 py-6 px-4 text-center">
+            <div class="jp-text text-3xl font-extrabold text-white">${esc(cur.jp)}</div>
+            <div class="text-xs text-sky-300 mt-1">${esc(cur.rd || '')}</div>
+          </div>
+          <div id="pvp-opts" class="space-y-2"></div>
+          <div id="pvp-fb" class="hidden text-center text-xs font-bold py-1.5 rounded-xl"></div>
+        </div>`;
+      const box = stage.querySelector('#pvp-opts');
+      opts.forEach((o) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'wj-pvp-opt';
+        b.textContent = o.mean;
+        b.addEventListener('click', () => finishRound(o.id === cur.id, b, cur));
+        box.appendChild(b);
+      });
+      _pvpTimer = setInterval(() => {
+        left--;
+        const tEl = stage.querySelector('#pvp-tm');
+        if (tEl) tEl.textContent = `${Math.max(0, left)}d`;
+        if (left <= 0 && !locked) {
+          finishRound(false, null, cur);
+        }
+      }, 1000);
+    }
+
+    function finishRound(isOk, btn, cur){
+      if (locked) return;
+      locked = true;
+      clearPvp();
+      const speedBonus = Math.max(0, left);
+      if (isOk) {
+        myScore += 15 + speedBonus;
+        if (btn) btn.classList.add('ok');
+      } else {
+        if (btn) btn.classList.add('bad');
+      }
+      // Opponent simulates realistic answer timing/accuracy
+      const oppHit = Math.random() < 0.62;
+      if (oppHit) oppScore += 14 + Math.floor(Math.random() * 6);
+
+      const fb = stage.querySelector('#pvp-fb');
+      if (fb) {
+        fb.textContent = isOk
+          ? `Benar! ${oppHit ? oppName + ' juga benar.' : oppName + ' meleset!'}`
+          : `Kunci: ${cur.mean}. ${oppHit ? oppName + ' benar!' : oppName + ' ikut salah.'}`;
+        fb.className = isOk
+          ? 'text-center text-xs font-bold py-1.5 rounded-xl bg-teal-500/20 text-teal-200'
+          : 'text-center text-xs font-bold py-1.5 rounded-xl bg-rose-500/20 text-rose-200';
+        fb.classList.remove('hidden');
+      }
+      setTimeout(() => {
+        round++;
+        if (round < deck.length) renderRound();
+        else showResult();
+      }, 950);
+    }
+
+    function showResult(){
+      clearPvp();
+      const res = myScore > oppScore ? 'MENANG' : (myScore < oppScore ? 'KALAH' : 'SERI');
+      const color = res === 'MENANG' ? 'text-teal-300' : (res === 'KALAH' ? 'text-rose-300' : 'text-amber-200');
+      if (res === 'MENANG') { addWin(); rewardXP(25, 'Menang Duel PvP!'); }
+      else if (res === 'SERI') rewardXP(10, 'Seri Duel PvP!');
+      else rewardXP(5, 'Selesai Duel PvP');
+      stage.innerHTML = pvpHead(`Rekor Menang: ${wins()}`) + `
+        <div class="glass wj-pvp-vs-card rounded-3xl p-6 text-center space-y-4">
+          <div class="text-2xl font-extrabold ${color}">${res}!</div>
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="rounded-2xl bg-sky-500/15 border border-sky-300/30 p-3">
+              <div class="text-[11px] font-bold text-sky-200 truncate">${esc(myName())}</div>
+              <div class="text-2xl font-extrabold text-white mt-0.5">${myScore}</div>
+            </div>
+            <div class="rounded-2xl bg-pink-500/15 border border-pink-300/30 p-3">
+              <div class="text-[11px] font-bold text-pink-200 truncate">${esc(oppName)}</div>
+              <div class="text-2xl font-extrabold text-white mt-0.5">${oppScore}</div>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" id="pvp-rematch" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-pink-400 to-sky-400 text-slate-950 font-extrabold text-xs">Tanding Lagi</button>
+            <button type="button" id="pvp-to-lobby" class="flex-1 py-2.5 rounded-xl glass-tile text-white font-bold text-xs">Lobi PvP</button>
+          </div>
+        </div>`;
+      stage.querySelector('#pvp-rematch').addEventListener('click', () => startMatch(stage, oppName, isAuto));
+      stage.querySelector('#pvp-to-lobby').addEventListener('click', () => openLobby(stage));
+    }
+
+    renderRound();
+  }
+
+  window.openWjPvp = openLobby;
+})();
+</script>
+
 </body>
 </html>
