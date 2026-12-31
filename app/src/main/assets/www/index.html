@@ -1636,7 +1636,7 @@
     grid-template-columns: none !important;
   }
 </style>
-<script src="./stories_graded_v543.js"></script>
+<script defer src="./stories_graded_v543.js"></script>
 <style id="wj-v543-story-css">
   .wj-gs-card {
     background: rgba(15, 25, 45, 0.78);
@@ -1688,6 +1688,52 @@
     transition: background-color 0.12s ease;
   }
   .wj-gs-para:active { background: rgba(56, 189, 248, 0.10); }
+</style>
+<style id="wj-v544-turbo-css">
+  /* === v5.44 Turbo Perf: Smooth 60fps on Low/Mid-Range Android Phones === */
+  * {
+    -webkit-tap-highlight-color: transparent !important;
+  }
+  html, body {
+    overscroll-behavior-y: none;
+    touch-action: manipulation;
+  }
+  /* Eliminate heavy repaint shadows & slow filters across cards */
+  .glass, .glass-tile, .wj-post-card, .wj-gs-card {
+    box-shadow: none !important;
+    filter: none !important;
+    transition: opacity 0.1s ease !important;
+  }
+  /* Only animate cheap GPU properties on interactive controls */
+  button, a, [role="button"] {
+    touch-action: manipulation;
+    transition-property: opacity, background-color, border-color !important;
+    transition-duration: 0.1s !important;
+  }
+  /* Virtualize off-screen list cards so WebView skips painting them */
+  #lb-list > div,
+  #community-feed > article,
+  #vp-posts-grid > article,
+  #friends-list > button,
+  #friends-list > div,
+  #story-list > div > button {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 84px;
+  }
+  /* Smooth zero-fight writing canvas */
+  canvas, #kana-canvas {
+    touch-action: none !important;
+  }
+  /* Promote fixed nav & fullscreen chat to dedicated GPU layer */
+  nav[aria-label="Navigasi Bawah"],
+  #chat-panel.wj-chat-full:not(.hidden) {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+  /* Lightweight inactive hidden sections */
+  main > section.hidden {
+    content-visibility: hidden;
+  }
 </style>
 </head>
 <body class="h-[100dvh] overflow-hidden flex flex-col">
@@ -4246,7 +4292,9 @@
         state.lastActiveDate = t;
       }
     }
-    function saveState() {
+    let _wjSaveTimer = null;
+    function _flushSaveStateNow() {
+      if (_wjSaveTimer) { clearTimeout(_wjSaveTimer); _wjSaveTimer = null; }
       try {
         const serialized = JSON.stringify(state);
         try { localStorage.setItem(SKEY, serialized); } catch (e) {}
@@ -4254,7 +4302,13 @@
           window.AndroidBridge.saveStateJson(serialized);
         }
       } catch (e) {}
+    }
+    window.addEventListener('pagehide', _flushSaveStateNow);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) _flushSaveStateNow(); });
+    function saveState() {
       updateHUD();
+      if (_wjSaveTimer) clearTimeout(_wjSaveTimer);
+      _wjSaveTimer = setTimeout(_flushSaveStateNow, 180);
     }
     function addXP(amt, msg) {
       touchStreak();
@@ -4752,7 +4806,7 @@
     }
 
     function setupHiDpiCanvas(canvas, ctx) {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
       const size = 260;
       if (canvas.width !== Math.round(size * dpr)) {
         canvas.width = Math.round(size * dpr);
@@ -6196,7 +6250,10 @@
       }
       if (!c.dataset.bound) {
         c.dataset.bound = '1';
-        const pos = (ev) => { const r = c.getBoundingClientRect(); const p = (ev.touches && ev.touches[0]) ? ev.touches[0] : ev; return { x: (p.clientX - r.left) * (260 / r.width), y: (p.clientY - r.top) * (260 / r.height) }; };
+        let _cRect = null;
+        const pos = (ev) => { const r = _cRect || c.getBoundingClientRect(); _cRect = r; const p = (ev.touches && ev.touches[0]) ? ev.touches[0] : ev; return { x: (p.clientX - r.left) * (260 / (r.width || 260)), y: (p.clientY - r.top) * (260 / (r.height || 260)) }; };
+        c.addEventListener('pointerdown', () => { _cRect = c.getBoundingClientRect(); }, { passive: true });
+        c.addEventListener('touchstart', () => { _cRect = c.getBoundingClientRect(); }, { passive: true });
         c.addEventListener('pointerdown', (e) => { e.preventDefault(); if (c.setPointerCapture) { try { c.setPointerCapture(e.pointerId); } catch (_) {} } setupHiDpiCanvas(c, rdCtx); rdDrawing = true; const p = pos(e); rdPts = [p]; rdCtx.fillStyle = '#f9a8d4'; rdCtx.beginPath(); rdCtx.arc(p.x, p.y, 4.5, 0, Math.PI * 2); rdCtx.fill(); });
         c.addEventListener('pointermove', (e) => { if (!rdDrawing) return; e.preventDefault(); const p = pos(e); const last = rdPts[rdPts.length - 1]; if (!last || Math.hypot(p.x - last.x, p.y - last.y) < 1.5) return; rdPts.push(p); drawSmoothSeg(rdCtx, rdPts, '#f9a8d4', 9); });
         ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => c.addEventListener(ev, () => {
@@ -10944,7 +11001,7 @@
     _gfTimer = setTimeout(() => { requestAnimationFrame(runGlobalFuri); }, 180);
   };
   document.addEventListener('click', (e) => {
-    if (e.target && e.target.closest && e.target.closest('[data-nav],[data-fnav],button')) _schedGlobalFuri();
+    if (e.target && e.target.closest && e.target.closest('[data-nav],[data-fnav]')) _schedGlobalFuri();
   }, { passive: true });
   setTimeout(runGlobalFuri, 450);
 })();

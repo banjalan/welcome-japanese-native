@@ -91,23 +91,37 @@ jobs:
           COMMIT_MSG=$(git log -1 --pretty=%s)
           APK_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/WelcomeJapanese-latest.apk"
           python3 - "$VCODE" "$VNAME" "$APK_URL" "$COMMIT_MSG" << 'PY'
-          import json, sys
-          vc, vn, url, msg = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+          import json, pathlib, re, sys
+          vc, vn, url, fallback = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+          notes = fallback
+          rn = pathlib.Path("RELEASE_NOTES.md")
+          if rn.exists():
+              txt = rn.read_text(encoding="utf-8")
+              m = re.search(r"##\s+v?" + re.escape(vn.split("-")[0]) + r"[^\n]*\n([\s\S]*?)(?=\n##\s+|$)", txt)
+              if not m:
+                  m = re.search(r"##\s+[^\n]+\n([\s\S]*?)(?=\n##\s+|$)", txt)
+              if m and m.group(1).strip():
+                  notes = m.group(1).strip()
+          pathlib.Path("release_notes_current.md").write_text(
+              f"### Welcome Japanese v{vn} (versionCode {vc})\n\n{notes}\n",
+              encoding="utf-8"
+          )
           with open("version.json", "w", encoding="utf-8") as f:
               json.dump({
                   "versionCode": int(vc),
                   "versionName": vn,
                   "apkUrl": url,
-                  "changelog": msg,
+                  "changelog": notes,
                   "force": False
               }, f, ensure_ascii=False, indent=2)
           PY
           echo "Publishing release $TAG (versionCode=$VCODE)..."
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" WelcomeJapanese-latest.apk version.json --clobber
+            gh release edit "$TAG" --title "Welcome Japanese $TAG" --notes-file release_notes_current.md
           else
             gh release create "$TAG" WelcomeJapanese-latest.apk version.json \
               --title "Welcome Japanese $TAG" \
-              --notes "$COMMIT_MSG" \
+              --notes-file release_notes_current.md \
               --latest
           fi
