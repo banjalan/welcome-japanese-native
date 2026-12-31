@@ -14,6 +14,12 @@ import java.io.FileOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.pm.PackageManager
+import androidx.core.app.NotificationCompat
 
 class AppUpdater(
     private val context: Context,
@@ -102,6 +108,11 @@ class AppUpdater(
 
                 if (hasUpdate) {
                     emit("__onUpdateAvailable", payload.toString())
+                    notifySystemUpdate(
+                        if (remoteCode > 0) remoteCode else curCode + 1,
+                        remoteName,
+                        if (changelog.isNotEmpty()) changelog else "Versi baru siap dipasang."
+                    )
                 } else if (manual) {
                     emit("__onUpdateUpToDate", payload.toString())
                 }
@@ -297,5 +308,43 @@ class AppUpdater(
 
     private fun emit(fnName: String, json: String) {
         mainHandler.post { onEvent(fnName, json) }
+    }
+
+    private fun notifySystemUpdate(latestCode: Int, latestName: String, changelog: String) {
+        try {
+            val prefs = context.getSharedPreferences("wj_updater", Context.MODE_PRIVATE)
+            if (prefs.getInt("last_notified_code", 0) >= latestCode) return
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                val perm = context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                if (perm != PackageManager.PERMISSION_GRANTED) return
+            }
+            val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+            val channelId = "wj_updates"
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val ch = NotificationChannel(channelId, "Pembaruan Aplikasi", NotificationManager.IMPORTANCE_DEFAULT)
+                ch.description = "Notifikasi saat versi baru Welcome Japanese tersedia"
+                nm.createNotificationChannel(ch)
+            }
+            val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
+            val pi = if (launch != null) {
+                PendingIntent.getActivity(
+                    context,
+                    9901,
+                    launch,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+            } else null
+            val shortText = changelog.lines().firstOrNull { it.isNotBlank() }?.take(120) ?: "Ketuk untuk memperbarui."
+            val n = NotificationCompat.Builder(context, channelId)
+                .setSmallIcon(android.R.drawable.stat_sys_download_done)
+                .setContentTitle("Update Welcome Japanese $latestName")
+                .setContentText(shortText)
+                .setAutoCancel(true)
+                .setContentIntent(pi)
+                .build()
+            nm.notify(9901, n)
+            prefs.edit().putInt("last_notified_code", latestCode).apply()
+        } catch (_: Throwable) {
+        }
     }
 }

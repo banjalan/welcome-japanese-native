@@ -1,3 +1,9 @@
+## v5.59.0-polished-all (vc 94)
+- **Komunitas & Chat lebih stabil:** Bar tab atas **Obrolan | Komunitas Feed** kini `sticky` di posisi atas saat digulir, dan seluruh panel/komposer dikunci agar tidak ikut bergeser ke samping.
+- **Status Online/Offline asli:** Mengganti teks statis *Offline • Sync Server* dengan pembacaan koneksi real-time (`navigator.onLine`) yang otomatis berubah saat internet terhubung/terputus.
+- **Renshu lebih rapi & kartu selesai otomatis:** Memindahkan tombol **Acak Soal Baru** ke bar bawah agar tidak mengganggu soal di atas, menambahkan tombol **Kembali ke Atas**, serta menampilkan kartu **Sesi Selesai** otomatis saat progres mencapai 100%.
+- **Notifikasi Update Sistem Android:** `AppUpdater.kt` kini memunculkan notifikasi di bar sistem Android (dengan cek izin Android 13+ dan anti-spam sekali per versi) saat rilis GitHub baru terdeteksi.
+
 ## v5.58.0-unified-polish (vc 93)
 - **Fix ID Akun `WJ-GUEST` di Profil, Pengaturan & Game:** Menyelaraskan `syncTopAccountCard()` dan `multiplayer_v555.js` ke ID akun persisten asli (`state.uid` / `WJ-XXXXXX`) agar tidak lagi menampilkan `WJ-GUEST`.
 - **Sinkronisasi Profil Global (`__wjSyncIdentityEverywhere`):** Perubahan nama & avatar kini langsung diterapkan otomatis ke **Beranda, Profil, Pengaturan, Peringkat, Komunitas**, serta **Duel 1v1 / Kelas Kuis**.

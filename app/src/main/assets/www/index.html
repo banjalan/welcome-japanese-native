@@ -1767,6 +1767,59 @@
     overflow-x: hidden;
   }
 </style>
+
+<style id="wj-v559-polish-css">
+  /* 1. Sticky Komunitas/Chat tab bar + zero horizontal drift */
+  #view-friends {
+    overflow-x: hidden;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  #wa-top-tabs {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 35 !important;
+    background: rgba(8, 14, 30, 0.94) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #wa-list-wrap, #community-panel, #community-feed, #chat-panel, #chat-messages, #friends-list {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+  #comm-post-input {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /* 2. Tidy Renshu: move shuffle button neatly away from distracting top header */
+  #wj-renshu-footer-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  #wj-renshu-complete-card {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.14));
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    border-radius: 22px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  /* 3. Keep Game / Duel / Quiz cleanly bounded */
+  #view-game, #view-game > *, #view-renshu, #view-renshu > * {
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+</style>
 </head>
 <body class="h-[100dvh] overflow-hidden flex flex-col">
   <!-- SPLASH PHASE 1: Smooth White Stage with Flush Edge-to-Edge Obsidian-Crimson Ribbon -->
@@ -2626,7 +2679,7 @@
             <div class="w-9 h-9 rounded-full bg-sky-400/20 flex items-center justify-center text-base shrink-0">👤</div>
             <div class="min-w-0">
               <div id="chat-peer-name" class="text-xs font-extrabold text-white truncate">—</div>
-              <div class="text-[10px] text-teal-300 flex items-center gap-1.5"><span>Offline • Sync Server</span><span>•</span><span id="chat-streak-badge" class="text-amber-300 font-bold">🔥 0 Hari • 0 Poin</span></div>
+              <div class="text-[10px] text-teal-300 flex items-center gap-1.5"><span class="wj-net-status-label">Offline</span><span>•</span><span id="chat-streak-badge" class="text-amber-300 font-bold">🔥 0 Hari • 0 Poin</span></div>
             </div>
           </div>
         </div>
@@ -8497,7 +8550,7 @@
       onlineSpan.textContent = 'Online';
       onlineSpan.className = 'text-teal-300 font-bold';
     } else {
-      onlineSpan.textContent = 'Offline • Sync Server';
+      onlineSpan.textContent = navigator.onLine ? 'Online' : 'Offline';
       onlineSpan.className = 'text-slate-400';
     }
   }
@@ -16171,6 +16224,135 @@
   } else {
     setTimeout(syncIdentityEverywhere, 200);
     setTimeout(syncIdentityEverywhere, 900);
+  }
+})();
+</script>
+
+<script id="wj-v559-polish-js">
+(function () {
+  // 1. Live Online/Offline status everywhere (never fake hardcoded "Offline • Sync Server")
+  function syncNetworkPresence() {
+    const online = (typeof navigator !== 'undefined') ? navigator.onLine : true;
+    document.querySelectorAll('.wj-net-status-label').forEach((el) => {
+      el.textContent = online ? 'Online' : 'Offline';
+      el.classList.toggle('text-emerald-300', online);
+      el.classList.toggle('text-slate-400', !online);
+    });
+    // Also update any chat-panel status line if still carrying old text
+    const chatPanel = document.getElementById('chat-panel');
+    if (chatPanel) {
+      chatPanel.querySelectorAll('span').forEach((sp) => {
+        if (/Offline\s*•\s*Sync Server/i.test(sp.textContent || '')) {
+          sp.textContent = online ? 'Online' : 'Offline';
+        }
+      });
+    }
+  }
+  window.addEventListener('online', syncNetworkPresence);
+  window.addEventListener('offline', syncNetworkPresence);
+
+  // 2. Reorganize Renshu: move #btn-renshu-shuffle into bottom action bar & show Completion Card when finished
+  function upgradeRenshuUI() {
+    const sec = document.getElementById('view-renshu');
+    if (!sec) return;
+    const shuf = document.getElementById('btn-renshu-shuffle');
+    let footer = document.getElementById('wj-renshu-footer-actions');
+    if (!footer) {
+      footer = document.createElement('div');
+      footer.id = 'wj-renshu-footer-actions';
+      sec.appendChild(footer);
+    }
+    if (shuf && shuf.parentElement !== footer) {
+      shuf.className = 'flex-1 py-2.5 px-3 rounded-xl glass-tile text-xs font-extrabold text-purple-200 border border-purple-300/25';
+      shuf.textContent = 'Acak Soal Baru';
+      footer.appendChild(shuf);
+    }
+    if (!document.getElementById('wj-renshu-reset-top')) {
+      const topBtn = document.createElement('button');
+      topBtn.id = 'wj-renshu-reset-top';
+      topBtn.type = 'button';
+      topBtn.className = 'flex-1 py-2.5 px-3 rounded-xl bg-sky-400/15 border border-sky-300/30 text-xs font-extrabold text-sky-200';
+      topBtn.textContent = 'Kembali ke Atas';
+      topBtn.onclick = () => {
+        const sc = document.getElementById('app-scroll');
+        if (sc) sc.scrollTo({ top: 0, behavior: 'smooth' });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      footer.appendChild(topBtn);
+    }
+    checkRenshuCompletion();
+  }
+
+  let _lastDoneShown = -1;
+  function checkRenshuCompletion() {
+    const sec = document.getElementById('view-renshu');
+    if (!sec || sec.classList.contains('hidden')) return;
+    const pctEl = document.getElementById('renshu-prog-pct');
+    const doneEl = document.getElementById('renshu-done-cnt');
+    const pctText = (pctEl && pctEl.textContent || '').trim();
+    const isComplete = pctText === '100%';
+    let card = document.getElementById('wj-renshu-complete-card');
+
+    if (isComplete) {
+      const doneVal = Number((doneEl && doneEl.textContent) || 0);
+      if (!card) {
+        card = document.createElement('div');
+        card.id = 'wj-renshu-complete-card';
+        card.className = 'space-y-3';
+        const footer = document.getElementById('wj-renshu-footer-actions');
+        sec.insertBefore(card, footer || null);
+      }
+      if (_lastDoneShown !== doneVal) {
+        _lastDoneShown = doneVal;
+        card.innerHTML = `
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Sesi Selesai</div>
+          <div class="text-lg font-extrabold text-white">Semua Soal Berhasil Dikerjakan</div>
+          <div class="text-xs text-slate-200">Progres tercatat: <b>${doneVal} soal</b> (100%). Pilih aksi di bawah untuk melanjutkan latihan.</div>
+          <div class="flex gap-2 pt-1">
+            <button id="wj-rsh-new-mix" type="button" class="flex-1 py-2.5 rounded-xl bg-teal-400 text-slate-950 text-xs font-extrabold">Acak Soal Baru</button>
+            <button id="wj-rsh-go-home" type="button" class="flex-1 py-2.5 rounded-xl glass-tile text-white text-xs font-bold">Ke Beranda</button>
+          </div>`;
+        card.querySelector('#wj-rsh-new-mix')?.addEventListener('click', () => {
+          _lastDoneShown = -1;
+          document.getElementById('btn-renshu-shuffle')?.click();
+          const sc = document.getElementById('app-scroll');
+          if (sc) sc.scrollTop = 0;
+        });
+        card.querySelector('#wj-rsh-go-home')?.addEventListener('click', () => {
+          if (typeof nav === 'function') nav('home');
+        });
+      }
+      card.classList.remove('hidden');
+    } else if (card) {
+      card.classList.add('hidden');
+      _lastDoneShown = -1;
+    }
+  }
+
+  // Re-check whenever user taps inside Renshu or navigates
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t && t.closest && (t.closest('#view-renshu') || t.closest('[data-nav="renshu"]'))) {
+      setTimeout(upgradeRenshuUI, 180);
+    }
+    if (t && t.closest && t.closest('#view-friends, [data-fnav="friends"]')) {
+      setTimeout(syncNetworkPresence, 100);
+    }
+  });
+
+  setInterval(() => {
+    const sec = document.getElementById('view-renshu');
+    if (sec && !sec.classList.contains('hidden')) checkRenshuCompletion();
+  }, 1500);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(syncNetworkPresence, 200);
+      setTimeout(upgradeRenshuUI, 250);
+    });
+  } else {
+    setTimeout(syncNetworkPresence, 200);
+    setTimeout(upgradeRenshuUI, 250);
   }
 })();
 </script>
