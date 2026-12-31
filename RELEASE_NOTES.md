@@ -1,5 +1,11 @@
 # Catatan Pembaruan Welcome Japanese
 
+## v5.47.0-ui-polish (vc 80)
+- **Hapus Banner Merah `WJ Debug` (`AudioContext`):** Error internal WebAudio/JS tidak lagi ditampilkan sebagai overlay merah yang menutupi tampilan atas aplikasi (tetap tercatat bersih di Logcat untuk developer).
+- **Perbaikan Total Layar Obrolan & Kolom Pesan:** `#chat-panel` sekarang di-portal langsung ke `<body>` dengan `position: fixed; inset: 0; height: 100dvh; z-index: 90;`, sehingga tidak lagi terjebak di bawah header atau tertimpa navigasi bawah — kolom ketik pesan & tombol kirim selalu tampil penuh.
+- **Posisi Tombol `+` (FAB) Rapi:** `#wa-fab-wrap` dipindahkan ke pojok kanan bawah tepat di atas navigasi bawah (`bottom: 78px`) dan otomatis sembunyi saat pindah halaman atau membuka obrolan/komunitas.
+- **Tampilan Story Lebih Rapi & Profesional:** Kartu bacaan bertingkat N5–N1, area artikel novel, jarak antar paragraf, dan daftar `Kotoba Penting` (dengan ikon speaker audio) diperhalus agar lebih nyaman dibaca di Dark, OLED, dan Light mode.
+
 ## v5.46.0-unified-ios (vc 79)
 - **Android & iOS Digabung dalam Satu Repository:** Proyek SwiftUI `WKWebView` (`ios/WelcomeJapanese/`), metadata PWA iOS (`manifest.webmanifest`, `sw.js`, `apple-touch-icon.png`), dan workflow **`.github/workflows/build-ios-ipa.yml`** sekarang ada langsung di `banjalan/welcome-japanese-native`.
 - **Satu Sumber UI & Materi:** Workflow iOS otomatis menyalin `app/src/main/assets/www/` (tampilan & materi 100% sama dengan Android) lalu membangun `WelcomeJapanese-iOS-unsigned.ipa` dan melampirkannya ke **GitHub Release** versi yang sama bersama APK Android.

@@ -4426,7 +4426,7 @@
     }
     function playSakuraChime() {
       try {
-        const AC = window.AudioContext || window.webkitAudioContext;
+        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
         if (!AC) return;
         const ctx = new AC();
         const notes = [659.25, 880, 987.77, 1046.5];
@@ -4463,7 +4463,7 @@
     }
     function playSuccessChime() {
       try {
-        const AC = window.AudioContext || window.webkitAudioContext;
+        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
         if (!AC) return;
         const ctx = new AC();
         [523.25, 659.25, 783.99].forEach((f, i) => {
@@ -13906,6 +13906,209 @@
     const storyView = document.getElementById('view-story');
     if (storyView && !storyView.classList.contains('hidden')) renderGradedShelf();
   }, 200);
+})();
+</script>
+<style id="wj-v547-polish-css">
+  /* === v5.47: Bulletproof Fullscreen Chat + Bottom-Right FAB + Polished Story === */
+  #chat-panel.hidden { display: none !important; }
+  #chat-panel.wj-chat-full:not(.hidden) {
+    position: fixed !important;
+    inset: 0 !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 90 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    background: #081124 !important;
+    overflow: hidden !important;
+  }
+  body.wj-oled #chat-panel.wj-chat-full:not(.hidden) { background: #000000 !important; }
+  body.theme-light #chat-panel.wj-chat-full:not(.hidden) { background: #f1f5f9 !important; }
+
+  #chat-panel.wj-chat-full .wj-chat-header-dock {
+    flex: 0 0 auto !important;
+    padding: max(12px, env(safe-area-inset-top)) 14px 10px !important;
+    background: #0b162d !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+  body.theme-light #chat-panel.wj-chat-full .wj-chat-header-dock {
+    background: #ffffff !important;
+    border-bottom-color: rgba(15, 23, 42, 0.10) !important;
+  }
+
+  #chat-panel.wj-chat-full #chat-messages {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    padding: 14px 12px !important;
+    margin: 0 !important;
+  }
+
+  #chat-panel.wj-chat-full .wj-chat-composer-dock {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 12px max(14px, env(safe-area-inset-bottom)) !important;
+    background: #0b162d !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  }
+  body.theme-light #chat-panel.wj-chat-full .wj-chat-composer-dock {
+    background: #ffffff !important;
+    border-top-color: rgba(15, 23, 42, 0.10) !important;
+  }
+
+  /* Anchor '+' FAB cleanly at bottom-right above bottom nav */
+  #wa-fab-wrap.hidden { display: none !important; }
+  #wa-fab-wrap:not(.hidden) {
+    position: fixed !important;
+    bottom: calc(78px + env(safe-area-inset-bottom)) !important;
+    right: 16px !important;
+    z-index: 45 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    gap: 10px !important;
+  }
+  #wa-fab-btn {
+    width: 54px !important;
+    height: 54px !important;
+    border-radius: 18px !important;
+    font-size: 26px !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* === Polished Story Reader (Magazine / Book Aesthetic) === */
+  #view-story .wj-gs-card {
+    background: rgba(14, 24, 44, 0.88) !important;
+    border: 1px solid rgba(255, 255, 255, 0.11) !important;
+    border-radius: 22px !important;
+    padding: 16px 17px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
+  body.wj-oled #view-story .wj-gs-card {
+    background: #080c14 !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+  }
+  body.theme-light #view-story .wj-gs-card {
+    background: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.10) !important;
+  }
+  #view-story article.glass {
+    border-radius: 24px !important;
+    padding: 20px 18px !important;
+    background: rgba(12, 21, 38, 0.92) !important;
+    border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  }
+  body.wj-oled #view-story article.glass { background: #070a10 !important; }
+  body.theme-light #view-story article.glass {
+    background: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.10) !important;
+  }
+  #view-story .wj-gs-para {
+    padding: 10px 12px !important;
+    margin: 0 -6px !important;
+    border-radius: 16px !important;
+    border-left: 2px solid transparent;
+  }
+  #view-story .wj-gs-para:active {
+    background: rgba(56, 189, 248, 0.12) !important;
+    border-left-color: #38bdf8;
+  }
+  #view-story .wj-gs-kotoba-item {
+    padding: 11px 13px !important;
+    border-radius: 16px !important;
+    background: rgba(255, 255, 255, 0.045) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+  #view-story .wj-gs-kotoba-item::after {
+    content: "";
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    opacity: 0.55;
+    margin-left: 6px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237dd3fc' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'/%3E%3Cpath d='M15.54 8.46a5 5 0 0 1 0 7.07'/%3E%3C/svg%3E");
+  }
+  #story-prog-pill {
+    border-radius: 999px !important;
+    padding: 4px 10px !important;
+    font-weight: 800 !important;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+<script id="wj-v547-portal-js">
+(function(){
+  // Move #chat-panel and #wa-fab-wrap directly under <body> so NO parent CSS transform/overflow can EVER trap or clip them!
+  function portalElements() {
+    const chat = document.getElementById('chat-panel');
+    if (chat && chat.parentElement !== document.body) {
+      document.body.appendChild(chat);
+      chat.classList.add('wj-chat-full');
+      const headerRow = chat.firstElementChild;
+      if (headerRow) headerRow.classList.add('wj-chat-header-dock');
+      const composer = document.getElementById('btn-chat-send')?.parentElement;
+      if (composer) composer.classList.add('wj-chat-composer-dock');
+    }
+    const fab = document.getElementById('wa-fab-wrap');
+    if (fab && fab.parentElement !== document.body) {
+      document.body.appendChild(fab);
+    }
+    syncFabVisibility();
+  }
+
+  function syncFabVisibility() {
+    const fab = document.getElementById('wa-fab-wrap');
+    if (!fab) return;
+    const vf = document.getElementById('view-friends');
+    const chat = document.getElementById('chat-panel');
+    const comm = document.getElementById('community-panel');
+    const friendsVisible = vf && !vf.classList.contains('hidden');
+    const chatOpen = chat && !chat.classList.contains('hidden');
+    const commOpen = comm && !comm.classList.contains('hidden');
+    fab.classList.toggle('hidden', !(friendsVisible && !chatOpen && !commOpen));
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('[data-nav],[data-fnav],#tab-wa-chats,#tab-wa-community,#btn-close-chat,#btn-close-community,#friends-list button,#fab-opt-community')) {
+      setTimeout(syncFabVisibility, 40);
+    }
+  }, { passive: true });
+
+  // Also ensure closing chat or navigating away closes chat cleanly
+  document.querySelectorAll('[data-nav],[data-fnav]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.nav || btn.dataset.fnav;
+      if (target !== 'friends') {
+        document.getElementById('chat-panel')?.classList.add('hidden');
+      }
+      setTimeout(syncFabVisibility, 50);
+    });
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', portalElements);
+  } else {
+    portalElements();
+  }
+  setTimeout(portalElements, 200);
 })();
 </script>
 </body>

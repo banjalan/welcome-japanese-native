@@ -248,7 +248,9 @@ class MainActivity : ComponentActivity() {
             webChromeClient = object : WebChromeClient() {
                 override fun onConsoleMessage(cm: ConsoleMessage?): Boolean {
                     if (cm != null && cm.messageLevel() == ConsoleMessage.MessageLevel.ERROR) {
-                        reportErr("JS: ${cm.message()} [L${cm.lineNumber()}]")
+                        val msg = cm.message() ?: ""
+                        // Log cleanly to Logcat; never cover user UI with red debug banner for AudioContext/WebAudio warnings
+                        android.util.Log.w("WJ-JS", "JS: $msg [L${cm.lineNumber()}]")
                     }
                     return super.onConsoleMessage(cm)
                 }
