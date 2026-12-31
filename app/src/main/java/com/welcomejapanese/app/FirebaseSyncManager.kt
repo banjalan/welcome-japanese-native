@@ -23,6 +23,7 @@ class FirebaseSyncManager(
     @Volatile private var auth: FirebaseAuth? = null
     @Volatile private var chatListener: ListenerRegistration? = null
     @Volatile private var officialListener: ListenerRegistration? = null
+    @Volatile private var communityListener: ListenerRegistration? = null
     @Volatile private var myWjId: String = ""
 
     private fun ensureInstances(): Pair<FirebaseFirestore, FirebaseAuth>? {
@@ -37,7 +38,10 @@ class FirebaseSyncManager(
     }
 
     private fun pairId(a: String, b: String): String {
-        val sorted = listOf(a.trim().uppercase(), b.trim().uppercase()).sorted()
+        val ca = a.trim().uppercase()
+        val cb = b.trim().uppercase()
+        if (ca == "WJ-PUBLIC" || cb == "WJ-PUBLIC") return "PUBLIC__ROOM"
+        val sorted = listOf(ca, cb).sorted()
         return "${sorted[0]}__${sorted[1]}"
     }
 
@@ -83,6 +87,7 @@ class FirebaseSyncManager(
                 "country" to country.ifBlank { "ID" },
                 "online" to true,
                 "lastSeen" to FieldValue.serverTimestamp(),
+                "firebaseUid" to (auth?.currentUser?.uid ?: ""),
                 "updatedAt" to FieldValue.serverTimestamp(),
                 "fcmToken" to fcmToken
             )
@@ -260,7 +265,7 @@ class FirebaseSyncManager(
                                 val curFbUid = a.currentUser?.uid ?: ""
                                 val docEmail = doc.getString("email")?.trim()?.lowercase() ?: ""
                                 val docFbUid = doc.getString("firebaseUid") ?: ""
-                                val sameAcct = (curFbUid.isNotEmpty() && docFbUid == curFbUid) ||
+                                val sameAcct = (curFbUid.isNotEmpty() && (docFbUid == curFbUid || doc.id == curFbUid)) ||
                                     (curEmail.isNotEmpty() && docEmail.isNotEmpty() && docEmail == curEmail)
                                 put("isSameAccount", sameAcct)
                                 put("xp", xpVal)
@@ -477,10 +482,132 @@ class FirebaseSyncManager(
         onEvent("if(window.__onFirebaseAuthResult){window.__onFirebaseAuthResult(${JSONObject.quote(payload.toString())});}")
     }
 
+    // === v5.41: Delete duplicate user doc from public Firestore leaderboard ===
+    fun deleteUserDoc(targetWjId: String) {
+        val cleanId = targetWjId.trim().uppercase()
+        if (cleanId.isBlank() || cleanId == "WJ-OFFICIAL" || cleanId == "WJ-PUBLIC") return
+        executor.execute {
+            runCatching {
+                val (d, _) = ensureInstances() ?: return@execute
+                d.collection("users").document(cleanId).delete()
+                    .addOnSuccessListener {
+                        Log.i("WJ-FB", "Deleted duplicate user doc: $cleanId")
+                    }
+                    .addOnFailureListener { err ->
+                        Log.e("WJ-FB", "Failed deleting $cleanId", err)
+                    }
+            }
+        }
+    }
+
+    // === v5.41: Public real-time Community Feed (Firestore community_posts) ===
+    fun listenCommunityPosts() {
+        executor.execute {
+            runCatching {
+                val (d, a) = ensureInstances() ?: return@execute
+                if (communityListener != null) return@execute
+                val startListen = {
+                    runCatching {
+                        communityListener?.remove()
+                        communityListener = d.collection("community_posts")
+                            .orderBy("ts", Query.Direction.DESCENDING)
+                            .limit(60)
+                            .addSnapshotListener { snap, _ ->
+                                if (snap == null) return@addSnapshotListener
+                                val myUid = a.currentUser?.uid ?: ""
+                                val arr = JSONArray()
+                                for (doc in snap.documents) {
+                                    @Suppress("UNCHECKED_CAST")
+                                    val likedBy = (doc.get("likedBy") as? List<*>)?.mapNotNull { it?.toString() } ?: emptyList()
+                                    val likesLong = when (val v = doc.get("likes")) {
+                                        is Number -> v.toLong()
+                                        else -> likedBy.size.toLong()
+                                    }
+                                    arr.put(JSONObject().apply {
+                                        put("id", doc.id)
+                                        put("author", doc.getString("author") ?: "Pejuang Jepang")
+                                        put("handle", doc.getString("handle") ?: "@user")
+                                        put("authorId", doc.getString("authorId") ?: "")
+                                        put("text", doc.getString("text") ?: "")
+                                        put("ts", doc.getLong("ts") ?: System.currentTimeMillis())
+                                        put("likes", likesLong.toInt().coerceAtLeast(0))
+                                        put("likedBy", JSONArray(likedBy))
+                                        put("liked", myUid.isNotEmpty() && likedBy.contains(myUid))
+                                    })
+                                }
+                                onEvent("if(window.__onFirebaseCommunity){window.__onFirebaseCommunity(${JSONObject.quote(arr.toString())});}")
+                            }
+                    }.onFailure { Log.e("WJ-FB", "community listen error", it) }
+                }
+                if (a.currentUser == null) {
+                    a.signInAnonymously().addOnCompleteListener { startListen() }
+                } else {
+                    startListen()
+                }
+            }
+        }
+    }
+
+    fun addCommunityPost(postId: String, author: String, handle: String, authorId: String, text: String) {
+        val cleanText = text.trim()
+        if (cleanText.isBlank()) return
+        val pid = postId.trim().ifBlank { "post_${System.currentTimeMillis()}_${(100..999).random()}" }
+        executor.execute {
+            runCatching {
+                val (d, a) = ensureInstances() ?: return@execute
+                val doWrite = {
+                    val data = hashMapOf<String, Any>(
+                        "id" to pid,
+                        "author" to author.trim().ifBlank { "Pejuang Jepang" },
+                        "handle" to handle.trim().ifBlank { "@user" },
+                        "authorId" to authorId.trim().uppercase(),
+                        "firebaseUid" to (a.currentUser?.uid ?: ""),
+                        "text" to cleanText.take(2000),
+                        "ts" to System.currentTimeMillis(),
+                        "likes" to 0L,
+                        "likedBy" to emptyList<String>()
+                    )
+                    d.collection("community_posts").document(pid).set(data, SetOptions.merge())
+                }
+                if (a.currentUser == null) {
+                    a.signInAnonymously().addOnCompleteListener { doWrite() }
+                } else {
+                    doWrite()
+                }
+            }.onFailure { Log.e("WJ-FB", "addCommunityPost error", it) }
+        }
+    }
+
+    fun toggleCommunityLike(postId: String, userId: String, currentlyLiked: Boolean) {
+        val cleanPid = postId.trim()
+        if (cleanPid.isBlank()) return
+        executor.execute {
+            runCatching {
+                val (d, a) = ensureInstances() ?: return@execute
+                val actor = userId.trim().ifBlank { a.currentUser?.uid ?: "" }
+                if (actor.isBlank()) return@execute
+                val ref = d.collection("community_posts").document(cleanPid)
+                if (currentlyLiked) {
+                    ref.update(
+                        "likes", FieldValue.increment(-1L),
+                        "likedBy", FieldValue.arrayRemove(actor)
+                    )
+                } else {
+                    ref.update(
+                        "likes", FieldValue.increment(1L),
+                        "likedBy", FieldValue.arrayUnion(actor)
+                    )
+                }
+            }.onFailure { Log.e("WJ-FB", "toggleCommunityLike error", it) }
+        }
+    }
+
     fun release() {
         runCatching {
             chatListener?.remove()
             officialListener?.remove()
+            communityListener?.remove()
+            leaderboardReg?.remove()
             executor.shutdownNow()
         }
     }

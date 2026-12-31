@@ -547,6 +547,26 @@ class MainActivity : ComponentActivity() {
         }
 
         @JavascriptInterface
+        fun fbDeleteUserDoc(targetWjId: String) {
+            runCatching { fb.deleteUserDoc(targetWjId) }
+        }
+
+        @JavascriptInterface
+        fun fbListenCommunity() {
+            runCatching { fb.listenCommunityPosts() }
+        }
+
+        @JavascriptInterface
+        fun fbAddCommunityPost(postId: String, author: String, handle: String, authorId: String, text: String) {
+            runCatching { fb.addCommunityPost(postId, author, handle, authorId, text) }
+        }
+
+        @JavascriptInterface
+        fun fbToggleCommunityLike(postId: String, userId: String, currentlyLiked: Boolean) {
+            runCatching { fb.toggleCommunityLike(postId, userId, currentlyLiked) }
+        }
+
+        @JavascriptInterface
         fun showMessageNotification(sender: String, body: String): Boolean {
             return runCatching {
                 val chId = "wj_chat_messages"
