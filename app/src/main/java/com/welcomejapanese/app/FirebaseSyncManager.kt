@@ -22,6 +22,7 @@ class FirebaseSyncManager(
     @Volatile private var db: FirebaseFirestore? = null
     @Volatile private var auth: FirebaseAuth? = null
     @Volatile private var chatListener: ListenerRegistration? = null
+    private var roomListener: ListenerRegistration? = null
     @Volatile private var officialListener: ListenerRegistration? = null
     @Volatile private var communityListener: ListenerRegistration? = null
     @Volatile private var publicNotifListener: ListenerRegistration? = null
@@ -698,4 +699,64 @@ class FirebaseSyncManager(
             executor.shutdownNow()
         }
     }
+
+    // === v5.55: Real-time Multiplayer Room (PvP 1v1 & Live Quiz Room) ===
+    // Reuses chats/{roomId}/messages so existing Firestore rules work immediately.
+    fun sendRoomSignal(roomId: String, payloadJson: String) {
+        val uid = myWjId.ifBlank { "WJ-ANON" }
+        val cleanRoom = roomId.trim().uppercase().replace(Regex("[^A-Z0-9_-]"), "")
+        if (cleanRoom.isBlank()) return
+        val msg = hashMapOf<String, Any>(
+            "fromId" to uid,
+            "fromName" to "ROOM",
+            "toId" to cleanRoom,
+            "text" to payloadJson,
+            "ts" to System.currentTimeMillis()
+        )
+        executor.execute {
+            runCatching {
+                val (d, _) = ensureInstances() ?: return@execute
+                d.collection("chats").document(cleanRoom).collection("messages").add(msg)
+            }
+        }
+    }
+
+    fun listenRoom(roomId: String) {
+        val cleanRoom = roomId.trim().uppercase().replace(Regex("[^A-Z0-9_-]"), "")
+        if (cleanRoom.isBlank()) return
+        executor.execute {
+            runCatching {
+                roomListener?.remove()
+                val (d, _) = ensureInstances() ?: return@execute
+                roomListener = d.collection("chats").document(cleanRoom)
+                    .collection("messages")
+                    .orderBy("ts", Query.Direction.ASCENDING)
+                    .limitToLast(120)
+                    .addSnapshotListener { snap, _ ->
+                        if (snap == null) return@addSnapshotListener
+                        val arr = JSONArray()
+                        for (doc in snap.documents) {
+                            arr.put(JSONObject().apply {
+                                put("fromId", doc.getString("fromId") ?: "")
+                                put("text", doc.getString("text") ?: "")
+                                put("ts", doc.getLong("ts") ?: 0L)
+                            })
+                        }
+                        val safeRoom = JSONObject.quote(cleanRoom)
+                        val safeArr = JSONObject.quote(arr.toString())
+                        onEvent("if(window.__onFirebaseRoomUpdate){window.__onFirebaseRoomUpdate($safeRoom,$safeArr);}")
+                    }
+            }
+        }
+    }
+
+    fun stopRoom() {
+        executor.execute {
+            runCatching {
+                roomListener?.remove()
+                roomListener = null
+            }
+        }
+    }
+
 }

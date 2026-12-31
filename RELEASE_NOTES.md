@@ -1,3 +1,33 @@
+## v5.58.0-unified-polish (vc 93)
+- **Fix ID Akun `WJ-GUEST` di Profil, Pengaturan & Game:** Menyelaraskan `syncTopAccountCard()` dan `multiplayer_v555.js` ke ID akun persisten asli (`state.uid` / `WJ-XXXXXX`) agar tidak lagi menampilkan `WJ-GUEST`.
+- **Sinkronisasi Profil Global (`__wjSyncIdentityEverywhere`):** Perubahan nama & avatar kini langsung diterapkan otomatis ke **Beranda, Profil, Pengaturan, Peringkat, Komunitas**, serta **Duel 1v1 / Kelas Kuis**.
+- **Perapihan Bahasa & Tata Letak:** Menghapus kata *"online"* pada label QR menjadi **QR** saja, mengganti badge *"Guest"* menjadi **Tamu**, dan memperkuat `overflow-x: hidden` di seluruh halaman utama.
+
+## v5.57.0-wayground-rooms (vc 92)
+- **Redesign Kelas Kuis & Duel 1v1 ala Wayground:** 4 kartu jawaban berwarna tegas (biru, toska, oranye, merah), bar timer progresif, umpan balik instan benar/salah, bonus kecepatan + **Streak**, dan **Podium Juara 1–2–3**.
+- **Live Dashboard Host 2 Tab:** **Peringkat** (skor, akurasi `%`, streak) & **Progres Soal** (batang status hijau/merah/abu per soal) dengan statistik **Akurasi Kelas** dan tombol **Akhiri Sesi**.
+- **QR Code Online (GitHub Pages):** Mengganti QR offline lokal menjadi QR online (`api.qrserver.com`) yang mengarah ke `https://banjalan.github.io/welcome-japanese-native/?join=<KODE>`, lengkap dengan tombol **Salin Kode** & **Salin Tautan**.
+- **Mode Tempo & Copywriting Natural:** Pilihan tempo **Mandiri** atau **Dipimpin Host**, serta penyelarasan bahasa produk yang ringkas dan profesional di seluruh halaman.
+
+## v5.56.0-pro-rooms (vc 91)
+- **Copywriting profesional siap rilis:** Memperbarui seluruh teks, tombol, label status, notifikasi toast, dan pesan undangan chat pada **Arena Duel 1v1** serta **Ruang Kuis Interaktif**.
+- **QR Code asli (ISO/IEC 18004):** Mengganti pola SVG placeholder menjadi encoder QR Version 1-L offline murni yang terverifikasi terbaca pemindai kamera/QR (`WJ-QUIZ:<kode>`).
+- **Penyempurnaan UI seluruh layar Room:** Menambahkan avatar inisial pemain, lencana peringkat 1–3, label pilihan `A–D`, navigasi kembali kontekstual, indikator status live, dan kartu hasil pertandingan/sesi yang rapi.
+
+## v5.55.1-prepush-clean (vc 90)
+- **Fix konfirmasi keluar ujian CBT:** Menyelaraskan selector interceptor `#modal-exam-exit` ke `#btn-eexit-leave` (*Keluar*) agar timer `exInt` pasti berhenti dan selalu kembali rapi ke lobi CBT `#exam-start`.
+- **Bersihkan kode mati PvP lama:** Menghapus `#wj-v553-pvp-js` (~13 KB) yang menyimpan panggilan `fbSendChat` 4-argumen lama; seluruh alur PvP 1v1 Global & Quiz Room Live kini ditangani penuh oleh `multiplayer_v555.js`.
+
+## v5.55.0-live-pvp-quiz (vc 89)
+- **Duel PvP 1v1 Global (Real Players Only — Tanpa Bot Palsu):** Menghapus lawan bot simulasi. Matchmaking kini menggunakan server publik Firestore (`PVP_LOBBY__GLOBAL`) sehingga hanya memasangkan **pemain asli** beda akun / beda HP. Jika belum ada pemain lain di antrean, aplikasi menampilkan status menunggu secara jujur. Duel teman kini terhubung real-time lewat kode room + undangan chat (`fbSendChat` diperbaiki ke 3 argumen).
+- **Quiz Room Live (Mode Guru / Host ala Wayground):** Mode ke-8 di Arcade Jepang. Guru/Host bisa **Buat Room**, memilih **Level (`Semua | Dasar | N5–N1`)**, **Jumlah Soal (acak)**, dan **Waktu/Soal**, menampilkan **ID Room 6 digit + QR Code SVG offline**, memantau siswa yang masuk secara live beserta skornya, **Edit Soal** langsung di lobi, menekan **Mulai Quiz**, serta **Hentikan Manual** kapan saja untuk menampilkan podium peringkat akhir.
+
+## v5.54.0-polish-fix (vc 88)
+- **Peringatan Keluar Ujian CBT:** Tombol `← Kembali` (dan tombol Back HP) saat ujian sedang berjalan sekarang selalu menampilkan modal konfirmasi peringatan keluar. Jika dikonfirmasi, timer dihentikan dan tampilan kembali rapi ke lobi awal ujian CBT (`#exam-start`), bukan lompat ke Beranda dengan ujian masih berjalan di latar belakang.
+- **Kunci Layar Komunitas Anti-Geser:** Mengunci `overflow-x: hidden` dan `touch-action: pan-y` di panel Komunitas, daftar feed, composer bawah, serta seluruh halaman utama supaya tidak ada kolom yang ikut bergeser ke samping saat di-scroll.
+- **Perapihan Pengaturan & Sub-Halaman:** Memindahkan panel `Kontrol Studio & Sistem` ke dalam `#set-page-main` saja sehingga tidak lagi menempel/muncul di dalam sub-halaman (`Tentang Kami`, `Umpan Balik`, `Pusat Bantuan`, `Notifikasi`, `Audio`, `Tampilan`, `Jadwal`).
+- **Runner iOS Pindah ke `macos-15-intel`:** Menghindari antrean kapasitas `arm64` GitHub Actions.
+
 ## v5.53.0-pvp-arena (vc 87)
 - **Duel PvP 1v1 di Arcade Jepang:** Menambahkan mode **Duel PvP 1v1** (total 7 mode permainan) dengan pilihan **Cari Lawan Otomatis (Matchmaking Cepat)** dan **Main Bareng Teman** (kode room 4 digit, salin kode, serta undang teman tersimpan langsung lewat chat). Dilengkapi 5 ronde cepat, timer 10 detik per soal, bonus kecepatan, bar skor live, rekor kemenangan, dan hadiah +25 XP.
 - **Push Otomatis Android + iOS Diaktifkan Kembali:** Workflow `.github/workflows/build-ios-ipa.yml` kembali aktif pada setiap `push` ke `main` dengan optimasi `HOMEBREW_NO_AUTO_UPDATE=1` dan tanpa `clean build`.

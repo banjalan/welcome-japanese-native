@@ -593,6 +593,21 @@ class MainActivity : ComponentActivity() {
         }
 
         @JavascriptInterface
+        fun fbSendRoomSignal(roomId: String, payloadJson: String) {
+            runCatching { fb.sendRoomSignal(roomId, payloadJson) }
+        }
+
+        @JavascriptInterface
+        fun fbListenRoom(roomId: String) {
+            runCatching { fb.listenRoom(roomId) }
+        }
+
+        @JavascriptInterface
+        fun fbStopRoom() {
+            runCatching { fb.stopRoom() }
+        }
+
+        @JavascriptInterface
         fun showMessageNotification(sender: String, body: String): Boolean {
             return runCatching {
                 val chId = "wj_chat_messages"

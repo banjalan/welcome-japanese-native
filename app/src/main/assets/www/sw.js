@@ -11,7 +11,8 @@ const ASSETS = [
   './renshu_levels_v523.js',
   './kana_kotoba_v530.js',
   './dokkai_leveled_v532.js',
-  './stories_graded_v543.js'
+  './stories_graded_v543.js',
+  './multiplayer_v555.js'
 ];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

@@ -1741,6 +1741,32 @@
   <meta name="apple-mobile-web-app-title" content="Welcome Japanese" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+
+<style id="wj-v558-layout-css">
+  /* Consistent clean horizontal containment & spacing across every view */
+  #view-home, #view-levels, #view-game, #view-study, #view-exam, #view-story,
+  #view-speak, #view-renshu, #view-friends, #view-leaderboard,
+  #view-profile, #view-profile-edit, #view-settings {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  #view-profile .glass, #view-settings .glass, #view-leaderboard .glass,
+  #view-friends .glass, #view-profile-edit .glass {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  #set-top-id, #my-uid-pill, #addf-my-uid {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.03em;
+  }
+  #set-page-main > *, #set-page-main .glass {
+    max-width: 100%;
+  }
+  #view-leaderboard .glass, #comm-feed-list, .wj-post-card {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+</style>
 </head>
 <body class="h-[100dvh] overflow-hidden flex flex-col">
   <!-- SPLASH PHASE 1: Smooth White Stage with Flush Edge-to-Edge Obsidian-Crimson Ribbon -->
@@ -2766,7 +2792,7 @@
               <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
                 <span id="vp-rank" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30">RANK D</span>
                 <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-pink-400/20 text-pink-200">Lv. <span id="vp-lv">1</span></span>
-                <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-sky-400/20 text-sky-200" id="vp-acct-chip">Guest</span>
+                <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-sky-400/20 text-sky-200" id="vp-acct-chip">Tamu</span>
               </div>
             </div>
           </div>
@@ -3016,10 +3042,10 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
                 <div id="set-top-name" class="text-base font-extrabold text-white truncate">Pejuang Jepang</div>
-                <span id="set-top-badge" class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-slate-500/30 border border-white/20 text-slate-200 flex-shrink-0">Guest</span>
+                <span id="set-top-badge" class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-slate-500/30 border border-white/20 text-slate-200 flex-shrink-0">Tamu</span>
               </div>
               <div id="set-top-meta" class="text-[11px] text-slate-300 truncate mt-0.5">Belum terhubung ke akun</div>
-              <div id="set-top-id" class="text-[10px] font-bold text-sky-300 mt-0.5">ID: WJ-GUEST</div>
+              <div id="set-top-id" class="text-[10px] font-mono font-bold text-sky-300 mt-0.5">ID: Memuat...</div>
             </div>
           </div>
           <!-- Logged-in controls -->
@@ -9672,7 +9698,7 @@
     const logged = isLoggedIn();
     const nm = (typeof state !== 'undefined' && state && state.name) ? state.name : 'Pejuang Jepang';
     const email = (typeof state !== 'undefined' && state && state.authEmail) ? state.authEmail : '';
-    const wjId = (typeof state !== 'undefined' && state && (state.wjId || state.id)) ? (state.wjId || state.id) : 'WJ-GUEST';
+    const wjId = (typeof state !== 'undefined' && state && (state.uid || state.wjId || state.id)) ? (state.uid || state.wjId || state.id) : '';
     const av = (typeof state !== 'undefined' && state && state.avatar) ? state.avatar : '';
 
     const elName = document.getElementById('set-top-name');
@@ -9686,13 +9712,13 @@
 
     if (elName) elName.textContent = nm;
     if (elBadge) {
-      elBadge.textContent = logged ? 'Google' : 'Guest';
+      elBadge.textContent = logged ? 'Google' : 'Tamu';
       elBadge.style.background = logged ? 'rgba(56,189,248,0.22)' : 'rgba(100,116,139,0.3)';
       elBadge.style.borderColor = logged ? 'rgba(56,189,248,0.5)' : 'rgba(255,255,255,0.2)';
       elBadge.style.color = logged ? '#bae6fd' : '#e2e8f0';
     }
     if (elMeta) elMeta.textContent = logged ? (email || 'Akun Google terhubung') : 'Belum terhubung ke akun';
-    if (elId) elId.textContent = 'ID: ' + (logged ? wjId : 'Mode Tamu (Lokal)');
+    if (elId) elId.textContent = 'ID: ' + (wjId || 'WJ-000000');
     if (av && /^data:image|^https:/.test(av) && elAvImg && elAvTxt) {
       elAvImg.src = av;
       elAvImg.classList.remove('hidden');
@@ -14762,7 +14788,7 @@
 
   // --- 3. Settings Pro Panel (Font Size, Lite Mode, Notif Test, Daily Reminder, Cloud Sync, JSON Backup) ---
   function mountSettingsPro() {
-    const vs = document.getElementById('view-settings');
+    const vs = document.getElementById('set-page-main') || document.getElementById('view-settings');
     if (!vs || document.getElementById('wj-v550-settings-panel')) return;
     const panel = document.createElement('div');
     panel.id = 'wj-v550-settings-panel';
@@ -15334,8 +15360,12 @@
       svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>'
     },
     {
-      id: 'pvp', accent: 'pink', title: 'Duel PvP 1v1', sub: 'Lawan teman / cari otomatis', badge: () => `Menang ${getBest('gmPvpWins')}`,
+      id: 'pvp', accent: 'pink', title: 'Duel PvP 1v1', sub: 'Server global (no bot)', badge: () => `Menang ${getBest('gmPvpWins')}`,
       svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M9.5 6.5 21 18v3h-3L6.5 9.5"/><path d="m11 5-6 6"/><path d="m8 8-4-4"/><path d="m5 3-2 2"/></svg>'
+    },
+    {
+      id: 'quizroom', accent: 'teal', title: 'Quiz Room', sub: 'Mode guru, QR & pantau live', badge: () => 'LIVE',
+      svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
     }
   ];
 
@@ -15396,7 +15426,7 @@
     hub.innerHTML = `
       <div class="flex items-center justify-between gap-2">
         <button data-nav="home" type="button" class="px-3 py-1.5 rounded-xl glass-tile text-xs font-bold text-white">← Beranda</button>
-        <span class="px-3 py-1 rounded-full bg-sky-400/15 border border-sky-300/30 text-[11px] font-extrabold text-sky-200">Arcade Jepang • 7 Mode</span>
+        <span class="px-3 py-1 rounded-full bg-sky-400/15 border border-sky-300/30 text-[11px] font-extrabold text-sky-200">Arcade Jepang • 8 Mode</span>
       </div>
       <div class="glass rounded-3xl p-4 border border-white/10 space-y-2.5">
         <div>
@@ -15454,6 +15484,7 @@
     else if (id === 'scramble') runScramble(stage);
     else if (id === 'tf') runTrueFalse(stage);
     else if (id === 'pvp' && window.openWjPvp) window.openWjPvp(stage);
+    else if (id === 'quizroom' && window.openWjQuizRoom) window.openWjQuizRoom(stage);
   }
 
   function stageHead(title, rightHtml){
@@ -15873,272 +15904,275 @@
   .wj-pvp-opt.ok { background: #2dd4bf; color: #020617; border-color: #2dd4bf; }
   .wj-pvp-opt.bad { background: rgba(244, 63, 94, 0.35); border-color: #fb7185; color: #fff; }
 </style>
-<script id="wj-v553-pvp-js">
+
+<style id="wj-v554-polish-fix-css">
+  /* === v5.54: Zero horizontal wobble across ALL views + clean Settings & Community === */
+  html,
+  body,
+  main,
+  #app-scroll,
+  section[id^="view-"] {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #community-panel,
+  #comm-feed-list,
+  #wa-list-wrap,
+  #view-friends,
+  #view-settings,
+  #view-profile,
+  #view-lb,
+  #view-study,
+  #view-story,
+  #view-game,
+  #view-exam {
+    touch-action: pan-y !important;
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #community-panel .wj-post-card,
+  #comm-feed-list > *,
+  #wj-thread-page .wj-post-card {
+    max-width: 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+  /* Lock community composer cleanly inside viewport */
+  #community-panel > div:nth-child(2) {
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: calc(100vw - 24px) !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+  }
+  #community-panel > div:nth-child(2) textarea#comm-post-input {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /* Clean uniform Settings spacing & safe bottom padding */
+  #view-settings {
+    padding-bottom: 112px !important;
+  }
+  #set-page-main,
+  [id^="set-page-"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #wj-v550-settings-panel {
+    margin-top: 12px !important;
+    border-radius: 22px !important;
+    padding: 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+  }
+  #view-settings .set-row {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /* Clean spacing for exam active & all views above bottom nav */
+  #view-exam,
+  #view-study,
+  #view-lb,
+  #view-profile,
+  #view-home {
+    padding-bottom: 104px !important;
+  }
+  /* Exam exit modal always centered above everything */
+  #modal-exam-exit {
+    z-index: 200 !important;
+  }
+</style>
+<script id="wj-v554-polish-fix-js">
 (function(){
-  let _pvpTimer = null;
-  function clearPvp(){ if (_pvpTimer) { clearInterval(_pvpTimer); _pvpTimer = null; } }
-  function esc(s){ return String(s||'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-  function shuffle(a){ return [...a].sort(() => Math.random() - 0.5); }
-  function getPool(){
-    try { if (typeof VOCAB_50 !== 'undefined' && Array.isArray(VOCAB_50) && VOCAB_50.length >= 6) return VOCAB_50; } catch(_){}
-    return [
-      {id:'p1',jp:'朝',rd:'あさ',mean:'pagi'},
-      {id:'p2',jp:'水',rd:'みず',mean:'air'},
-      {id:'p3',jp:'先生',rd:'せんせい',mean:'guru'},
-      {id:'p4',jp:'友達',rd:'ともだち',mean:'teman'},
-      {id:'p5',jp:'学校',rd:'がっこう',mean:'sekolah'},
-      {id:'p6',jp:'仕事',rd:'しごと',mean:'pekerjaan'}
-    ];
+  // 1. Reparent #wj-v550-settings-panel into #set-page-main so it NEVER leaks into Settings sub-pages
+  function fixSettingsMount(){
+    const panel = document.getElementById('wj-v550-settings-panel');
+    const mainPage = document.getElementById('set-page-main');
+    if (panel && mainPage && panel.parentElement !== mainPage) {
+      mainPage.appendChild(panel);
+    }
   }
-  function getFriendsList(){
-    try {
-      const f = (typeof state === 'object' && state && Array.isArray(state.friends)) ? state.friends : [];
-      return f.filter((x) => x && x.name && x.id !== 'WJ-PUBLIC' && x.id !== 'WJ-OFFICIAL');
-    } catch(_){ return []; }
+  // 2. Intercept ANY Back/Home tap inside #view-exam while an exam is running
+  //    -> show warning modal #modal-exam-exit, and on confirm exit to CBT lobby (#exam-start), NOT Beranda!
+  function _examRunning(){
+    const ve = document.getElementById('view-exam');
+    const ea = document.getElementById('exam-active');
+    return !!(ve && !ve.classList.contains('hidden') && ea && !ea.classList.contains('hidden'));
   }
-  function myName(){
-    try { return (typeof state === 'object' && state && state.name) ? state.name : 'Kamu'; } catch(_){ return 'Kamu'; }
+  function _showExamExitWarning(){
+    const m = document.getElementById('modal-exam-exit');
+    if (m) {
+      m.classList.remove('hidden');
+      return;
+    }
+    if (confirm('Keluar dari ujian sekarang? Progres ujian saat ini akan diakhiri.')) {
+      _forceExitToLobby();
+    }
   }
-  function myWjId(){
-    try { return (typeof state === 'object' && state && state.wjId) ? state.wjId : 'WJ-PLAYER'; } catch(_){ return 'WJ-PLAYER'; }
+  function _forceExitToLobby(){
+    try { if (typeof exInt !== 'undefined' && exInt) { clearInterval(exInt); exInt = null; } } catch(_){}
+    document.getElementById('modal-exam-exit')?.classList.add('hidden');
+    document.getElementById('modal-map')?.classList.add('hidden');
+    document.getElementById('exam-active')?.classList.add('hidden');
+    document.getElementById('exam-result')?.classList.add('hidden');
+    document.getElementById('exam-start')?.classList.remove('hidden');
+    const topLbl = document.getElementById('exam-top-title');
+    if (topLbl) topLbl.textContent = 'Pusat Ujian CBT';
+    const sc = document.getElementById('app-scroll');
+    if (sc) sc.scrollTop = 0;
+    try { if (typeof renderExamHistoryLobby === 'function') renderExamHistoryLobby(); } catch(_){}
   }
-  function wins(){
-    try { return Number((state && state.gmPvpWins) || 0); } catch(_){ return 0; }
-  }
-  function addWin(){
-    try {
-      if (typeof state === 'object' && state) {
-        state.gmPvpWins = Number(state.gmPvpWins || 0) + 1;
-        if (typeof saveState === 'function') saveState();
-      }
-    } catch(_){}
-  }
-  function rewardXP(n, msg){
-    try { if (typeof addXP === 'function') addXP(n, msg); } catch(_){}
-  }
-  function sendRoomInvite(friendId, roomCode){
-    try {
-      if (window.AndroidBridge && typeof window.AndroidBridge.fbSendChat === 'function') {
-        const my = myWjId();
-        const pair = [my, friendId].sort().join('__');
-        window.AndroidBridge.fbSendChat(pair, my, myName(), `[DUEL PvP] Ayo tanding! Kode Room: ${roomCode} (Buka Game > Duel PvP 1v1)`);
-        return true;
-      }
-    } catch(_){}
+
+  document.addEventListener('click', (e) => {
+    const t = e.target && e.target.closest ? e.target.closest('#view-exam [data-nav="home"], #btn-exam-back, #btn-back-exam-lobby') : null;
+    if (t && _examRunning()) {
+      e.preventDefault();
+      e.stopPropagation();
+      _showExamExitWarning();
+      return;
+    }
+    // Also guard confirm-exit button inside #modal-exam-exit
+    const okExit = e.target && e.target.closest ? e.target.closest('#btn-eexit-leave') : null;
+    if (okExit) {
+      e.preventDefault();
+      e.stopPropagation();
+      _forceExitToLobby();
+    }
+  }, true);
+
+  // Override Android hardware Back button handling during active exam
+  const _origBack = window.__wjHandleBack;
+  window.__wjHandleBack = function(){
+    if (_examRunning()) {
+      _showExamExitWarning();
+      return true;
+    }
+    if (typeof _origBack === 'function') return _origBack();
     return false;
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(fixSettingsMount, 150));
+  } else {
+    setTimeout(fixSettingsMount, 150);
   }
-
-  function pvpHead(badge){
-    return `<div class="flex items-center justify-between gap-2">
-      <button type="button" data-gh-back="1" class="px-3 py-1.5 rounded-xl glass-tile text-xs font-bold text-white">← Pilih Game</button>
-      <span class="px-2.5 py-1 rounded-full bg-pink-400/20 border border-pink-300/30 text-[11px] font-extrabold text-pink-200">${esc(badge || ('Menang ' + wins()))}</span>
-    </div>`;
-  }
-
-  function openLobby(stage){
-    clearPvp();
-    const friends = getFriendsList();
-    const roomCode = String(Math.floor(1000 + Math.random() * 9000));
-    stage.innerHTML = pvpHead(`Rekor Menang: ${wins()}`) + `
-      <div class="glass wj-pvp-vs-card rounded-3xl p-4 space-y-3">
-        <div>
-          <h3 class="text-lg font-extrabold text-white">Duel PvP 1v1</h3>
-          <p class="text-[11.5px] text-slate-300 mt-0.5">Adu cepat 5 soal kosakata Jepang. Menang dapat bonus +25 XP.</p>
-        </div>
-        <button type="button" id="pvp-auto-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-400 to-sky-400 text-slate-950 font-extrabold text-sm">
-          Cari Lawan Otomatis
-        </button>
-        <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-3 space-y-2">
-          <div class="text-[11px] font-extrabold text-sky-200">Main Bareng Teman</div>
-          <div class="flex gap-2">
-            <input id="pvp-room-in" type="text" maxlength="8" placeholder="Kode Room / ID Teman" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white focus:outline-none focus:border-sky-400" />
-            <button type="button" id="pvp-join-btn" class="px-4 py-2 rounded-xl bg-sky-400 text-slate-950 font-extrabold text-xs">Duel</button>
-          </div>
-          <div class="flex items-center justify-between text-[10.5px] text-slate-400 pt-0.5">
-            <span>Kode room kamu: <b class="text-white">${roomCode}</b></span>
-            <button type="button" id="pvp-copy-room" class="text-sky-300 font-bold">Salin Kode</button>
-          </div>
-        </div>
-        ${friends.length ? `
-        <div class="space-y-1.5 pt-1">
-          <div class="text-[11px] font-bold text-slate-300">Undang Teman Tersimpan</div>
-          ${friends.slice(0, 6).map((f) => `
-            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/55 border border-white/10">
-              <div class="min-w-0">
-                <div class="text-xs font-extrabold text-white truncate">${esc(f.name)}</div>
-                <div class="text-[10px] text-slate-400">${esc(f.id || '')}</div>
-              </div>
-              <button type="button" data-pvp-friend="${esc(f.id || '')}" data-pvp-fname="${esc(f.name)}" class="px-3 py-1.5 rounded-lg bg-pink-400/20 border border-pink-300/35 text-pink-200 text-[11px] font-extrabold">Tantang</button>
-            </div>
-          `).join('')}
-        </div>` : `<div class="text-[11px] text-slate-400 px-1">Belum ada teman tersimpan. Kamu bisa langsung tekan <b>Cari Lawan Otomatis</b>!</div>`}
-      </div>`;
-
-    stage.querySelector('#pvp-auto-btn').addEventListener('click', () => startMatchmaking(stage));
-    stage.querySelector('#pvp-copy-room').addEventListener('click', () => {
-      try { navigator.clipboard.writeText(roomCode); } catch(_){}
-      try { if (typeof toast === 'function') toast(`Kode room ${roomCode} disalin!`); } catch(_){}
-    });
-    stage.querySelector('#pvp-join-btn').addEventListener('click', () => {
-      const val = (stage.querySelector('#pvp-room-in').value || '').trim();
-      const label = val ? `Teman (${val})` : `Room ${roomCode}`;
-      startMatch(stage, label, false);
-    });
-    stage.querySelectorAll('[data-pvp-friend]').forEach((b) => {
-      b.addEventListener('click', () => {
-        const fid = b.dataset.pvpFriend;
-        const fname = b.dataset.pvpFname || 'Teman';
-        const sent = sendRoomInvite(fid, roomCode);
-        if (sent) {
-          try { if (typeof toast === 'function') toast(`Undangan duel dikirim ke ${fname}!`); } catch(_){}
-        }
-        startMatch(stage, fname, false);
-      });
-    });
-  }
-
-  function startMatchmaking(stage){
-    clearPvp();
-    const bots = ['Kenji (N4)', 'Yuki (N5)', 'Raka (JFT)', 'Hana (N3)', 'Aoi (SSW)', 'Taro (N4)', 'Sora (N5)'];
-    const opp = bots[Math.floor(Math.random() * bots.length)];
-    let sec = 0;
-    stage.innerHTML = pvpHead('Mencari Lawan') + `
-      <div class="glass wj-pvp-vs-card rounded-3xl p-8 text-center space-y-3">
-        <div class="mx-auto w-14 h-14 rounded-full border-4 border-pink-400/30 border-t-pink-400 animate-spin"></div>
-        <div class="text-base font-extrabold text-white">Mencari lawan setara...</div>
-        <div class="text-xs text-slate-300" id="pvp-mm-sub">Menghubungkan ke arena • 0d</div>
-        <button type="button" id="pvp-mm-cancel" class="mt-2 px-5 py-2 rounded-xl glass-tile text-xs font-bold text-slate-200">Batal</button>
-      </div>`;
-    stage.querySelector('#pvp-mm-cancel').addEventListener('click', () => openLobby(stage));
-    _pvpTimer = setInterval(() => {
-      sec++;
-      const el = stage.querySelector('#pvp-mm-sub');
-      if (el) el.textContent = `Menghubungkan ke arena • ${sec}d`;
-      if (sec >= 2) {
-        clearPvp();
-        startMatch(stage, opp, true);
-      }
-    }, 800);
-  }
-
-  function startMatch(stage, oppName, isAuto){
-    clearPvp();
-    const deck = shuffle(getPool()).slice(0, 5);
-    let round = 0, myScore = 0, oppScore = 0, locked = false, left = 10;
-
-    function renderRound(){
-      locked = false; left = 10;
-      const cur = deck[round];
-      const opts = shuffle([cur, ...shuffle(getPool().filter((x) => x.id !== cur.id)).slice(0, 3)]);
-      stage.innerHTML = pvpHead(`Ronde ${round + 1}/5`) + `
-        <div class="glass wj-pvp-vs-card rounded-3xl p-4 space-y-3.5">
-          <div class="grid grid-cols-2 gap-3 items-center">
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px] font-extrabold text-sky-200"><span class="truncate">${esc(myName())}</span><span>${myScore}</span></div>
-              <div class="wj-pvp-bar"><div class="wj-pvp-bar-fill bg-sky-400" style="width:${Math.min(100, myScore)}%"></div></div>
-            </div>
-            <div class="space-y-1">
-              <div class="flex justify-between text-[11px] font-extrabold text-pink-200"><span class="truncate">${esc(oppName)}</span><span>${oppScore}</span></div>
-              <div class="wj-pvp-bar"><div class="wj-pvp-bar-fill bg-pink-400" style="width:${Math.min(100, oppScore)}%"></div></div>
-            </div>
-          </div>
-          <div class="flex items-center justify-between text-[11px] font-bold px-1">
-            <span class="text-slate-300">${isAuto ? 'Matchmaking Cepat' : 'Duel Teman'}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200" id="pvp-tm">${left}d</span>
-          </div>
-          <div class="rounded-2xl bg-slate-950/75 border border-white/10 py-6 px-4 text-center">
-            <div class="jp-text text-3xl font-extrabold text-white">${esc(cur.jp)}</div>
-            <div class="text-xs text-sky-300 mt-1">${esc(cur.rd || '')}</div>
-          </div>
-          <div id="pvp-opts" class="space-y-2"></div>
-          <div id="pvp-fb" class="hidden text-center text-xs font-bold py-1.5 rounded-xl"></div>
-        </div>`;
-      const box = stage.querySelector('#pvp-opts');
-      opts.forEach((o) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'wj-pvp-opt';
-        b.textContent = o.mean;
-        b.addEventListener('click', () => finishRound(o.id === cur.id, b, cur));
-        box.appendChild(b);
-      });
-      _pvpTimer = setInterval(() => {
-        left--;
-        const tEl = stage.querySelector('#pvp-tm');
-        if (tEl) tEl.textContent = `${Math.max(0, left)}d`;
-        if (left <= 0 && !locked) {
-          finishRound(false, null, cur);
-        }
-      }, 1000);
-    }
-
-    function finishRound(isOk, btn, cur){
-      if (locked) return;
-      locked = true;
-      clearPvp();
-      const speedBonus = Math.max(0, left);
-      if (isOk) {
-        myScore += 15 + speedBonus;
-        if (btn) btn.classList.add('ok');
-      } else {
-        if (btn) btn.classList.add('bad');
-      }
-      // Opponent simulates realistic answer timing/accuracy
-      const oppHit = Math.random() < 0.62;
-      if (oppHit) oppScore += 14 + Math.floor(Math.random() * 6);
-
-      const fb = stage.querySelector('#pvp-fb');
-      if (fb) {
-        fb.textContent = isOk
-          ? `Benar! ${oppHit ? oppName + ' juga benar.' : oppName + ' meleset!'}`
-          : `Kunci: ${cur.mean}. ${oppHit ? oppName + ' benar!' : oppName + ' ikut salah.'}`;
-        fb.className = isOk
-          ? 'text-center text-xs font-bold py-1.5 rounded-xl bg-teal-500/20 text-teal-200'
-          : 'text-center text-xs font-bold py-1.5 rounded-xl bg-rose-500/20 text-rose-200';
-        fb.classList.remove('hidden');
-      }
-      setTimeout(() => {
-        round++;
-        if (round < deck.length) renderRound();
-        else showResult();
-      }, 950);
-    }
-
-    function showResult(){
-      clearPvp();
-      const res = myScore > oppScore ? 'MENANG' : (myScore < oppScore ? 'KALAH' : 'SERI');
-      const color = res === 'MENANG' ? 'text-teal-300' : (res === 'KALAH' ? 'text-rose-300' : 'text-amber-200');
-      if (res === 'MENANG') { addWin(); rewardXP(25, 'Menang Duel PvP!'); }
-      else if (res === 'SERI') rewardXP(10, 'Seri Duel PvP!');
-      else rewardXP(5, 'Selesai Duel PvP');
-      stage.innerHTML = pvpHead(`Rekor Menang: ${wins()}`) + `
-        <div class="glass wj-pvp-vs-card rounded-3xl p-6 text-center space-y-4">
-          <div class="text-2xl font-extrabold ${color}">${res}!</div>
-          <div class="grid grid-cols-2 gap-3 text-center">
-            <div class="rounded-2xl bg-sky-500/15 border border-sky-300/30 p-3">
-              <div class="text-[11px] font-bold text-sky-200 truncate">${esc(myName())}</div>
-              <div class="text-2xl font-extrabold text-white mt-0.5">${myScore}</div>
-            </div>
-            <div class="rounded-2xl bg-pink-500/15 border border-pink-300/30 p-3">
-              <div class="text-[11px] font-bold text-pink-200 truncate">${esc(oppName)}</div>
-              <div class="text-2xl font-extrabold text-white mt-0.5">${oppScore}</div>
-            </div>
-          </div>
-          <div class="flex gap-2">
-            <button type="button" id="pvp-rematch" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-pink-400 to-sky-400 text-slate-950 font-extrabold text-xs">Tanding Lagi</button>
-            <button type="button" id="pvp-to-lobby" class="flex-1 py-2.5 rounded-xl glass-tile text-white font-bold text-xs">Lobi PvP</button>
-          </div>
-        </div>`;
-      stage.querySelector('#pvp-rematch').addEventListener('click', () => startMatch(stage, oppName, isAuto));
-      stage.querySelector('#pvp-to-lobby').addEventListener('click', () => openLobby(stage));
-    }
-
-    renderRound();
-  }
-
-  window.openWjPvp = openLobby;
+  setTimeout(fixSettingsMount, 600);
 })();
 </script>
+<script defer src="./multiplayer_v555.js"></script>
 
+<script id="wj-v558-identity-polish">
+(function () {
+  function getRealUid() {
+    if (typeof state === 'undefined' || !state) return '';
+    if (!state.uid) {
+      state.uid = state.wjId || ('WJ-' + Math.floor(100000 + Math.random() * 899999));
+    }
+    state.wjId = state.uid;
+    return String(state.uid);
+  }
+
+  let _syncBusy = false;
+  function syncIdentityEverywhere() {
+    if (_syncBusy) return;
+    _syncBusy = true;
+    try {
+      if (typeof state === 'undefined' || !state) return;
+      const uid = getRealUid();
+      const name = String(state.name || '').trim() || 'Pengguna';
+      const av = state.avatar || '';
+
+      // 1. Update visible name & ID labels across Beranda, Profil, Pengaturan, Teman
+      const idEls = ['set-top-id', 'my-uid-pill', 'addf-my-uid'];
+      idEls.forEach((eid) => {
+        const el = document.getElementById(eid);
+        if (el) el.textContent = 'ID: ' + uid;
+      });
+      const copyUidInline = document.getElementById('vp-copy-uid-inline');
+      if (copyUidInline) copyUidInline.textContent = uid;
+      const uprevUid = document.getElementById('uprev-uid');
+      if (uprevUid) uprevUid.textContent = uid;
+
+      ['hero-name', 'vp-name', 'ed-prev-name', 'set-top-name'].forEach((eid) => {
+        const el = document.getElementById(eid);
+        if (el && el.textContent !== name) el.textContent = name;
+      });
+
+      // 2. Sync own avatar image on Settings top card when avatar is a URL/data URI
+      const avImg = document.getElementById('set-top-avatar-img');
+      const avTxt = document.getElementById('set-top-avatar-txt');
+      if (av && (/^(data:|https?:)/.test(String(av)))) {
+        if (avImg) { avImg.src = av; avImg.classList.remove('hidden'); }
+        if (avTxt) avTxt.classList.add('hidden');
+      }
+
+      // 3. Propagate updated name & avatar to current user's Community posts
+      const postLists = [];
+      if (Array.isArray(state.commPosts)) postLists.push(state.commPosts);
+      if (typeof commPosts !== 'undefined' && Array.isArray(commPosts)) postLists.push(commPosts);
+      postLists.forEach((arr) => {
+        arr.forEach((p) => {
+          if (!p || typeof p !== 'object') return;
+          if (p.isMine || p.uid === uid || p.authorId === uid) {
+            p.author = name;
+            p.name = name;
+            if (av) p.avatar = av;
+          }
+        });
+      });
+
+      // 4. Refresh Leaderboard & Community views when visible
+      const lbView = document.getElementById('view-leaderboard');
+      if (lbView && !lbView.classList.contains('hidden') && typeof renderLeaderboard === 'function') {
+        try { renderLeaderboard(); } catch (_) {}
+      }
+      const frView = document.getElementById('view-friends');
+      if (frView && !frView.classList.contains('hidden') && typeof renderCommunity === 'function') {
+        try { renderCommunity(); } catch (_) {}
+      }
+    } finally {
+      _syncBusy = false;
+    }
+  }
+
+  // Wrap saveState cleanly so any profile edit propagates immediately everywhere
+  const _origSave = window.saveState;
+  if (typeof _origSave === 'function') {
+    window.saveState = function () {
+      const res = _origSave.apply(this, arguments);
+      setTimeout(syncIdentityEverywhere, 30);
+      return res;
+    };
+  }
+
+  // Re-sync whenever profile modal saves or navigation switches views
+  document.addEventListener('click', (e) => {
+    const t = e.target && e.target.closest ? e.target.closest('#btn-save-profile, [data-fnav], #btn-open-settings, #btn-close-settings') : null;
+    if (t) setTimeout(syncIdentityEverywhere, 120);
+  });
+
+  window.__wjSyncIdentityEverywhere = syncIdentityEverywhere;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(syncIdentityEverywhere, 200);
+      setTimeout(syncIdentityEverywhere, 900);
+    });
+  } else {
+    setTimeout(syncIdentityEverywhere, 200);
+    setTimeout(syncIdentityEverywhere, 900);
+  }
+})();
+</script>
 </body>
 </html>
