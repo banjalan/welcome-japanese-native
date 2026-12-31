@@ -256,6 +256,13 @@ class FirebaseSyncManager(
                             arr.put(JSONObject().apply {
                                 put("id", wjId)
                                 put("name", if (nm.isNotEmpty()) nm else "User")
+                                val curEmail = a.currentUser?.email?.trim()?.lowercase() ?: ""
+                                val curFbUid = a.currentUser?.uid ?: ""
+                                val docEmail = doc.getString("email")?.trim()?.lowercase() ?: ""
+                                val docFbUid = doc.getString("firebaseUid") ?: ""
+                                val sameAcct = (curFbUid.isNotEmpty() && docFbUid == curFbUid) ||
+                                    (curEmail.isNotEmpty() && docEmail.isNotEmpty() && docEmail == curEmail)
+                                put("isSameAccount", sameAcct)
                                 put("xp", xpVal)
                                 put("streak", (when (val v = doc.get("streak")) { is Number -> v.toLong(); is String -> v.toLongOrNull() ?: 0L; else -> 0L }).toInt())
                                 put("country", doc.getString("country") ?: "ID")
