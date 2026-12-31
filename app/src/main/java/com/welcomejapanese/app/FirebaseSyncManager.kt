@@ -24,6 +24,7 @@ class FirebaseSyncManager(
     @Volatile private var chatListener: ListenerRegistration? = null
     @Volatile private var officialListener: ListenerRegistration? = null
     @Volatile private var communityListener: ListenerRegistration? = null
+    @Volatile private var publicNotifListener: ListenerRegistration? = null
     @Volatile private var myWjId: String = ""
 
     private fun ensureInstances(): Pair<FirebaseFirestore, FirebaseAuth>? {
@@ -533,6 +534,20 @@ class FirebaseSyncManager(
                                         put("likes", likesLong.toInt().coerceAtLeast(0))
                                         put("likedBy", JSONArray(likedBy))
                                         put("liked", myUid.isNotEmpty() && likedBy.contains(myUid))
+                                        @Suppress("UNCHECKED_CAST")
+                                        val rawReplies = doc.get("replies") as? List<Map<String, Any>> ?: emptyList()
+                                        val repArr = JSONArray()
+                                        for (rm in rawReplies) {
+                                            repArr.put(JSONObject().apply {
+                                                put("id", rm["id"]?.toString() ?: "")
+                                                put("author", rm["author"]?.toString() ?: "Pejuang Jepang")
+                                                put("handle", rm["handle"]?.toString() ?: "@user")
+                                                put("authorId", rm["authorId"]?.toString() ?: "")
+                                                put("text", rm["text"]?.toString() ?: "")
+                                                put("ts", (rm["ts"] as? Number)?.toLong() ?: 0L)
+                                            })
+                                        }
+                                        put("replies", repArr)
                                     })
                                 }
                                 onEvent("if(window.__onFirebaseCommunity){window.__onFirebaseCommunity(${JSONObject.quote(arr.toString())});}")
@@ -602,11 +617,83 @@ class FirebaseSyncManager(
         }
     }
 
+    fun addCommunityReply(postId: String, replyId: String, author: String, handle: String, authorId: String, text: String) {
+        val cleanPid = postId.trim()
+        val cleanText = text.trim()
+        if (cleanPid.isBlank() || cleanText.isBlank()) return
+        val rid = replyId.trim().ifBlank { "rep_${System.currentTimeMillis()}_${(100..999).random()}" }
+        executor.execute {
+            runCatching {
+                val (d, _) = ensureInstances() ?: return@execute
+                val reply = hashMapOf<String, Any>(
+                    "id" to rid,
+                    "author" to author.trim().ifBlank { "Pejuang Jepang" },
+                    "handle" to handle.trim().ifBlank { "@user" },
+                    "authorId" to authorId.trim().uppercase(),
+                    "text" to cleanText.take(1000),
+                    "ts" to System.currentTimeMillis()
+                )
+                d.collection("community_posts").document(cleanPid).update("replies", FieldValue.arrayUnion(reply))
+            }.onFailure { Log.e("WJ-FB", "addCommunityReply error", it) }
+        }
+    }
+
+    // === v5.50: Dedicated listener for Ruang Publik Global push notifications ===
+    fun listenPublicNotifications() {
+        executor.execute {
+            runCatching {
+                val (d, a) = ensureInstances() ?: return@execute
+                if (publicNotifListener != null) return@execute
+                val start = {
+                    runCatching {
+                        var initialized = false
+                        var lastTs = 0L
+                        publicNotifListener = d.collection("chats").document("PUBLIC__ROOM")
+                            .collection("messages")
+                            .orderBy("ts", Query.Direction.DESCENDING)
+                            .limit(1)
+                            .addSnapshotListener { snap, _ ->
+                                if (snap == null || snap.isEmpty) {
+                                    initialized = true
+                                    return@addSnapshotListener
+                                }
+                                val doc = snap.documents[0]
+                                val ts = doc.getLong("ts") ?: 0L
+                                val fromId = (doc.getString("fromId") ?: "").uppercase()
+                                val fromName = doc.getString("fromName") ?: "Ruang Publik"
+                                val txt = doc.getString("text") ?: ""
+                                if (!initialized) {
+                                    initialized = true
+                                    lastTs = ts
+                                    return@addSnapshotListener
+                                }
+                                if (ts > lastTs && fromId != myWjId && txt.isNotBlank()) {
+                                    lastTs = ts
+                                    val payload = JSONObject().apply {
+                                        put("sender", "Ruang Publik • $fromName")
+                                        put("body", txt.take(160))
+                                        put("ts", ts)
+                                    }
+                                    onEvent("if(window.__onFirebasePublicNotify){window.__onFirebasePublicNotify(${JSONObject.quote(payload.toString())});}")
+                                }
+                            }
+                    }.onFailure { Log.e("WJ-FB", "publicNotifListener error", it) }
+                }
+                if (a.currentUser == null) {
+                    a.signInAnonymously().addOnCompleteListener { start() }
+                } else {
+                    start()
+                }
+            }
+        }
+    }
+
     fun release() {
         runCatching {
             chatListener?.remove()
             officialListener?.remove()
             communityListener?.remove()
+            publicNotifListener?.remove()
             leaderboardReg?.remove()
             executor.shutdownNow()
         }

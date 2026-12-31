@@ -1507,5 +1507,520 @@ window.STORIES_GRADED_V543 = [
         "m": "niat baik / kebaikan hati"
       }
     ]
+  },
+  {
+    "id": "g_n5_07",
+    "level": "N5",
+    "grade": "Kelas 1–2 SD Jepang",
+    "titleJp": "すいぞくかんの さかな",
+    "titleId": "Ikan di Akuarium",
+    "summary": "Kunjungan menyenangkan melihat ikan dan lumba-lumba.",
+    "lines": [
+      {
+        "j": "どようびに かぞくと すいぞくかんへ いきました。",
+        "f": "どようびに かぞくと すいぞくかんへ いきました。",
+        "m": "Hari Sabtu aku pergi ke akuarium bersama keluarga."
+      },
+      {
+        "j": "みずの なかに おおきい さかなが たくさん いました。",
+        "f": "みずの なかに おおきい さかなが たくさん いました。",
+        "m": "Di dalam air ada banyak ikan besar."
+      },
+      {
+        "j": "あおい さかなも、きいろい さかなも きれいでした。",
+        "f": "あおい さかなも、きいろい さかなも きれいでした。",
+        "m": "Ikan biru maupun ikan kuning sama-sama indah."
+      },
+      {
+        "j": "イルカの ショーは とても おもしろかったです。",
+        "f": "イルカの ショーは とても おもしろかったです。",
+        "m": "Pertunjukan lumba-lumbanya sangat seru."
+      },
+      {
+        "j": "「また きたいな！」と わたしは いいました。",
+        "f": "「また きたいな！」と わたしは いいました。",
+        "m": "“Aku ingin datang lagi ya!” kataku."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "水族館",
+        "r": "すいぞくかん",
+        "m": "akuarium"
+      },
+      {
+        "j": "土曜日",
+        "r": "どようび",
+        "m": "hari Sabtu"
+      },
+      {
+        "j": "水",
+        "r": "みず",
+        "m": "air"
+      },
+      {
+        "j": "面白い",
+        "r": "おもしろい",
+        "m": "menarik / seru"
+      }
+    ]
+  },
+  {
+    "id": "g_n5_08",
+    "level": "N5",
+    "grade": "Kelas 1–2 SD Jepang",
+    "titleJp": "はじめての りょうり",
+    "titleId": "Pertama Kali Memasak",
+    "summary": "Belajar membantu ibu membuat nasi goreng sederhana.",
+    "lines": [
+      {
+        "j": "きょう、はじめて チャーハンを つくりました。",
+        "f": "きょう、はじめて チャーハンを つくりました。",
+        "m": "Hari ini aku pertama kali membuat nasi goreng."
+      },
+      {
+        "j": "おかあさんが 「たまごを まぜてね」と いいました。",
+        "f": "おかあさんが 「たまごを まぜてね」と いいました。",
+        "m": "Ibu berkata, “Aduk telurnya ya.”"
+      },
+      {
+        "j": "ごはんを いれて、しおを すこし いれました。",
+        "f": "ごはんを いれて、しおを すこし いれました。",
+        "m": "Aku memasukkan nasi dan sedikit garam."
+      },
+      {
+        "j": "おとうさんが たべて、「とても おいしい！」と いいました。",
+        "f": "おとうさんが たべて、「とても おいしい！」と いいました。",
+        "m": "Ayah mencicipi dan berkata, “Enak sekali!”"
+      },
+      {
+        "j": "わたしは とても うれしく なりました。",
+        "f": "わたしは とても うれしく なりました。",
+        "m": "Aku menjadi sangat senang."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "初めて",
+        "r": "はじめて",
+        "m": "pertama kali"
+      },
+      {
+        "j": "料理",
+        "r": "りょうり",
+        "m": "masakan"
+      },
+      {
+        "j": "卵",
+        "r": "たまご",
+        "m": "telur"
+      },
+      {
+        "j": "塩",
+        "r": "しお",
+        "m": "garam"
+      }
+    ]
+  },
+  {
+    "id": "g_n4_06",
+    "level": "N4",
+    "grade": "Kelas 3–4 SD Jepang",
+    "titleJp": "自転車の 練習",
+    "titleId": "Latihan Naik Sepeda",
+    "summary": "Pantang menyerah sampai akhirnya bisa mengendarai sepeda.",
+    "lines": [
+      {
+        "j": "小学 二年生の とき、はじめて 自転車の 練習を しました。",
+        "f": "しょうがく にねんせいの とき、はじめて じてんしゃの れんしゅうを しました。",
+        "m": "Saat kelas dua SD, aku pertama kali berlatih naik sepeda."
+      },
+      {
+        "j": "はじめは 何回も ころんで、すこし こわかったです。",
+        "f": "はじめは なんかいも ころんで、すこし こわかったです。",
+        "m": "Awalnya aku jatuh berkali-kali dan terasa agak menakutkan."
+      },
+      {
+        "j": "お父さんが 後ろから ずっと 支えて くれました。",
+        "f": "おとうさんが うしろから ずっと ささえて くれました。",
+        "m": "Ayah terus menopangku dari belakang."
+      },
+      {
+        "j": "夕方、気づいたら 一人で ずっと 走れて いました。",
+        "f": "ゆうがた、きづいたら ひとりで ずっと はしれて いました。",
+        "m": "Menjelang sore, tanpa kusadari aku sudah bisa melaju sendiri."
+      },
+      {
+        "j": "あきらめなければ、できることを 知りました。",
+        "f": "あきらめなければ、できることを しりました。",
+        "m": "Aku belajar bahwa kalau tidak menyerah, pasti bisa."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "自転車",
+        "r": "じてんしゃ",
+        "m": "sepeda"
+      },
+      {
+        "j": "練習",
+        "r": "れんしゅう",
+        "m": "latihan"
+      },
+      {
+        "j": "支える",
+        "r": "ささえる",
+        "m": "menopang"
+      },
+      {
+        "j": "あきらめる",
+        "r": "あきらめる",
+        "m": "menyerah"
+      }
+    ]
+  },
+  {
+    "id": "g_n4_07",
+    "level": "N4",
+    "grade": "Kelas 3–4 SD Jepang",
+    "titleJp": "温泉旅行の 思い出",
+    "titleId": "Kenangan Liburan ke Onsen",
+    "summary": "Menikmati pemandian air panas dan makanan tradisional Jepang.",
+    "lines": [
+      {
+        "j": "冬休みに、家族で 山の 温泉へ 旅行しました。",
+        "f": "ふゆやすみに、かぞくで やまの おんせんへ りょこうしました。",
+        "m": "Saat liburan musim dingin, aku pergi ke onsen pegunungan bersama keluarga."
+      },
+      {
+        "j": "外は 雪が 降っていて、空気は とても 冷たかったです。",
+        "f": "そとは ゆきが ふっていて、くうきは とても つめたかったです。",
+        "m": "Di luar salju sedang turun, udaranya sangat dingin."
+      },
+      {
+        "j": "でも、お湯に 入ると 体の 中から ぽかぽか 温まりました。",
+        "f": "でも、おゆに はいると からだの なかから ぽかぽか あたたまりました。",
+        "m": "Tetapi saat masuk ke air panas, tubuh terasa hangat sampai ke dalam."
+      },
+      {
+        "j": "夜は みんなで おいしい 鍋料理を 食べました。",
+        "f": "よるは みんなで おいしい なべりょうりを たべました。",
+        "m": "Malamnya kami makan hidangan nabe yang lezat bersama."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "温泉",
+        "r": "おんせん",
+        "m": "pemandian air panas"
+      },
+      {
+        "j": "冷たい",
+        "r": "つめたい",
+        "m": "dingin (sentuhan/udara)"
+      },
+      {
+        "j": "温まる",
+        "r": "あたたまる",
+        "m": "menjadi hangat"
+      },
+      {
+        "j": "鍋料理",
+        "r": "なべりょうり",
+        "m": "masakan rebus nabe"
+      }
+    ]
+  },
+  {
+    "id": "g_n3_05",
+    "level": "N3",
+    "grade": "Kelas 5–6 SD / SMP Jepang",
+    "titleJp": "初めてのアルバイト",
+    "titleId": "Kerja Paruh Waktu Pertama",
+    "summary": "Pelajaran disiplin dan kerja tim dari shift pertama di minimarket.",
+    "lines": [
+      {
+        "j": "高校に入ってから、駅の 近くの コンビニで アルバイトを 始めた。",
+        "f": "こうこうに はいってから、えきの ちかくの コンビニで アルバイトを はじめた。",
+        "m": "Setelah masuk SMA, aku mulai kerja paruh waktu di minimarket dekat stasiun."
+      },
+      {
+        "j": "最初は レジの 操作に 戸惑い、お客さんを 待たせて しまった。",
+        "f": "さいしょは レジの そうさに とまどい、おきゃくさんを またせて しまった。",
+        "m": "Awalnya aku bingung mengoperasikan kasir sampai membuat pelanggan menunggu."
+      },
+      {
+        "j": "店長は 怒らずに、「慣れるまでは ゆっくりで 大丈夫だよ」と 言ってくれた。",
+        "f": "てんちょうは おこらずに、「なれるまでは ゆっくりで だいじょうぶだよ」と いってくれた。",
+        "m": "Manajer tidak marah dan berkata, “Sampai terbiasa, pelan-pelan saja tidak apa-apa.”"
+      },
+      {
+        "j": "一か月 たつと、笑顔で 挨拶できる余裕も 生まれてきた。",
+        "f": "いっかげつ たつと、えがおで あいさつできる よゆうも うまれてきた。",
+        "m": "Setelah satu bulan berlalu, aku mulai bisa menyapa dengan senyuman tenang."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "操作",
+        "r": "そうさ",
+        "m": "pengoperasian"
+      },
+      {
+        "j": "店長",
+        "r": "てんちょう",
+        "m": "manajer toko"
+      },
+      {
+        "j": "慣れる",
+        "r": "なれる",
+        "m": "terbiasa"
+      },
+      {
+        "j": "余裕",
+        "r": "よゆう",
+        "m": "kelonggaran / ketenangan"
+      }
+    ]
+  },
+  {
+    "id": "g_n3_06",
+    "level": "N3",
+    "grade": "Kelas 5–6 SD / SMP Jepang",
+    "titleJp": "電車で 拾った 定期券",
+    "titleId": "Kartu Kereta yang Ditemukan",
+    "summary": "Tindakan jujur kecil yang membawa senyuman di stasiun.",
+    "lines": [
+      {
+        "j": "朝の 通学電車で、いすの下に 青い 定期券が 落ちているのを 見つけた。",
+        "f": "あさの つうがくでんしゃで、いすの したに あおい ていきけんが おちているのを みつけた。",
+        "m": "Di kereta pagi menuju sekolah, aku menemukan kartu langganan kereta biru jatuh di bawah kursi."
+      },
+      {
+        "j": "持ち主は きっと 困っているはずだと 思い、すぐ 改札の 駅員さんに 届けた。",
+        "f": "もちぬしは きっと こまっているはずだと おもい、すぐ かいさつの えきいんさんに とどけた。",
+        "m": "Mengira pemiliknya pasti sedang kebingungan, aku segera menyerahkannya kepada petugas stasiun."
+      },
+      {
+        "j": "「助かります。ありがとうございます」と 丁寧に お礼を 言われた。",
+        "f": "「たすかります。ありがとうございます」と ていねいに おれいを いわれた。",
+        "m": "“Sangat terbantu, terima kasih,” petugas berterima kasih dengan sopan."
+      },
+      {
+        "j": "その日 一日は、いつもより 気持ちが 晴れやかだった。",
+        "f": "そのひ いちにちは、いつもより きもちが はれやかだった。",
+        "m": "Sepanjang hari itu, perasaanku terasa lebih cerah dari biasanya."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "定期券",
+        "r": "ていきけん",
+        "m": "kartu langganan kereta"
+      },
+      {
+        "j": "持ち主",
+        "r": "もちぬし",
+        "m": "pemilik"
+      },
+      {
+        "j": "駅員",
+        "r": "えきいん",
+        "m": "petugas stasiun"
+      },
+      {
+        "j": "晴れやか",
+        "r": "はれやか",
+        "m": "cerah / lega"
+      }
+    ]
+  },
+  {
+    "id": "g_n2_05",
+    "level": "N2",
+    "grade": "SMP–SMA Jepang",
+    "titleJp": "商店街の 夕方",
+    "titleId": "Senja di Pertokoan Lokal",
+    "summary": "Nilai kebersamaan di shotengai tradisional Jepang.",
+    "lines": [
+      {
+        "j": "大型ショッピングモールが増える中、昔ながらの商店街は今も温かな活気を保っている。",
+        "f": "おおがた ショッピングモールが ふえるなか、むかしながらの しょうてんがいは いまも あたたかな かっきを たもっている。",
+        "m": "Di tengah menjamurnya mal besar, jalan pertokoan tradisional masih mempertahankan kehangatan dan semangatnya."
+      },
+      {
+        "j": "八百屋の店主が「今日はいい大根が入ったよ」と常連客に声をかける光景が心地よい。",
+        "f": "やおやの てんしゅが 「きょうは いい だいこんが はいったよ」と じょうれんきゃくに こえをかける こうけいが ここちよい。",
+        "m": "Pemandangan penjual sayur yang menyapa pelanggan tetap dengan hangat terasa sangat menenangkan."
+      },
+      {
+        "j": "便利さだけを求めるのではなく、人と人とのつながりを残すことも街の魅力である。",
+        "f": "べんりさだけを もとめるのではなく、ひとと ひととの つながりを のこすことも まちの みりょくである。",
+        "m": "Bukan hanya mengejar kepraktisan, menjaga ikatan antarmanusia juga merupakan daya tarik sebuah kota."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "商店街",
+        "r": "しょうてんがい",
+        "m": "jalan pertokoan lokal"
+      },
+      {
+        "j": "活気",
+        "r": "かっき",
+        "m": "semangat / kehidupan ramai"
+      },
+      {
+        "j": "常連客",
+        "r": "じょうれんきゃく",
+        "m": "pelanggan tetap"
+      },
+      {
+        "j": "魅力",
+        "r": "みりょく",
+        "m": "daya tarik"
+      }
+    ]
+  },
+  {
+    "id": "g_n2_06",
+    "level": "N2",
+    "grade": "SMP–SMA Jepang",
+    "titleJp": "続けることの 意味",
+    "titleId": "Makna dari Konsistensi",
+    "summary": "Mengapa langkah kecil setiap hari mengalahkan ambisi sesaat.",
+    "lines": [
+      {
+        "j": "語学の勉強は、一晩で劇的に上達するものではない。",
+        "f": "ごがくの べんきょうは、ひとばんで げきてきに じょうたつする ものではない。",
+        "m": "Belajar bahasa bukanlah sesuatu yang berkembang drastis dalam satu malam."
+      },
+      {
+        "j": "むしろ、毎日十分でも触れ続けることで、少しずつ耳や目が慣れていく。",
+        "f": "むしろ、まいにち じゅっぷんでも ふれつづけることで、すこしずつ みみや めが なれていく。",
+        "m": "Justru dengan terus bersentuhan walau sepuluh menit setiap hari, telinga dan mata perlahan terbiasa."
+      },
+      {
+        "j": "振り返ってみると、かつて読めなかった文章が自然に理解できている瞬間に気づくはずだ。",
+        "f": "ふりかえって みると、かつて よめなかった ぶんしょうが しぜんに りかいできている しゅんかんに きづくはずだ。",
+        "m": "Saat menoleh ke belakang, kamu pasti akan sadar kalimat yang dulu tak terbaca kini bisa dipahami dengan alami."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "劇的",
+        "r": "げきてき",
+        "m": "drastis"
+      },
+      {
+        "j": "上達",
+        "r": "じょうたつ",
+        "m": "peningkatan kemampuan"
+      },
+      {
+        "j": "振り返る",
+        "r": "ふりかえる",
+        "m": "menoleh ke belakang / refleksi"
+      },
+      {
+        "j": "瞬間",
+        "r": "しゅんかん",
+        "m": "momen / detik"
+      }
+    ]
+  },
+  {
+    "id": "g_n1_04",
+    "level": "N1",
+    "grade": "SMA / Sastra Jepang",
+    "titleJp": "余白のある 暮らし",
+    "titleId": "Hidup dengan Ruang Kosong",
+    "summary": "Konsep ma (間) dan ketenangan dalam estetika Jepang.",
+    "lines": [
+      {
+        "j": "予定を隙間なく埋め尽くすことに安心を覚える現代において、「何もしない時間」は贅沢になりつつある。",
+        "f": "よていを すきまなく うめつくすことに あんしんを おぼえる げんだいに おいて、「なにも しない じかん」は ぜいたくに なりつつある。",
+        "m": "Di era modern yang mencari rasa aman dari jadwal penuh sesak, waktu untuk tidak melakukan apa-apa perlahan menjadi kemewahan."
+      },
+      {
+        "j": "日本庭園や水墨画に宿る余白の美は、不足ではなく豊かな可能性を孕んでいる。",
+        "f": "にほんていえんや すいぼくがに やどる よはくの びは、ふそくではなく ゆたかな かのうせいを はらんでいる。",
+        "m": "Keindahan ruang kosong dalam taman Jepang dan lukisan tinta bukan kekurangan, melainkan mengandung potensi yang kaya."
+      },
+      {
+        "j": "心に少しの余白を残してこそ、目の前の小さな季節の変化にも気づけるのだろう。",
+        "f": "こころに すこしの よはくを のこしてこそ、めのまえの ちいさな きせつの へんかにも きづけるのだろう。",
+        "m": "Justru dengan menyisakan sedikit ruang kosong di hati, kita bisa peka pada perubahan kecil musim di hadapan kita."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "余白",
+        "r": "よはく",
+        "m": "ruang kosong / margin"
+      },
+      {
+        "j": "埋め尽くす",
+        "r": "うめつくす",
+        "m": "memenuhi tanpa celah"
+      },
+      {
+        "j": "贅沢",
+        "r": "ぜいたく",
+        "m": "kemewahan"
+      },
+      {
+        "j": "孕む",
+        "r": "はらむ",
+        "m": "mengandung (makna/potensi)"
+      }
+    ]
+  },
+  {
+    "id": "g_n1_05",
+    "level": "N1",
+    "grade": "SMA / Sastra Jepang",
+    "titleJp": "一期一会の 記憶",
+    "titleId": "Kenangan Ichigo Ichie",
+    "summary": "Menghargai setiap pertemuan sebagai kesempatan yang tak terulang.",
+    "lines": [
+      {
+        "j": "「一期一会」という言葉は、茶道にとどまらず、人との出会い全般に通じる静かな哲学である。",
+        "f": "「いちごいちえ」という ことばは、さどうに とどまらず、ひととの であい ぜんぱんに つうじる しずかな てつがくである。",
+        "m": "Ungkapan ichigo ichie bukan hanya milik upacara teh, melainkan falsafah tenang yang berlaku bagi setiap perjumpaan."
+      },
+      {
+        "j": "たとえ同じ相手と再び会うことがあっても、昨日の瞬間と全く同じ状況は二度と訪れない。",
+        "f": "たとえ おなじ あいてと ふたたび あうことがあっても、きのうの しゅんかんと まったく おなじ じょうきょうは にどと おとずれない。",
+        "m": "Sekalipun kita bertemu orang yang sama lagi, keadaan yang persis seperti kemarin tak akan pernah terulang."
+      },
+      {
+        "j": "だからこそ、交わす一言や手渡す一杯のお茶に、精一杯の誠意を込めたいと思うのである。",
+        "f": "だからこそ、かわす ひとことや てわたす いっぱいの おちゃに、せいいっぱいの せいいを こめたいと おもうのである。",
+        "m": "Justru karena itu, pada setiap kata dan secangkir teh yang disuguhkan, kita ingin menuangkan ketulusan sepenuhnya."
+      }
+    ],
+    "kotoba": [
+      {
+        "j": "一期一会",
+        "r": "いちごいちえ",
+        "m": "satu pertemuan seumur hidup"
+      },
+      {
+        "j": "全般",
+        "r": "ぜんぱん",
+        "m": "keseluruhan"
+      },
+      {
+        "j": "訪れる",
+        "r": "おとずれる",
+        "m": "datang / tiba"
+      },
+      {
+        "j": "誠意",
+        "r": "せいい",
+        "m": "ketulusan"
+      }
+    ]
   }
 ];

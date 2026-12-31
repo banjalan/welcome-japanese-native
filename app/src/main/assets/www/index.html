@@ -7690,6 +7690,7 @@
 
 
 <script src="./extra_banks_v31.js"></script>
+<script src="./extra_banks_v550.js"></script>
 <!-- stories_v31.js lazy-loaded below -->
 <script>
 (function(){
@@ -14109,6 +14110,991 @@
     portalElements();
   }
   setTimeout(portalElements, 200);
+})();
+</script>
+<style id="wj-v548-story-clean-css">
+  /* === v5.48: Clean, Uncluttered Story Shelf & Reader === */
+  /* Hide duplicate legacy bars when viewing Graded Stories (N5-N1) */
+  #view-story:not(.wj-classic-mode) #wj-story-script-bar,
+  #view-story:not(.wj-classic-mode) #wj-series-rack,
+  #view-story:not(.wj-classic-mode) #btn-story-furi,
+  #view-story:not(.wj-classic-mode) #story-breadcrumb {
+    display: none !important;
+  }
+
+  /* Tighter, cleaner vertical rhythm on #view-story */
+  #view-story {
+    gap: 10px !important;
+    padding-bottom: 110px !important;
+  }
+  #view-story > div:first-child {
+    margin-bottom: 0 !important;
+  }
+  #story-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  /* Compact, balanced story cards */
+  #view-story .wj-gs-card {
+    padding: 13px 15px !important;
+    border-radius: 18px !important;
+    gap: 4px !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    background: rgba(14, 24, 44, 0.85) !important;
+  }
+  body.wj-oled #view-story .wj-gs-card {
+    background: #080c14 !important;
+    border-color: rgba(255, 255, 255, 0.13) !important;
+  }
+  body.theme-light #view-story .wj-gs-card {
+    background: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.09) !important;
+  }
+  #view-story .wj-gs-card .jp-text {
+    font-size: 16.5px !important;
+    line-height: 1.35 !important;
+    margin-top: 2px !important;
+  }
+  #view-story .wj-gs-card p {
+    font-size: 11.5px !important;
+    line-height: 1.45 !important;
+    margin: 2px 0 0 !important;
+    color: #cbd5e1 !important;
+  }
+  body.theme-light #view-story .wj-gs-card p { color: #475569 !important; }
+
+  /* Clean reader article spacing */
+  #view-story article.glass {
+    padding: 18px 16px !important;
+    border-radius: 22px !important;
+  }
+  #view-story article header {
+    padding-bottom: 12px !important;
+    margin-bottom: 6px !important;
+  }
+  #view-story .wj-gs-para {
+    padding: 8px 10px !important;
+  }
+  #view-story .wj-gs-para .jp-text {
+    font-size: 17px !important;
+    line-height: 1.85 !important;
+  }
+
+  /* Clean Kotoba Penting card */
+  #view-story section.glass {
+    padding: 14px 15px !important;
+    border-radius: 20px !important;
+  }
+
+  /* Subtle classic novels toggle button */
+  #gs-open-classic {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    color: #cbd5e1 !important;
+    border-radius: 16px !important;
+    padding: 12px 14px !important;
+    font-size: 12px !important;
+  }
+  body.theme-light #gs-open-classic {
+    background: rgba(15, 23, 42, 0.04) !important;
+    border-color: rgba(15, 23, 42, 0.10) !important;
+    color: #334155 !important;
+  }
+</style>
+<script id="wj-v548-story-clean-js">
+(function(){
+  const vs = document.getElementById('view-story');
+  // Toggle .wj-classic-mode ONLY when user explicitly opens the classic 20-Volume library
+  document.addEventListener('click', (e) => {
+    const t = e.target && e.target.closest ? e.target.closest('#gs-open-classic, #btn-story-back, [data-nav="story"], [data-fnav="story"]') : null;
+    if (!t || !vs) return;
+    if (t.id === 'gs-open-classic') {
+      vs.classList.add('wj-classic-mode');
+    } else if (t.id === 'btn-story-back' || t.dataset.nav === 'story' || t.dataset.fnav === 'story') {
+      setTimeout(() => {
+        if (document.getElementById('gs-open-classic') || document.getElementById('gs-play-all')) {
+          vs.classList.remove('wj-classic-mode');
+        }
+      }, 30);
+    }
+  }, true);
+  // Ensure clean default state on load
+  if (vs) vs.classList.remove('wj-classic-mode');
+})();
+</script>
+<style id="wj-v549-threads-css">
+  /* === v5.49: Threads-Style Community, Bottom Composer, No Duplicate Back/FAB === */
+  /* 1. Hide redundant 'Komunitas (Feed)' inside '+' FAB menu (already a top tab!) */
+  #fab-opt-community,
+  #wa-fab-menu {
+    display: none !important;
+  }
+
+  /* 2. Hide redundant '← Obrolan' row inside #community-panel */
+  #btn-close-community {
+    display: none !important;
+  }
+  #community-panel > div:first-child {
+    justify-content: flex-end !important;
+    padding: 0 2px !important;
+  }
+  #community-panel > div:first-child > span:not(#comm-live-badge) {
+    display: none !important;
+  }
+
+  /* 3. Move community composer bar cleanly to the BOTTOM above bottom nav (Threads style!) */
+  #community-panel {
+    position: relative !important;
+    padding-bottom: 165px !important;
+  }
+  #community-panel > div:nth-child(2) {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+    z-index: 44 !important;
+    margin: 0 !important;
+    padding: 8px 10px !important;
+    border-radius: 22px !important;
+    background: #0d1930 !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  body.wj-oled #community-panel > div:nth-child(2) {
+    background: #090d14 !important;
+  }
+  body.theme-light #community-panel > div:nth-child(2) {
+    background: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+  }
+  #community-panel > div:nth-child(2) textarea#comm-post-input {
+    flex: 1 1 auto !important;
+    min-height: 36px !important;
+    max-height: 76px !important;
+    padding: 8px 12px !important;
+    border-radius: 16px !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+  }
+  #community-panel > div:nth-child(2) > div {
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+  }
+  #btn-comm-post {
+    padding: 9px 14px !important;
+    border-radius: 14px !important;
+    font-size: 12px !important;
+  }
+
+  /* 4. Threads-style clean post cards */
+  .wj-post-card {
+    cursor: pointer !important;
+    border-radius: 18px !important;
+    padding: 13px 14px !important;
+  }
+  .wj-post-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .wj-post-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #94a3b8;
+    background: transparent;
+    border: none;
+    padding: 4px 4px;
+    cursor: pointer;
+  }
+  .wj-post-action-btn.is-liked { color: #f472b6; }
+
+  /* 5. Fullscreen Threads Detail & Replies Page */
+  #wj-thread-page.hidden { display: none !important; }
+  #wj-thread-page:not(.hidden) {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 92 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    background: #081124 !important;
+    overflow: hidden !important;
+  }
+  body.wj-oled #wj-thread-page:not(.hidden) { background: #000000 !important; }
+  body.theme-light #wj-thread-page:not(.hidden) { background: #f1f5f9 !important; }
+
+  .wj-th-head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: max(12px, env(safe-area-inset-top)) 14px 10px;
+    background: #0b162d;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  body.theme-light .wj-th-head {
+    background: #ffffff;
+    border-bottom-color: rgba(15, 23, 42, 0.10);
+  }
+  .wj-th-body {
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .wj-th-reply-item {
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: rgba(15, 25, 45, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+  }
+  body.theme-light .wj-th-reply-item {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.09);
+  }
+  .wj-th-composer {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px max(14px, env(safe-area-inset-bottom));
+    background: #0b162d;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  body.theme-light .wj-th-composer {
+    background: #ffffff;
+    border-top-color: rgba(15, 23, 42, 0.10);
+  }
+</style>
+<script id="wj-v549-threads-js">
+(function(){
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+  const fmtTime = (ts) => {
+    const n = Number(ts || 0);
+    if (!n) return 'Baru saja';
+    const diff = Math.max(0, Math.floor((Date.now() - n) / 1000));
+    if (diff < 60) return 'Baru saja';
+    if (diff < 3600) return Math.floor(diff / 60) + ' mnt lalu';
+    if (diff < 86400) return Math.floor(diff / 3600) + ' jam lalu';
+    return new Date(n).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+  };
+
+  const heartSvg = (filled) => filled
+    ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+    : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+
+  const replySvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+
+  const copySvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+
+  // 1. Make '+' FAB open Add Friend modal directly (no duplicate Komunitas menu!)
+  const fabBtn = document.getElementById('wa-fab-btn');
+  if (fabBtn) {
+    fabBtn.addEventListener('click', (e) => {
+      e.stopImmediatePropagation();
+      document.getElementById('wa-fab-menu')?.classList.add('hidden');
+      document.getElementById('modal-add-friend')?.classList.remove('hidden');
+    }, true);
+  }
+
+  // 2. Build fullscreen Threads-style Post Detail & Replies page under <body>
+  let threadEl = document.getElementById('wj-thread-page');
+  if (!threadEl) {
+    threadEl = document.createElement('div');
+    threadEl.id = 'wj-thread-page';
+    threadEl.className = 'hidden';
+    threadEl.innerHTML = `
+      <div class="wj-th-head">
+        <button id="wj-th-close" type="button" class="px-2.5 py-1.5 rounded-xl glass-tile text-xs font-bold text-white">←</button>
+        <div class="text-sm font-extrabold text-white">Thread</div>
+      </div>
+      <div id="wj-th-body" class="wj-th-body"></div>
+      <div class="wj-th-composer">
+        <input id="wj-th-input" type="text" placeholder="Tulis balasan..." class="flex-1 px-3.5 py-2.5 rounded-full bg-slate-950/75 border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-pink-400" />
+        <button id="wj-th-send" type="button" class="px-4 py-2.5 rounded-full bg-gradient-to-r from-sky-400 to-pink-400 text-slate-950 font-extrabold text-xs shrink-0">Balas</button>
+      </div>
+    `;
+    document.body.appendChild(threadEl);
+  }
+
+  let liveCache = [];
+  let activeThreadId = null;
+
+  function getPostById(pid) {
+    const id = String(pid || '');
+    const remote = liveCache.find((x) => String(x.id) === id);
+    if (remote) return remote;
+    if (typeof state === 'object' && state && Array.isArray(state.communityPosts)) {
+      return state.communityPosts.find((x) => String(x.id) === id) || null;
+    }
+    return null;
+  }
+
+  function renderThreadDetail() {
+    if (!activeThreadId) return;
+    const p = getPostById(activeThreadId);
+    const body = document.getElementById('wj-th-body');
+    if (!body || !p) return;
+
+    const author = esc(p.author || 'Pejuang Jepang');
+    const handle = esc(p.handle || '@user');
+    const initial = esc(String(p.author || 'P').trim().charAt(0).toUpperCase() || 'P');
+    const time = p.ts ? fmtTime(p.ts) : esc(p.time || 'Baru saja');
+    const text = esc(p.text || '');
+    const likes = Math.max(0, Number(p.likes || 0));
+    const liked = !!p.liked;
+    const replies = Array.isArray(p.replies) ? p.replies : (Array.isArray(p.comments) ? p.comments : []);
+
+    const repliesHtml = replies.length
+      ? replies.map((r) => `
+          <div class="wj-th-reply-item">
+            <div class="w-8 h-8 rounded-full bg-sky-400/20 text-sky-200 flex items-center justify-center text-xs font-extrabold shrink-0">${esc(String(r.author || 'U').trim().charAt(0).toUpperCase() || 'U')}</div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-baseline gap-1.5 flex-wrap">
+                <span class="text-xs font-extrabold text-white">${esc(r.author || 'Pejuang Jepang')}</span>
+                <span class="text-[10px] text-slate-400">${esc(r.handle || '@user')}</span>
+                <span class="text-[10px] text-slate-500">• ${r.ts ? fmtTime(r.ts) : 'Baru saja'}</span>
+              </div>
+              <p class="text-[13px] text-slate-200 leading-relaxed whitespace-pre-wrap">${esc(r.text || '')}</p>
+            </div>
+          </div>
+        `).join('')
+      : `<div class="wj-post-empty">Belum ada balasan. Jadilah yang pertama membalas!</div>`;
+
+    body.innerHTML = `
+      <article class="wj-post-card" style="cursor:default !important;">
+        <div class="wj-post-head">
+          <div class="wj-post-avatar">${initial}</div>
+          <div class="wj-post-meta">
+            <div class="wj-post-author-row">
+              <span class="wj-post-author">${author}</span>
+              <span class="wj-post-handle">${handle}</span>
+            </div>
+            <div class="wj-post-time">${time}</div>
+          </div>
+          <span class="wj-post-tag">${p.isRemote ? 'Publik' : 'Tersimpan'}</span>
+        </div>
+        <p class="wj-post-body" style="font-size:15px;line-height:1.65;">${text}</p>
+        <div class="wj-post-foot">
+          <div class="wj-post-actions">
+            <button id="wj-th-like-btn" type="button" class="wj-post-action-btn ${liked ? 'is-liked' : ''}">${heartSvg(liked)} <span>${likes}</span></button>
+            <span class="wj-post-action-btn">${replySvg} <span>${replies.length}</span></span>
+            <button id="wj-th-copy-btn" type="button" class="wj-post-action-btn">${copySvg} <span>Salin</span></button>
+          </div>
+        </div>
+      </article>
+      <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 px-1">Balasan (${replies.length})</div>
+      <div class="space-y-2">${repliesHtml}</div>
+    `;
+
+    document.getElementById('wj-th-like-btn')?.addEventListener('click', () => {
+      const wasLiked = !!p.liked;
+      const actor = (typeof state === 'object' && state && state.uid) ? String(state.uid) : '';
+      p.liked = !wasLiked;
+      p.likes = Math.max(0, Number(p.likes || 0) + (wasLiked ? -1 : 1));
+      if (p.isRemote && window.AndroidBridge && typeof window.AndroidBridge.fbToggleCommunityLike === 'function') {
+        try { window.AndroidBridge.fbToggleCommunityLike(String(p.id), actor, wasLiked); } catch (_) {}
+      } else if (typeof saveState === 'function') {
+        saveState();
+      }
+      renderThreadDetail();
+    });
+
+    document.getElementById('wj-th-copy-btn')?.addEventListener('click', () => {
+      try { navigator.clipboard?.writeText(String(p.text || '')); } catch (_) {}
+      if (typeof toast === 'function') toast('Teks postingan disalin!');
+    });
+  }
+
+  function openThreadDetail(pid) {
+    activeThreadId = String(pid || '');
+    if (!activeThreadId) return;
+    threadEl.classList.remove('hidden');
+    renderThreadDetail();
+  }
+
+  function closeThreadDetail() {
+    activeThreadId = null;
+    threadEl.classList.add('hidden');
+  }
+
+  document.getElementById('wj-th-close')?.addEventListener('click', closeThreadDetail);
+
+  function sendReply() {
+    if (!activeThreadId) return;
+    const inp = document.getElementById('wj-th-input');
+    const txt = inp ? inp.value.trim() : '';
+    if (!txt) return;
+    const p = getPostById(activeThreadId);
+    if (!p) return;
+    const rid = 'rep_' + Date.now() + '_' + Math.floor(Math.random() * 900 + 100);
+    const author = (typeof state === 'object' && state && state.name) ? String(state.name) : 'Pejuang Jepang';
+    const handle = '@' + ((typeof state === 'object' && state && state.nickname) ? String(state.nickname) : 'user');
+    const aid = (typeof state === 'object' && state && state.uid) ? String(state.uid) : '';
+    const rep = { id: rid, author, handle, authorId: aid, text: txt, ts: Date.now() };
+    if (!Array.isArray(p.replies)) p.replies = [];
+    p.replies.push(rep);
+    inp.value = '';
+    if (p.isRemote && window.AndroidBridge && typeof window.AndroidBridge.fbAddCommunityReply === 'function') {
+      try { window.AndroidBridge.fbAddCommunityReply(String(p.id), rid, author, handle, aid, txt); } catch (_) {}
+    } else if (typeof saveState === 'function') {
+      saveState();
+    }
+    renderThreadDetail();
+    setTimeout(() => {
+      const b = document.getElementById('wj-th-body');
+      if (b) b.scrollTop = b.scrollHeight;
+    }, 60);
+  }
+
+  document.getElementById('wj-th-send')?.addEventListener('click', sendReply);
+  document.getElementById('wj-th-input')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendReply(); }
+  });
+
+  // 3. Intercept clicks on any post card (in Community Feed or Profile) to open Thread Detail page
+  document.addEventListener('click', (e) => {
+    const card = e.target && e.target.closest ? e.target.closest('#community-feed .wj-post-card, #vp-posts-grid .wj-post-card') : null;
+    if (!card) return;
+    if (e.target.closest && e.target.closest('[data-p542-id]')) return;
+    const likeBtn = card.querySelector('[data-p542-id]');
+    const pid = card.dataset.pid || (likeBtn ? likeBtn.dataset.p542Id : '');
+    if (pid) openThreadDetail(pid);
+  });
+
+  // 4. Mirror live posts into liveCache + inject reply count icons on rendered cards
+  const _origComm549 = window.__onFirebaseCommunity;
+  window.__onFirebaseCommunity = function(arrStr) {
+    try {
+      const list = JSON.parse(arrStr);
+      if (Array.isArray(list)) {
+        liveCache = list.map((p) => ({ ...p, isRemote: true, replies: Array.isArray(p.replies) ? p.replies : [] }));
+      }
+    } catch (_) {}
+    if (typeof _origComm549 === 'function') _origComm549.apply(this, arguments);
+    if (activeThreadId) renderThreadDetail();
+    setTimeout(addReplyBadges, 50);
+  };
+
+  function addReplyBadges() {
+    document.querySelectorAll('#community-feed .wj-post-card, #vp-posts-grid .wj-post-card').forEach((card) => {
+      if (card.querySelector('.wj-reply-count-pill')) return;
+      const likeBtn = card.querySelector('[data-p542-id]');
+      const foot = card.querySelector('.wj-post-foot');
+      if (!likeBtn || !foot) return;
+      const pid = card.dataset.pid || likeBtn.dataset.p542Id;
+      const p = getPostById(pid);
+      const rLen = p && Array.isArray(p.replies) ? p.replies.length : (p && Array.isArray(p.comments) ? p.comments.length : 0);
+      const rSpan = document.createElement('span');
+      rSpan.className = 'wj-reply-count-pill wj-post-action-btn';
+      rSpan.innerHTML = `${replySvg} <span>${rLen}</span>`;
+      rSpan.style.marginLeft = '12px';
+      likeBtn.insertAdjacentElement('afterend', rSpan);
+    });
+  }
+  setTimeout(addReplyBadges, 700);
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('#tab-wa-community,#btn-comm-post,#vp-btn-publish,[data-nav="profile"],[data-fnav="profile"]')) {
+      setTimeout(addReplyBadges, 140);
+    }
+  }, { passive: true });
+
+  // 5. Handle Android Back button inside Thread Detail page
+  const _origBack549 = window.__wjHandleBack;
+  window.__wjHandleBack = function() {
+    if (activeThreadId && !threadEl.classList.contains('hidden')) {
+      closeThreadDetail();
+      return 'handled';
+    }
+    if (typeof _origBack549 === 'function') return _origBack549();
+    return 'home';
+  };
+})();
+</script>
+<style id="wj-v550-studio-css">
+  /* === v5.50 Mega Studio: Refined Accent Borders (Zero Lag) === */
+  :root { --wj-jp-scale: 1; }
+  .jp-text { font-size: calc(1em * var(--wj-jp-scale)); }
+
+  /* Premium dual-tone rim borders without heavy shadows or blur */
+  .glass, .wj-post-card, .wj-gs-card {
+    border: 1px solid rgba(125, 211, 252, 0.18) !important;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 28%) !important;
+  }
+  .glass-tile {
+    border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  }
+  body.wj-oled .glass,
+  body.wj-oled .wj-post-card,
+  body.wj-oled .wj-gs-card {
+    border-color: rgba(125, 211, 252, 0.22) !important;
+    background-image: none !important;
+  }
+  body.theme-light .glass,
+  body.theme-light .wj-post-card,
+  body.theme-light .wj-gs-card {
+    border-color: rgba(14, 116, 144, 0.18) !important;
+    background-image: none !important;
+  }
+  body.wj-lite-mode * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* Profile & Settings clean spacing */
+  #view-profile, #view-settings {
+    gap: 12px !important;
+    padding-bottom: 108px !important;
+  }
+  #view-settings .wj-set-group {
+    border-radius: 22px;
+    padding: 14px 15px;
+    background: rgba(14, 24, 44, 0.85);
+    border: 1px solid rgba(125, 211, 252, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  body.wj-oled #view-settings .wj-set-group { background: #080c14 !important; }
+  body.theme-light #view-settings .wj-set-group {
+    background: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+  }
+
+  /* === Dedicated Flashcard Studio Page === */
+  #wj-fc-studio.hidden { display: none !important; }
+  #wj-fc-studio:not(.hidden) {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 88 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    background: #081124 !important;
+    overflow-y: auto !important;
+    padding: max(12px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom)) !important;
+    gap: 12px !important;
+  }
+  body.wj-oled #wj-fc-studio:not(.hidden) { background: #000000 !important; }
+  body.theme-light #wj-fc-studio:not(.hidden) { background: #f1f5f9 !important; }
+
+  .wj-fc-card-face {
+    min-height: 290px;
+    border-radius: 26px;
+    border: 1.5px solid rgba(125, 211, 252, 0.28);
+    background: linear-gradient(160deg, rgba(16, 30, 56, 0.96), rgba(10, 18, 34, 0.98));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px;
+    text-align: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  body.wj-oled .wj-fc-card-face { background: #090d14 !important; }
+  body.theme-light .wj-fc-card-face {
+    background: #ffffff !important;
+    border-color: rgba(14, 116, 144, 0.24) !important;
+  }
+</style>
+<script id="wj-v550-studio-js">
+(function(){
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  const speakerSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+
+  // --- 1. Live Japanese Font Size & Lite Mode ---
+  function applyDisplayPrefs() {
+    const sz = (typeof state === 'object' && state && state.jpFontSize) || 'normal';
+    const scale = sz === 'small' ? '0.92' : (sz === 'large' ? '1.14' : '1');
+    document.documentElement.style.setProperty('--wj-jp-scale', scale);
+    const lite = !!(typeof state === 'object' && state && state.liteMode);
+    document.body.classList.toggle('wj-lite-mode', lite);
+  }
+  applyDisplayPrefs();
+
+  // --- 2. Global Public Chat Notifications ---
+  window.__onFirebasePublicNotify = function(jsonStr) {
+    try {
+      if (typeof state === 'object' && state && state.notifEnabled === false) return;
+      const d = JSON.parse(jsonStr);
+      if (d && d.body && window.AndroidBridge && typeof window.AndroidBridge.showMessageNotification === 'function') {
+        window.AndroidBridge.showMessageNotification(String(d.sender || 'Ruang Publik'), String(d.body));
+      }
+    } catch (_) {}
+  };
+  setTimeout(() => {
+    try {
+      if (window.AndroidBridge && typeof window.AndroidBridge.fbListenPublicNotifications === 'function') {
+        window.AndroidBridge.fbListenPublicNotifications();
+      }
+    } catch (_) {}
+  }, 3000);
+
+  // --- 3. Settings Pro Panel (Font Size, Lite Mode, Notif Test, Daily Reminder, Cloud Sync, JSON Backup) ---
+  function mountSettingsPro() {
+    const vs = document.getElementById('view-settings');
+    if (!vs || document.getElementById('wj-v550-settings-panel')) return;
+    const panel = document.createElement('div');
+    panel.id = 'wj-v550-settings-panel';
+    panel.className = 'wj-set-group';
+    const curSz = (typeof state === 'object' && state && state.jpFontSize) || 'normal';
+    const curLite = !!(typeof state === 'object' && state && state.liteMode);
+    const curNotif = !(typeof state === 'object' && state && state.notifEnabled === false);
+    const curRem = (typeof state === 'object' && state && state.reminderTime) || '19:00';
+    panel.innerHTML = `
+      <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Kontrol Studio &amp; Sistem</div>
+      <div class="space-y-1.5">
+        <div class="text-[11.5px] font-bold text-slate-200">Ukuran Teks Jepang</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-jpsz="small" class="py-1.5 rounded-xl text-[11px] font-extrabold ${curSz === 'small' ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}">Kecil</button>
+          <button type="button" data-jpsz="normal" class="py-1.5 rounded-xl text-[11px] font-extrabold ${curSz === 'normal' ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}">Normal</button>
+          <button type="button" data-jpsz="large" class="py-1.5 rounded-xl text-[11px] font-extrabold ${curSz === 'large' ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}">Besar</button>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
+        <div>
+          <div class="text-xs font-bold text-white">Mode Super Ringan (Anti-Lag)</div>
+          <div class="text-[10px] text-slate-400">Matikan semua transisi animasi</div>
+        </div>
+        <button id="wj-btn-lite" type="button" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${curLite ? 'bg-teal-400 text-slate-950' : 'glass-tile text-slate-200'}">${curLite ? 'ON' : 'OFF'}</button>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
+        <div>
+          <div class="text-xs font-bold text-white">Notifikasi Pesan &amp; Global</div>
+          <div class="text-[10px] text-slate-400">Bunyi saat ada pesan baru masuk</div>
+        </div>
+        <div class="flex gap-1.5">
+          <button id="wj-btn-notif-toggle" type="button" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${curNotif ? 'bg-teal-400 text-slate-950' : 'glass-tile text-slate-200'}">${curNotif ? 'ON' : 'OFF'}</button>
+          <button id="wj-btn-notif-test" type="button" class="px-2.5 py-1.5 rounded-xl glass-tile text-[11px] font-bold text-sky-200">Tes</button>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
+        <div class="text-xs font-bold text-white">Pengingat Belajar Harian</div>
+        <div class="flex items-center gap-1.5">
+          <input id="wj-rem-time" type="time" value="${curRem}" class="px-2 py-1 rounded-lg bg-slate-950/80 border border-white/15 text-xs text-white" />
+          <button id="wj-btn-rem-save" type="button" class="px-3 py-1.5 rounded-xl bg-sky-400 text-slate-950 text-[11px] font-extrabold">Setel</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1 border-t border-white/10">
+        <button id="wj-btn-backup-copy" type="button" class="py-2 rounded-xl glass-tile text-[11px] font-bold text-slate-200">Salin Backup JSON</button>
+        <button id="wj-btn-cloud-now" type="button" class="py-2 rounded-xl bg-pink-400 text-slate-950 text-[11px] font-extrabold">Sync Cloud Sekarang</button>
+      </div>
+    `;
+    const firstCard = vs.children[1] || vs.firstElementChild;
+    if (firstCard && firstCard.nextSibling) vs.insertBefore(panel, firstCard.nextSibling);
+    else vs.appendChild(panel);
+
+    panel.querySelectorAll('[data-jpsz]').forEach((b) => b.addEventListener('click', () => {
+      if (typeof state === 'object' && state) {
+        state.jpFontSize = b.dataset.jpsz;
+        if (typeof saveState === 'function') saveState();
+      }
+      applyDisplayPrefs();
+      panel.querySelectorAll('[data-jpsz]').forEach((x) => {
+        x.className = `py-1.5 rounded-xl text-[11px] font-extrabold ${x.dataset.jpsz === b.dataset.jpsz ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-200'}`;
+      });
+    }));
+
+    document.getElementById('wj-btn-lite')?.addEventListener('click', (e) => {
+      const next = !(typeof state === 'object' && state && state.liteMode);
+      if (typeof state === 'object' && state) { state.liteMode = next; if (typeof saveState === 'function') saveState(); }
+      applyDisplayPrefs();
+      e.currentTarget.textContent = next ? 'ON' : 'OFF';
+      e.currentTarget.className = `px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${next ? 'bg-teal-400 text-slate-950' : 'glass-tile text-slate-200'}`;
+    });
+
+    document.getElementById('wj-btn-notif-toggle')?.addEventListener('click', (e) => {
+      const cur = !(typeof state === 'object' && state && state.notifEnabled === false);
+      const next = !cur;
+      if (typeof state === 'object' && state) { state.notifEnabled = next; if (typeof saveState === 'function') saveState(); }
+      e.currentTarget.textContent = next ? 'ON' : 'OFF';
+      e.currentTarget.className = `px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${next ? 'bg-teal-400 text-slate-950' : 'glass-tile text-slate-200'}`;
+    });
+
+    document.getElementById('wj-btn-notif-test')?.addEventListener('click', () => {
+      if (window.AndroidBridge && typeof window.AndroidBridge.showMessageNotification === 'function') {
+        window.AndroidBridge.showMessageNotification('Welcome Japanese', 'Notifikasi pesan & pengingat aktif!');
+      }
+      if (typeof toast === 'function') toast('Notifikasi tes dikirim!');
+    });
+
+    document.getElementById('wj-btn-rem-save')?.addEventListener('click', () => {
+      const tm = document.getElementById('wj-rem-time')?.value || '19:00';
+      if (typeof state === 'object' && state) { state.reminderTime = tm; if (typeof saveState === 'function') saveState(); }
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.scheduleReminder === 'function') {
+          window.AndroidBridge.scheduleReminder(tm);
+        }
+      } catch (_) {}
+      if (typeof toast === 'function') toast('Pengingat harian disetel ke ' + tm + '!');
+    });
+
+    document.getElementById('wj-btn-backup-copy')?.addEventListener('click', () => {
+      try { navigator.clipboard?.writeText(JSON.stringify(state || {})); } catch (_) {}
+      if (typeof toast === 'function') toast('Backup JSON disalin ke clipboard!');
+    });
+
+    document.getElementById('wj-btn-cloud-now')?.addEventListener('click', () => {
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.fbBackupState === 'function') {
+          window.AndroidBridge.fbBackupState(JSON.stringify(state || {}));
+        }
+        if (typeof syncMyProfileToFirebase === 'function') syncMyProfileToFirebase();
+      } catch (_) {}
+      if (typeof toast === 'function') toast('Sinkronisasi akun cloud dijalankan!');
+    });
+  }
+
+  // --- 4. Dedicated Flashcard Studio Page (Hiragana / Katakana / Kanji / Kotoba / Random + Level Filter + Furigana!) ---
+  const HIRA_DECK = [
+    { j:'あ', f:'a', m:'Vokal A', lv:'Dasar', cat:'Hiragana' }, { j:'い', f:'i', m:'Vokal I', lv:'Dasar', cat:'Hiragana' },
+    { j:'う', f:'u', m:'Vokal U', lv:'Dasar', cat:'Hiragana' }, { j:'え', f:'e', m:'Vokal E', lv:'Dasar', cat:'Hiragana' },
+    { j:'お', f:'o', m:'Vokal O', lv:'Dasar', cat:'Hiragana' }, { j:'か', f:'ka', m:'Baris Ka', lv:'Dasar', cat:'Hiragana' },
+    { j:'き', f:'ki', m:'Baris Ka', lv:'Dasar', cat:'Hiragana' }, { j:'く', f:'ku', m:'Baris Ka', lv:'Dasar', cat:'Hiragana' },
+    { j:'け', f:'ke', m:'Baris Ka', lv:'Dasar', cat:'Hiragana' }, { j:'こ', f:'ko', m:'Baris Ka', lv:'Dasar', cat:'Hiragana' },
+    { j:'さ', f:'sa', m:'Baris Sa', lv:'Dasar', cat:'Hiragana' }, { j:'し', f:'shi', m:'Baris Sa', lv:'Dasar', cat:'Hiragana' },
+    { j:'す', f:'su', m:'Baris Sa', lv:'Dasar', cat:'Hiragana' }, { j:'せ', f:'se', m:'Baris Sa', lv:'Dasar', cat:'Hiragana' },
+    { j:'そ', f:'so', m:'Baris Sa', lv:'Dasar', cat:'Hiragana' }, { j:'た', f:'ta', m:'Baris Ta', lv:'Dasar', cat:'Hiragana' },
+    { j:'ち', f:'chi', m:'Baris Ta', lv:'Dasar', cat:'Hiragana' }, { j:'つ', f:'tsu', m:'Baris Ta', lv:'Dasar', cat:'Hiragana' },
+    { j:'て', f:'te', m:'Baris Ta', lv:'Dasar', cat:'Hiragana' }, { j:'と', f:'to', m:'Baris Ta', lv:'Dasar', cat:'Hiragana' },
+    { j:'な', f:'na', m:'Baris Na', lv:'Dasar', cat:'Hiragana' }, { j:'に', f:'ni', m:'Baris Na', lv:'Dasar', cat:'Hiragana' },
+    { j:'ぬ', f:'nu', m:'Baris Na', lv:'Dasar', cat:'Hiragana' }, { j:'ね', f:'ne', m:'Baris Na', lv:'Dasar', cat:'Hiragana' },
+    { j:'の', f:'no', m:'Baris Na', lv:'Dasar', cat:'Hiragana' }, { j:'は', f:'ha', m:'Baris Ha', lv:'Dasar', cat:'Hiragana' },
+    { j:'ひ', f:'hi', m:'Baris Ha', lv:'Dasar', cat:'Hiragana' }, { j:'ふ', f:'fu', m:'Baris Ha', lv:'Dasar', cat:'Hiragana' },
+    { j:'へ', f:'he', m:'Baris Ha', lv:'Dasar', cat:'Hiragana' }, { j:'ほ', f:'ho', m:'Baris Ha', lv:'Dasar', cat:'Hiragana' },
+    { j:'ま', f:'ma', m:'Baris Ma', lv:'Dasar', cat:'Hiragana' }, { j:'み', f:'mi', m:'Baris Ma', lv:'Dasar', cat:'Hiragana' },
+    { j:'む', f:'mu', m:'Baris Ma', lv:'Dasar', cat:'Hiragana' }, { j:'め', f:'me', m:'Baris Ma', lv:'Dasar', cat:'Hiragana' },
+    { j:'も', f:'mo', m:'Baris Ma', lv:'Dasar', cat:'Hiragana' }, { j:'や', f:'ya', m:'Baris Ya', lv:'Dasar', cat:'Hiragana' },
+    { j:'ゆ', f:'yu', m:'Baris Ya', lv:'Dasar', cat:'Hiragana' }, { j:'よ', f:'yo', m:'Baris Ya', lv:'Dasar', cat:'Hiragana' },
+    { j:'ら', f:'ra', m:'Baris Ra', lv:'Dasar', cat:'Hiragana' }, { j:'り', f:'ri', m:'Baris Ra', lv:'Dasar', cat:'Hiragana' },
+    { j:'る', f:'ru', m:'Baris Ra', lv:'Dasar', cat:'Hiragana' }, { j:'れ', f:'re', m:'Baris Ra', lv:'Dasar', cat:'Hiragana' },
+    { j:'ろ', f:'ro', m:'Baris Ra', lv:'Dasar', cat:'Hiragana' }, { j:'わ', f:'wa', m:'Baris Wa', lv:'Dasar', cat:'Hiragana' },
+    { j:'を', f:'wo', m:'Partikel Objek', lv:'Dasar', cat:'Hiragana' }, { j:'ん', f:'n', m:'Konsonan N', lv:'Dasar', cat:'Hiragana' }
+  ];
+  const KATA_DECK = HIRA_DECK.map((x) => {
+    const code = x.j.charCodeAt(0) + 0x60;
+    return { j: String.fromCharCode(code), f: x.f, m: x.m, lv: 'Dasar', cat: 'Katakana' };
+  });
+  const KANJI_DECK = [
+    { j:'日', f:'にち / ひ', m:'Matahari / Hari', lv:'N5', cat:'Kanji' },
+    { j:'月', f:'げつ / つき', m:'Bulan', lv:'N5', cat:'Kanji' },
+    { j:'火', f:'か / ひ', m:'Api', lv:'N5', cat:'Kanji' },
+    { j:'水', f:'すい / みず', m:'Air', lv:'N5', cat:'Kanji' },
+    { j:'木', f:'もく / き', m:'Pohon / Kayu', lv:'N5', cat:'Kanji' },
+    { j:'金', f:'きん / かね', m:'Emas / Uang', lv:'N5', cat:'Kanji' },
+    { j:'土', f:'ど / つち', m:'Tanah', lv:'N5', cat:'Kanji' },
+    { j:'山', f:'やま / さん', m:'Gunung', lv:'N5', cat:'Kanji' },
+    { j:'川', f:'かわ', m:'Sungai', lv:'N5', cat:'Kanji' },
+    { j:'人', f:'ひと / じん', m:'Orang', lv:'N5', cat:'Kanji' },
+    { j:'電車', f:'でんしゃ', m:'Kereta listrik', lv:'N5', cat:'Kanji' },
+    { j:'学校', f:'がっこう', m:'Sekolah', lv:'N5', cat:'Kanji' },
+    { j:'友達', f:'ともだち', m:'Teman', lv:'N4', cat:'Kanji' },
+    { j:'図書館', f:'としょかん', m:'Perpustakaan', lv:'N4', cat:'Kanji' },
+    { j:'運転', f:'うんてん', m:'Mengemudi', lv:'N4', cat:'Kanji' },
+    { j:'準備', f:'じゅんび', m:'Persiapan', lv:'N4', cat:'Kanji' },
+    { j:'経験', f:'けいけん', m:'Pengalaman', lv:'N3', cat:'Kanji' },
+    { j:'確認', f:'かくにん', m:'Konfirmasi', lv:'N3', cat:'Kanji' },
+    { j:'解決', f:'かいけつ', m:'Penyelesaian', lv:'N3', cat:'Kanji' },
+    { j:'影響', f:'えいきょう', m:'Pengaruh', lv:'N3', cat:'Kanji' },
+    { j:'改善', f:'かいぜん', m:'Perbaikan berkelanjutan', lv:'N2', cat:'Kanji' },
+    { j:'把握', f:'はあく', m:'Memahami situasi', lv:'N2', cat:'Kanji' },
+    { j:'慎重', f:'しんちょう', m:'Hati-hati', lv:'N2', cat:'Kanji' },
+    { j:'考慮', f:'こうりょ', m:'Pertimbangan', lv:'N2', cat:'Kanji' },
+    { j:'静謐', f:'せいひつ', m:'Keheningan mendalam', lv:'N1', cat:'Kanji' },
+    { j:'葛藤', f:'かっとう', m:'Konflik batin', lv:'N1', cat:'Kanji' },
+    { j:'顕著', f:'けんちょ', m:'Mencolok / nyata', lv:'N1', cat:'Kanji' },
+    { j:'迅速', f:'じんそく', m:'Cepat & tanggap', lv:'N1', cat:'Kanji' }
+  ];
+
+  function getKotobaDeck() {
+    const eb = window.EXTRA_BANKS_V31 || {};
+    const list = Array.isArray(eb.kotoba) ? eb.kotoba : [];
+    return list.slice(0, 160).map((k) => ({
+      j: String(k.jp || k.word || k.j || ''),
+      f: String(k.kana || k.reading || k.f || ''),
+      m: String(k.meaning || k.id || k.m || ''),
+      lv: String(k.level || 'N5'),
+      cat: 'Kotoba'
+    })).filter((x) => x.j && x.m);
+  }
+
+  let fcCat = 'Random', fcLv = 'Semua', fcShowFuri = true, fcAutoAudio = true, fcFlipped = false, fcIdx = 0, fcDeck = [];
+
+  function buildDeck() {
+    let base = [];
+    if (fcCat === 'Hiragana') base = [...HIRA_DECK];
+    else if (fcCat === 'Katakana') base = [...KATA_DECK];
+    else if (fcCat === 'Kanji') base = [...KANJI_DECK];
+    else if (fcCat === 'Kotoba') base = getKotobaDeck();
+    else base = [...HIRA_DECK.slice(0, 20), ...KATA_DECK.slice(0, 20), ...KANJI_DECK, ...getKotobaDeck().slice(0, 40)];
+
+    if (fcLv !== 'Semua') {
+      const filtered = base.filter((x) => String(x.lv || '').toUpperCase() === fcLv.toUpperCase());
+      if (filtered.length > 0) base = filtered;
+    }
+    if (fcCat === 'Random') {
+      for (let i = base.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [base[i], base[j]] = [base[j], base[i]];
+      }
+    }
+    fcDeck = base;
+    fcIdx = 0;
+    fcFlipped = false;
+  }
+
+  function speakCard(text) {
+    if (!text) return;
+    try {
+      if (typeof speakJp === 'function') { speakJp(text, 0.85); return; }
+      if (window.AndroidBridge && typeof window.AndroidBridge.speakJp === 'function') {
+        window.AndroidBridge.speakJp(String(text), 0.85);
+      }
+    } catch (_) {}
+  }
+
+  const fcPage = document.createElement('div');
+  fcPage.id = 'wj-fc-studio';
+  fcPage.className = 'hidden';
+  document.body.appendChild(fcPage);
+
+  function renderFcStudio() {
+    if (!fcDeck.length) buildDeck();
+    const item = fcDeck[fcIdx] || { j:'—', f:'', m:'Tidak ada kartu', lv:'', cat:'' };
+    const pct = fcDeck.length ? Math.round(((fcIdx + 1) / fcDeck.length) * 100) : 0;
+
+    fcPage.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <button id="wj-fc-close" type="button" class="px-3 py-1.5 rounded-xl glass-tile text-xs font-bold text-white">← Tutup</button>
+        <div class="text-sm font-extrabold text-white">Flashcard Studio</div>
+        <span class="px-2.5 py-1 rounded-full bg-sky-400/20 border border-sky-300/30 text-[10.5px] font-extrabold text-sky-200 tabular-nums">${fcIdx + 1}/${fcDeck.length}</span>
+      </div>
+      <div class="flex gap-1.5 overflow-x-auto pb-0.5">
+        ${['Random','Hiragana','Katakana','Kanji','Kotoba'].map((c) => `
+          <button type="button" data-fccat="${c}" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0 ${fcCat === c ? 'bg-pink-400 text-slate-950' : 'glass-tile text-slate-200'}">${c}</button>
+        `).join('')}
+      </div>
+      <div class="flex gap-1.5 overflow-x-auto pb-0.5">
+        ${['Semua','Dasar','N5','N4','N3','N2','N1'].map((lv) => `
+          <button type="button" data-fclv="${lv}" class="px-2.5 py-1 rounded-lg text-[10.5px] font-extrabold shrink-0 ${fcLv === lv ? 'bg-sky-400 text-slate-950' : 'glass-tile text-slate-300'}">${lv}</button>
+        `).join('')}
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex gap-1.5">
+          <button id="wj-fc-furi" type="button" class="px-2.5 py-1 rounded-lg text-[10.5px] font-bold ${fcShowFuri ? 'bg-teal-400/25 text-teal-200 border border-teal-300/35' : 'glass-tile text-slate-300'}">Furigana: ${fcShowFuri ? 'ON' : 'OFF'}</button>
+          <button id="wj-fc-auto" type="button" class="px-2.5 py-1 rounded-lg text-[10.5px] font-bold ${fcAutoAudio ? 'bg-amber-400/20 text-amber-200 border border-amber-300/35' : 'glass-tile text-slate-300'}">Auto-Audio: ${fcAutoAudio ? 'ON' : 'OFF'}</button>
+        </div>
+        <button id="wj-fc-say" type="button" class="p-2 rounded-xl bg-sky-400 text-slate-950 flex items-center justify-center">${speakerSvg}</button>
+      </div>
+      <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+        <div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#38bdf8,#f472b6);"></div>
+      </div>
+      <div id="wj-fc-card" class="wj-fc-card-face flex-1">
+        <div class="text-[10px] font-extrabold uppercase tracking-widest text-pink-300">${esc(item.cat)} • ${esc(item.lv)}</div>
+        ${fcShowFuri && item.f ? `<div class="text-sm font-bold text-sky-300">${esc(item.f)}</div>` : ''}
+        <div class="jp-text font-extrabold text-white" style="font-size:3.2rem;line-height:1.15;">${esc(item.j)}</div>
+        ${fcFlipped
+          ? `<div class="mt-2 pt-3 border-t border-white/12 w-full space-y-1">
+               <div class="text-base font-extrabold text-teal-300">${esc(item.m)}</div>
+               ${item.f ? `<div class="text-xs text-slate-400">${esc(item.f)}</div>` : ''}
+             </div>`
+          : `<div class="text-[11px] text-slate-400 pt-2">Ketuk kartu untuk melihat arti</div>`
+        }
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <button id="wj-fc-prev" type="button" class="py-3 rounded-2xl glass-tile text-xs font-bold text-white">← Prev</button>
+        <button id="wj-fc-know" type="button" class="py-3 rounded-2xl bg-teal-400 text-slate-950 text-xs font-extrabold">Hafal ✓</button>
+        <button id="wj-fc-next" type="button" class="py-3 rounded-2xl bg-sky-400 text-slate-950 text-xs font-extrabold">Next →</button>
+      </div>
+    `;
+
+    document.getElementById('wj-fc-close')?.addEventListener('click', () => fcPage.classList.add('hidden'));
+    fcPage.querySelectorAll('[data-fccat]').forEach((b) => b.addEventListener('click', () => {
+      fcCat = b.dataset.fccat; buildDeck(); renderFcStudio();
+      if (fcAutoAudio && fcDeck[0]) speakCard(fcDeck[0].j);
+    }));
+    fcPage.querySelectorAll('[data-fclv]').forEach((b) => b.addEventListener('click', () => {
+      fcLv = b.dataset.fclv; buildDeck(); renderFcStudio();
+    }));
+    document.getElementById('wj-fc-furi')?.addEventListener('click', () => { fcShowFuri = !fcShowFuri; renderFcStudio(); });
+    document.getElementById('wj-fc-auto')?.addEventListener('click', () => { fcAutoAudio = !fcAutoAudio; renderFcStudio(); });
+    document.getElementById('wj-fc-say')?.addEventListener('click', () => speakCard(item.j));
+    document.getElementById('wj-fc-card')?.addEventListener('click', () => { fcFlipped = !fcFlipped; renderFcStudio(); });
+    document.getElementById('wj-fc-prev')?.addEventListener('click', () => {
+      fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; fcFlipped = false; renderFcStudio();
+      if (fcAutoAudio) speakCard(fcDeck[fcIdx].j);
+    });
+    const goNext = () => {
+      fcIdx = (fcIdx + 1) % fcDeck.length; fcFlipped = false; renderFcStudio();
+      if (fcAutoAudio) speakCard(fcDeck[fcIdx].j);
+    };
+    document.getElementById('wj-fc-next')?.addEventListener('click', goNext);
+    document.getElementById('wj-fc-know')?.addEventListener('click', () => {
+      if (typeof state === 'object' && state) { state.xp = Number(state.xp || 0) + 2; if (typeof saveState === 'function') saveState(); }
+      goNext();
+    });
+  }
+
+  window.__openFlashcardStudio = function() {
+    buildDeck();
+    fcPage.classList.remove('hidden');
+    renderFcStudio();
+    if (fcAutoAudio && fcDeck[0]) speakCard(fcDeck[0].j);
+  };
+
+  // Add crisp launch button inside #view-study
+  function mountStudyFcBtn() {
+    const vs = document.getElementById('view-study');
+    if (!vs || document.getElementById('wj-open-fc-studio')) return;
+    const b = document.createElement('button');
+    b.id = 'wj-open-fc-studio';
+    b.type = 'button';
+    b.className = 'w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-sky-400 to-pink-400 text-slate-950 font-extrabold text-xs flex items-center justify-between';
+    b.innerHTML = '<span>Flashcard Studio (Hiragana • Katakana • Kanji • Kotoba • Random)</span><span>Buka →</span>';
+    b.addEventListener('click', () => window.__openFlashcardStudio());
+    vs.insertBefore(b, vs.children[1] || vs.firstChild);
+  }
+
+  // Android Back support for Flashcard Studio
+  const _origBack550 = window.__wjHandleBack;
+  window.__wjHandleBack = function() {
+    if (!fcPage.classList.contains('hidden')) {
+      fcPage.classList.add('hidden');
+      return 'handled';
+    }
+    if (typeof _origBack550 === 'function') return _origBack550();
+    return 'home';
+  };
+
+  setTimeout(() => { mountSettingsPro(); mountStudyFcBtn(); }, 250);
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('[data-nav="settings"],[data-nav="study"],[data-fnav="study"]')) {
+      setTimeout(() => { mountSettingsPro(); mountStudyFcBtn(); }, 100);
+    }
+  }, { passive: true });
 })();
 </script>
 </body>

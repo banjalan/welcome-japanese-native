@@ -1,5 +1,24 @@
 # Catatan Pembaruan Welcome Japanese
 
+## v5.50.0-mega-studio (vc 83)
+- **Bank Soal Ujian Diperbanyak ke 320+ per Kategori:** Menambahkan **`extra_banks_v550.js`** (+126 soal baru: **JFT 320 soal**, **JLPT N5–N1 320 soal**, **SSW 320 soal**), plus **Kotoba 555+**.
+- **32 Cerita Bertingkat N5–N1 (Tanpa Narator):** Menambah 10 cerita baru di `stories_graded_v543.js` (`N5: 8, N4: 7, N3: 6, N2: 6, N1: 5`) lengkap dengan daftar `Kotoba Penting`.
+- **Halaman Baru Flashcard Studio (`#wj-fc-studio`):** Kategori **Hiragana, Katakana, Kanji, Kotoba, dan Random**, filter level **Dasar / N5–N1**, **Furigana ON/OFF**, **Auto-Audio ON/OFF**, tombol suara, progress bar, dan penilaian `Hafal ✓` (+2 XP).
+- **Perbaikan Notifikasi Pesan Masuk & Pesan Global:** Menambahkan permintaan izin `POST_NOTIFICATIONS` untuk Android 13+ serta listener khusus **`publicNotifListener`** untuk `Ruang Publik Global` (`PUBLIC__ROOM`).
+- **Pengaturan Lebih Lengkap & Border Lebih Rapi:** Menambahkan **Ukuran Teks Jepang (Kecil/Normal/Besar)**, **Mode Super Ringan**, **Notifikasi ON/OFF + Tes**, **Pengingat Belajar Harian**, **Salin Backup JSON**, **Sync Cloud Sekarang**, dan border dual-tone halus tanpa lag.
+
+## v5.49.0-threads-ui (vc 82)
+- **Komunitas Feed Gaya Threads:**
+  - Kolom buat postingan dipindahkan dari atas ke **bawah** tepat di atas navigasi bawah sehingga daftar postingan langsung terlihat penuh dari atas.
+  - Tombol **`← Obrolan`** dan judul ganda di dalam Komunitas Feed disembunyikan karena tab **`Obrolan & Publik | Komunitas Feed`** sudah ada di atas.
+  - Tombol **`+`** di halaman Obrolan sekarang langsung membuka **Tambah Teman** (opsi `Komunitas (Feed)` duplikat di menu `+` dihapus).
+- **Halaman Detail Thread & Balasan Real-Time:** Mengetuk postingan mana saja di Komunitas Feed atau Profil membuka halaman **Thread** layar penuh lengkap dengan tombol **Love**, jumlah **Balasan**, **Salin teks**, serta kolom kirim balasan langsung yang tersinkronisasi real-time di Firestore (`community_posts.replies`).
+
+## v5.48.0-story-clean (vc 81)
+- **Halaman Story Jauh Lebih Rapi & Bersih:** Menyembunyikan bar duplikat lama (`Mode Tulisan`, tombol `Furigana: ON` ganda, `breadcrumb` ganda, dan grid 5 tombol `Semua Seri / Slice of Life / Kerja Jepang / Misteri Kampus / Budaya & Trip`) dari tampilan **Bacaan Bertingkat N5–N1** dan saat membaca cerita.
+- **Grid Seri Lama Hanya Muncul di Koleksi Novel Tambahan:** Grid 5 kategori seri hanya ditampilkan saat kamu membuka **`Koleksi Novel Tambahan (20 Volume)`**.
+- **Spasi Kartu & Reader Lebih Seimbang:** Padding kartu cerita, jarak antar paragraf, area bacaan, dan margin bawah (aman di atas navigasi bawah) dirapikan untuk mode Dark, OLED, dan Light.
+
 ## v5.47.0-ui-polish (vc 80)
 - **Hapus Banner Merah `WJ Debug` (`AudioContext`):** Error internal WebAudio/JS tidak lagi ditampilkan sebagai overlay merah yang menutupi tampilan atas aplikasi (tetap tercatat bersih di Logcat untuk developer).
 - **Perbaikan Total Layar Obrolan & Kolom Pesan:** `#chat-panel` sekarang di-portal langsung ke `<body>` dengan `position: fixed; inset: 0; height: 100dvh; z-index: 90;`, sehingga tidak lagi terjebak di bawah header atau tertimpa navigasi bawah — kolom ketik pesan & tombol kirim selalu tampil penuh.

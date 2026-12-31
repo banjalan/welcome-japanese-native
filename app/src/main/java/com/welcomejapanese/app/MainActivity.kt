@@ -334,6 +334,14 @@ class MainActivity : ComponentActivity() {
             }
         }, 3500L)
 
+        if (Build.VERSION.SDK_INT >= 33) {
+            runCatching {
+                val perm = android.Manifest.permission.POST_NOTIFICATIONS
+                if (checkSelfPermission(perm) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(arrayOf(perm), 2050)
+                }
+            }
+        }
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 webView.evaluateJavascript(
@@ -572,6 +580,16 @@ class MainActivity : ComponentActivity() {
         @JavascriptInterface
         fun fbToggleCommunityLike(postId: String, userId: String, currentlyLiked: Boolean) {
             runCatching { fb.toggleCommunityLike(postId, userId, currentlyLiked) }
+        }
+
+        @JavascriptInterface
+        fun fbAddCommunityReply(postId: String, replyId: String, author: String, handle: String, authorId: String, text: String) {
+            runCatching { fb.addCommunityReply(postId, replyId, author, handle, authorId, text) }
+        }
+
+        @JavascriptInterface
+        fun fbListenPublicNotifications() {
+            runCatching { fb.listenPublicNotifications() }
         }
 
         @JavascriptInterface
