@@ -1,0 +1,85 @@
+name: Build Welcome Japanese iOS (Unsigned IPA)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync shared WebView assets & generate Xcode project
+        run: |
+          brew install xcodegen
+          rm -rf ios_web && cp -R app/src/main/assets/www ios_web
+          cat << 'YAML' > project.yml
+          name: WelcomeJapanese
+          options:
+            bundleIdPrefix: com.welcomejapanese
+          targets:
+            WelcomeJapanese:
+              type: application
+              platform: iOS
+              deploymentTarget: "15.0"
+              sources:
+                - path: ios/WelcomeJapanese
+                - path: ios_web
+                  type: folder
+                  name: web
+              info:
+                path: ios/WelcomeJapanese/Info.plist
+              settings:
+                base:
+                  PRODUCT_BUNDLE_IDENTIFIER: com.welcomejapanese.ios
+                  CODE_SIGNING_ALLOWED: NO
+                  CODE_SIGNING_REQUIRED: NO
+                  CODE_SIGN_IDENTITY: ""
+          YAML
+          xcodegen generate
+
+      - name: Build unsigned IPA
+        run: |
+          xcodebuild -project WelcomeJapanese.xcodeproj \
+            -scheme WelcomeJapanese \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean build
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/WelcomeJapanese.app Payload/
+          zip -r WelcomeJapanese-iOS-unsigned.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WelcomeJapanese-iOS-IPA
+          path: WelcomeJapanese-iOS-unsigned.ipa
+
+      - name: Attach iOS IPA to latest GitHub Release (with RELEASE_NOTES.md)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VNAME=$(grep -oE 'versionName\s*=\s*"[^"]+"' app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/' | head -n 1)
+          TAG="v${VNAME}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" WelcomeJapanese-iOS-unsigned.ipa --clobber
+          else
+            if [ -f RELEASE_NOTES.md ]; then
+              gh release create "$TAG" WelcomeJapanese-iOS-unsigned.ipa \
+                --title "Welcome Japanese $TAG" \
+                --notes-file RELEASE_NOTES.md \
+                --latest
+            else
+              gh release create "$TAG" WelcomeJapanese-iOS-unsigned.ipa \
+                --title "Welcome Japanese $TAG" \
+                --notes "Build iOS (unsigned IPA) otomatis dari repository utama." \
+                --latest
+            fi
+          fi

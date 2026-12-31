@@ -1,5 +1,9 @@
 # Catatan Pembaruan Welcome Japanese
 
+## v5.46.0-unified-ios (vc 79)
+- **Android & iOS Digabung dalam Satu Repository:** Proyek SwiftUI `WKWebView` (`ios/WelcomeJapanese/`), metadata PWA iOS (`manifest.webmanifest`, `sw.js`, `apple-touch-icon.png`), dan workflow **`.github/workflows/build-ios-ipa.yml`** sekarang ada langsung di `banjalan/welcome-japanese-native`.
+- **Satu Sumber UI & Materi:** Workflow iOS otomatis menyalin `app/src/main/assets/www/` (tampilan & materi 100% sama dengan Android) lalu membangun `WelcomeJapanese-iOS-unsigned.ipa` dan melampirkannya ke **GitHub Release** versi yang sama bersama APK Android.
+
 ## v5.45.0-release-notes (vc 78)
 - **Catatan Update Otomatis di GitHub Releases:** Setiap kali APK selesai di-build, GitHub Releases dan `version.json` (untuk auto-update di dalam aplikasi) sekarang menampilkan penjelasan lengkap fitur dan perbaikan dari `RELEASE_NOTES.md`.
 
