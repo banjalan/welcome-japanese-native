@@ -38,8 +38,8 @@
     }
     .glass {
       background: rgba(14, 27, 48, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
     }
@@ -87,11 +87,11 @@
     #app-scroll { -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.18) transparent; }
     #app-scroll::-webkit-scrollbar { width: 5px; }
     #app-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 999px; }
-    body.reduced-blur .glass, body.reduced-blur .floating-nav, body.reduced-blur .app-topbar { backdrop-filter: blur(6px) !important; -webkit-backdrop-filter: blur(6px) !important; }
+    body.reduced-blur .glass, body.reduced-blur .floating-nav, body.reduced-blur .app-topbar { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
     .app-topbar {
       background: rgba(6, 13, 28, 0.78);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
     }
@@ -112,7 +112,7 @@
     body.kb-open .floating-nav { transform: translate(-50%, 140%) !important; opacity: 0 !important; pointer-events: none !important; }
     .glass-bubble {
       background: linear-gradient(155deg, rgba(255,255,255,0.16) 0%, rgba(15,23,42,0.52) 55%, rgba(244,114,182,0.12) 100%);
-      backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+      backdrop-filter: none; -webkit-backdrop-filter: none;
       border: 1px solid rgba(255,255,255,0.28);
       box-shadow: 0 24px 60px rgba(0,0,0,0.55), inset 0 1px 1px rgba(255,255,255,0.32), inset 0 -1px 1px rgba(244,114,182,0.15);
       border-radius: 34px;
@@ -129,8 +129,8 @@
     }
     .floating-nav {
       background: rgba(10, 20, 38, 0.76);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.12);
     }
@@ -8457,7 +8457,7 @@
 
   // Initial sync & leaderboard fetch after splash
   setTimeout(() => { syncNow(); requestLeaderboard(); }, 4800);
-  setInterval(() => { syncNow(); requestLeaderboard(); }, 10000);
+  setInterval(() => { if (!document.hidden) { syncNow(); requestLeaderboard(); } }, 60000);
 })();
 </script>
 
@@ -8911,7 +8911,7 @@
 
 
 <!-- v4.7 GitHub Auto-Update Modal -->
-<div id="wj-update-modal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(4,7,18,0.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:18px;">
+<div id="wj-update-modal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(4,7,18,0.72);backdrop-filter: none;-webkit-backdrop-filter: none;align-items:center;justify-content:center;padding:18px;">
   <div style="width:100%;max-width:360px;background:rgba(15,23,42,0.94);border:1px solid rgba(56,189,248,0.32);border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,0.65);color:#f1f5f9;">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
       <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#06b6d4,#ec4899);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">&#x2B06;&#xFE0F;</div>
@@ -9254,7 +9254,7 @@
 
 
 <!-- v4.9 Compact Logout Confirmation Modal -->
-<div id="wj-logout-modal" style="display:none;position:fixed;inset:0;z-index:99998;background:rgba(4,7,18,0.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px;">
+<div id="wj-logout-modal" style="display:none;position:fixed;inset:0;z-index:99998;background:rgba(4,7,18,0.72);backdrop-filter: none;-webkit-backdrop-filter: none;align-items:center;justify-content:center;padding:20px;">
   <div style="width:100%;max-width:320px;background:rgba(15,23,42,0.96);border:1px solid rgba(244,114,182,0.32);border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,0.65);color:#f1f5f9;text-align:center;">
     <div style="width:44px;height:44px;margin:0 auto 10px;border-radius:14px;background:rgba(244,63,94,0.18);border:1px solid rgba(251,113,133,0.35);display:flex;align-items:center;justify-content:center;font-size:20px;">&#x1F6AA;</div>
     <div style="font-size:15px;font-weight:800;margin-bottom:6px;">Yakin mau keluar?</div>
@@ -9695,7 +9695,7 @@
 
 
 <!-- v5.2 Full Online Gate (Required Internet Connection) -->
-<div id="wj-offline-gate" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(4,7,18,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);align-items:center;justify-content:center;padding:24px;">
+<div id="wj-offline-gate" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(4,7,18,0.92);backdrop-filter: none;-webkit-backdrop-filter: none;align-items:center;justify-content:center;padding:24px;">
   <div style="width:100%;max-width:340px;background:rgba(15,23,42,0.96);border:1px solid rgba(56,189,248,0.35);border-radius:24px;padding:24px 20px;box-shadow:0 24px 60px rgba(0,0,0,0.75);color:#f1f5f9;text-align:center;">
     <div style="width:52px;height:52px;margin:0 auto 12px;border-radius:16px;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.35);display:flex;align-items:center;justify-content:center;font-size:24px;">&#x1F310;</div>
     <div id="wj-off-title" style="font-size:16px;font-weight:800;margin-bottom:6px;">Koneksi Internet Diperlukan</div>
@@ -10686,13 +10686,17 @@
     });
   }
 
-  setInterval(() => {
-    const view = document.getElementById('view-story');
-    if (view && !view.classList.contains('hidden')) {
-      injectStoryBar();
-      applyStoryScriptMode();
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('[data-nav="story"],[data-fnav="story"],#view-story button')) {
+      requestAnimationFrame(() => setTimeout(() => {
+        const view = document.getElementById('view-story');
+        if (view && !view.classList.contains('hidden')) {
+          injectStoryBar();
+          applyStoryScriptMode();
+        }
+      }, 60));
     }
-  }, 900);
+  }, { passive: true });
 })();
 </script>
 
@@ -10729,7 +10733,12 @@
       : `${state.xp || 0} XP`;
     document.getElementById('wj-lb-me-score').textContent = score;
   }
-  setInterval(syncStickyMe, 600);
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('[data-nav],[data-fnav],.lbtab,#btn-lb-manage-dupes,#btn-lb-restore-dupes')) {
+      requestAnimationFrame(() => setTimeout(syncStickyMe, 50));
+    }
+  }, { passive: true });
+  setTimeout(syncStickyMe, 350);
 })();
 </script>
 
@@ -10824,17 +10833,16 @@
     });
   }
 
-  setInterval(() => {
-    const vs = document.getElementById('view-story');
-    if (vs && !vs.classList.contains('hidden')) {
-      injectStorySeriesRack();
-      applySeriesFilter();
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('[data-nav="story"],[data-nav="study"],[data-fnav="study"],#btn-study-list')) {
+      requestAnimationFrame(() => setTimeout(() => {
+        const vs = document.getElementById('view-story');
+        if (vs && !vs.classList.contains('hidden')) { injectStorySeriesRack(); applySeriesFilter(); }
+        const vst = document.getElementById('view-study');
+        if (vst && !vst.classList.contains('hidden')) { injectStudyLevelBar(); }
+      }, 60));
     }
-    const vst = document.getElementById('view-study');
-    if (vst && !vst.classList.contains('hidden')) {
-      injectStudyLevelBar();
-    }
-  }, 850);
+  }, { passive: true });
 })();
 </script>
 
@@ -12461,6 +12469,219 @@
       return res;
     };
   }
+})();
+</script>
+
+<style id="wj-v539-custom-icons-css">
+  .wj-svg-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    vertical-align: -0.16em;
+  }
+  .wj-svg-ico svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .ehub-ico .wj-svg-ico,
+  .rmhub-ico .wj-svg-ico {
+    width: 22px;
+    height: 22px;
+  }
+</style>
+<script id="wj-v539-custom-icons-js">
+(function() {
+  const S = (inner, size) => `<span class="wj-svg-ico" style="width:${size||18}px;height:${size||18}px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">${inner}</svg></span>`;
+
+  const ICONS = {
+    jft: S('<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', 22),
+    target: S('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>', 22),
+    work: S('<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>', 22),
+    headphones: S('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>', 22),
+    doc: S('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/>', 22),
+    puzzle: S('<path d="M4 6a2 2 0 0 1 2-2h3a2 2 0 1 0 4 0h3a2 2 0 0 1 2 2v3a2 2 0 1 0 0 4v3a2 2 0 0 1-2 2h-3a2 2 0 1 1-4 0H6a2 2 0 0 1-2-2v-3a2 2 0 1 1 0-4V6z"/>', 22),
+    shuffle: S('<path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>', 22),
+    mcq: S('<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 12l2.5 2.5L16 9"/>', 22),
+    type: S('<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M7 16h10"/>', 22),
+    order: S('<path d="M7 16V4M7 4L3 8M7 4l4 4"/><path d="M17 8v12M17 20l-4-4M17 20l4-4"/>', 22),
+    draw: S('<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="1.2"/>', 22),
+    flame: S('<path d="M12 2c1.5 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.2 1 2 1.5 2.2C10.5 6.8 11 4.2 12 2z"/>', 24),
+    sakura: S('<circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 3.5c2 2.2 2 5 0 6.2-2-1.2-2-4 0-6.2z"/><path d="M20.1 9.4c-1.5 2.5-4.1 3.4-5.9 2 .4-2.1 2.9-3.2 5.9-2z"/><path d="M17 18.9c-2.9-.4-4.7-2.6-4.1-4.8 2.2-.3 4.1 1.7 4.1 4.8z"/><path d="M7 18.9c0-3.1 1.9-5.1 4.1-4.8.6 2.2-1.2 4.4-4.1 4.8z"/><path d="M3.9 9.4c3-1.2 5.5-.1 5.9 2-1.8 1.4-4.4.5-5.9-2z"/>', 18),
+    award: S('<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-2.5L17 22l-1.5-8"/>', 28),
+    alert: S('<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>', 24),
+    speaker: S('<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.8a9 9 0 0 1 0 12.4"/>', 16),
+    clean: S('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/>', 13),
+    star: S('<polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/>', 14),
+    flag: S('<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>', 14)
+  };
+  window.WJ_ICONS = ICONS;
+
+  function applyCustomIcons() {
+    // 1. Exam Hub category rows (keep typographic あア and 漢!)
+    const examMap = { jft: 'jft', jlpt: 'target', ssw: 'work', choukai: 'headphones', dokkai: 'doc', bunpou: 'puzzle', all: 'shuffle' };
+    Object.keys(examMap).forEach(k => {
+      const ico = document.querySelector(`#exam-cat-hub [data-ehub="${k}"] .ehub-ico`);
+      if (ico && !ico.dataset.wjCustom) {
+        ico.innerHTML = ICONS[examMap[k]];
+        ico.dataset.wjCustom = '1';
+      }
+    });
+
+    // 2. Renshu Mode Hub rows
+    const renMap = { mcq: 'mcq', type: 'type', order: 'order', draw: 'draw' };
+    Object.keys(renMap).forEach(k => {
+      const ico = document.querySelector(`#renshu-mode-hub [data-rhub="${k}"] .rmhub-ico`);
+      if (ico && !ico.dataset.wjCustom) {
+        ico.innerHTML = ICONS[renMap[k]];
+        ico.dataset.wjCustom = '1';
+      }
+    });
+
+    // 3. Home screen prominent emoji icons
+    document.querySelectorAll('#view-home div, #view-home span').forEach(el => {
+      if (el.children.length > 0 || el.dataset.wjCustom) return;
+      const t = el.textContent.trim();
+      if (t === '🌸') { el.innerHTML = ICONS.sakura; el.style.color = '#f472b6'; el.dataset.wjCustom = '1'; }
+      else if (t === '🔥') { el.innerHTML = ICONS.flame; el.style.color = '#fb923c'; el.dataset.wjCustom = '1'; }
+      else if (t === '⭐') { el.innerHTML = ICONS.star; el.style.color = '#fbbf24'; el.dataset.wjCustom = '1'; }
+      else if (t === '🧩') { el.innerHTML = S('<path d="M4 6a2 2 0 0 1 2-2h3a2 2 0 1 0 4 0h3a2 2 0 0 1 2 2v3a2 2 0 1 0 0 4v3a2 2 0 0 1-2 2h-3a2 2 0 1 1-4 0H6a2 2 0 0 1-2-2v-3a2 2 0 1 1 0-4V6z"/>', 14); el.style.color = '#c084fc'; el.dataset.wjCustom = '1'; }
+    });
+
+    // 4. Trace Done & Exam Exit Modal icons
+    const tdIco = document.querySelector('#trace-done-card > div:first-child');
+    if (tdIco && !tdIco.dataset.wjCustom) {
+      tdIco.innerHTML = ICONS.award;
+      tdIco.style.color = '#2dd4bf';
+      tdIco.dataset.wjCustom = '1';
+    }
+    const exIco = document.querySelector('#modal-exam-exit .text-2xl');
+    if (exIco && !exIco.dataset.wjCustom) {
+      exIco.innerHTML = ICONS.alert;
+      exIco.style.color = '#fbbf24';
+      exIco.dataset.wjCustom = '1';
+    }
+
+    // 5. Leaderboard manage duplicates button & Trace kotoba speakers
+    const dupBtn = document.getElementById('btn-lb-manage-dupes');
+    if (dupBtn && !dupBtn.dataset.wjCustom && dupBtn.textContent.includes('🧹')) {
+      dupBtn.innerHTML = `${ICONS.clean} <span class="ml-1">Hapus Duplikat</span>`;
+      dupBtn.style.display = 'inline-flex';
+      dupBtn.style.alignItems = 'center';
+      dupBtn.dataset.wjCustom = '1';
+    }
+    document.querySelectorAll('#trace-kotoba-list .tk-item > span:last-child').forEach(sp => {
+      if (!sp.dataset.wjCustom && sp.textContent.includes('🔊')) {
+        sp.innerHTML = ICONS.speaker;
+        sp.dataset.wjCustom = '1';
+      }
+    });
+  }
+
+  // Run once on load + on navigation clicks (zero polling!)
+  setTimeout(applyCustomIcons, 120);
+  setTimeout(applyCustomIcons, 600);
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('[data-nav],[data-fnav],#trace-tree-wrap,#btn-kana-next')) {
+      requestAnimationFrame(() => setTimeout(applyCustomIcons, 40));
+    }
+  }, { passive: true });
+})();
+</script>
+
+<script id="wj-v540-autosync-js">
+(function() {
+  const EXTRA_KEYS = [
+    ['traceDoneBabs', 'wj_trace_done_babs_v1'],
+    ['renshuSrs', 'wj_renshu_srs_v1'],
+    ['storyLastRead', 'wj_story_last_v1'],
+    ['hiddenLbIds', 'wj_lb_hidden_ids_v1'],
+    ['fcAutoAudio', 'wj_fc_auto_audio']
+  ];
+
+  function collectExtras() {
+    const out = {};
+    EXTRA_KEYS.forEach(([field, lsKey]) => {
+      try {
+        const raw = localStorage.getItem(lsKey);
+        if (raw !== null) out[field] = raw;
+      } catch (e) {}
+    });
+    return out;
+  }
+
+  function restoreExtrasFromState() {
+    if (typeof state !== 'object' || !state || !state._wjAutoBackup) return;
+    const bk = state._wjAutoBackup;
+    EXTRA_KEYS.forEach(([field, lsKey]) => {
+      if (typeof bk[field] === 'string' && bk[field].length > 0) {
+        try {
+          if (!localStorage.getItem(lsKey)) {
+            localStorage.setItem(lsKey, bk[field]);
+          }
+        } catch (e) {}
+      }
+    });
+  }
+
+  let _cloudSyncTimer = null;
+  function scheduleAutoSaveAndCloud() {
+    if (typeof state !== 'object' || !state) return;
+    try {
+      state._wjAutoBackup = collectExtras();
+      state._lastSavedAt = Date.now();
+    } catch (e) {}
+    if (_cloudSyncTimer) clearTimeout(_cloudSyncTimer);
+    _cloudSyncTimer = setTimeout(() => {
+      try {
+        if (typeof saveState === 'function') saveState();
+      } catch (e) {}
+      try {
+        if (typeof syncMyProfileToFirebase === 'function') syncMyProfileToFirebase();
+      } catch (e) {}
+    }, 1800);
+  }
+
+  // Restore any bundled cloud progress on startup
+  setTimeout(restoreExtrasFromState, 250);
+
+  // Hook saveState cleanly so EVERY progress save automatically bundles side-keys + debounced cloud sync
+  const _origSave540 = typeof saveState === 'function' ? saveState : null;
+  let _innerSaving = false;
+  if (_origSave540) {
+    saveState = function() {
+      if (_innerSaving) return _origSave540.apply(this, arguments);
+      _innerSaving = true;
+      try {
+        if (typeof state === 'object' && state) {
+          state._wjAutoBackup = collectExtras();
+          state._lastSavedAt = Date.now();
+        }
+        return _origSave540.apply(this, arguments);
+      } finally {
+        _innerSaving = false;
+      }
+    };
+  }
+
+  // Trigger automatic save + cloud sync when leaving tab, minimizing app, or finishing key actions
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      try { if (typeof saveState === 'function') saveState(); } catch (e) {}
+      try { if (typeof syncMyProfileToFirebase === 'function') syncMyProfileToFirebase(); } catch (e) {}
+    } else {
+      restoreExtrasFromState();
+    }
+  });
+  window.addEventListener('pagehide', () => {
+    try { if (typeof saveState === 'function') saveState(); } catch (e) {}
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('#btn-kana-next,#sr-mark-done,#btn-next,#btn-fc-master,#btn-lb-restore-dupes,[data-lb-hide]')) {
+      scheduleAutoSaveAndCloud();
+    }
+  }, { passive: true });
 })();
 </script>
 

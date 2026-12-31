@@ -238,7 +238,7 @@ class FirebaseSyncManager(
     fun loadLeaderboard() {
         executor.execute {
             runCatching {
-                val (d, _) = ensureInstances() ?: return@execute
+                val (d, a) = ensureInstances() ?: return@execute
                 if (leaderboardReg != null) return@execute
                 leaderboardReg = d.collection("users")
                     .orderBy("xp", Query.Direction.DESCENDING)
