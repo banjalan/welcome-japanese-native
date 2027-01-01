@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wj-ios-v1.0.0';
+const CACHE_NAME = 'wj-ios-v5.67.0';
 const ASSETS = [
   './',
   './index.html',
@@ -7,12 +7,17 @@ const ASSETS = [
   './apple-touch-icon.png',
   './icon-512.png',
   './extra_banks_v31.js',
+  './extra_banks_v550.js',
+  './extra_banks_v564.js',
+  './extra_cbt_v565.js',
   './furi_dict_v46.js',
   './renshu_levels_v523.js',
   './kana_kotoba_v530.js',
   './dokkai_leveled_v532.js',
   './stories_graded_v543.js',
-  './multiplayer_v555.js'
+  './stories_extra_v565.js',
+  './multiplayer_v555.js',
+  './media_hub_v567.js'
 ];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

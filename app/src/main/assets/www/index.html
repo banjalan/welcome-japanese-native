@@ -1637,6 +1637,7 @@
   }
 </style>
 <script defer src="./stories_graded_v543.js"></script>
+<script defer src="./stories_extra_v565.js"></script>
 <style id="wj-v543-story-css">
   .wj-gs-card {
     background: rgba(15, 25, 45, 0.78);
@@ -1820,6 +1821,311 @@
     box-sizing: border-box;
   }
 </style>
+
+
+<style id="wj-v561-audit-css">
+  /* 1. Strictly prevent Leaderboard sticky footer from leaking onto Beranda or any other tab */
+  body:not([data-active-view="leaderboard"]) #wj-lb-sticky-me {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  /* 2. Hide Renshu bottom actions when Hub / Category list is shown */
+  #wj-renshu-footer-actions.is-hidden,
+  #renshu-active-stage.hidden #wj-renshu-footer-actions,
+  #renshu-active-stage.hidden #wj-renshu-cat-complete,
+  #renshu-active-stage.hidden #wj-renshu-complete-card,
+  #view-renshu.hidden #wj-renshu-footer-actions,
+  #view-renshu.hidden #wj-renshu-cat-complete,
+  #view-renshu.hidden #wj-renshu-complete-card {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  /* 3. Keep sticky Komunitas / Chat tab bar solid on scroll */
+  #wa-top-tabs {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 40 !important;
+  }
+  #community-panel > div {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #view-leaderboard {
+    padding-top: 4px;
+  }
+  #wj-renshu-cat-complete {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.12));
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    border-radius: 20px;
+    padding: 16px;
+    text-align: center;
+  }
+</style>
+
+<style id="wj-v563-ui-upgrade-css">
+  /* === v5.63.0 Unified Visual Upgrade: Beranda, Teman/Komunitas, Kotoba & Profil === */
+
+  /* 1. BERANDA (#view-home): Breathable vertical rhythm & consistent card geometry */
+  #view-home {
+    gap: 14px;
+    padding-bottom: 18px;
+  }
+  #view-home > .glass,
+  #view-home .glass {
+    border-radius: 22px !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+  }
+  #view-home .grid {
+    gap: 10px;
+  }
+  #view-home button,
+  #view-home .glass-tile {
+    border-radius: 16px;
+  }
+  #view-home h2 {
+    letter-spacing: -0.015em;
+  }
+
+  /* 2. TEMAN, OBROLAN & KOMUNITAS (#view-friends): Clean cards, balanced media & safe FAB spacing */
+  #view-friends {
+    padding-bottom: 96px;
+  }
+  #wa-top-tabs {
+    border-radius: 18px !important;
+    padding: 5px !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
+  #wa-top-tabs button {
+    min-height: 38px;
+    border-radius: 13px !important;
+    font-size: 12px !important;
+    letter-spacing: -0.01em;
+  }
+  #friends-list {
+    border-radius: 22px !important;
+  }
+  #friends-list > button,
+  #friends-list > div {
+    padding: 13px 14px !important;
+    transition: background-color 0.15s ease;
+  }
+  #community-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #community-feed > .glass,
+  #community-feed .wj-post-card {
+    border-radius: 20px !important;
+    padding: 14px !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  }
+  #community-feed img {
+    border-radius: 14px !important;
+    max-height: 320px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    margin-top: 8px;
+  }
+  #comm-post-input {
+    border-radius: 14px !important;
+    padding: 10px 12px !important;
+    line-height: 1.45;
+  }
+
+  /* 3. KOTOBA & KATEGORI (#view-levels / #view-study): Symmetrical grid & crisp touch targets */
+  #view-levels .glass,
+  #view-study .glass {
+    border-radius: 22px !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+  #view-levels button,
+  #view-study .glass-tile {
+    min-height: 44px;
+    border-radius: 16px;
+  }
+  #view-levels h2,
+  #view-study h2 {
+    letter-spacing: -0.015em;
+  }
+
+  /* 4. PROFIL & EDIT PROFIL (#view-profile / #view-profile-edit): Polished card hierarchy & tabular metrics */
+  #view-profile .glass,
+  #view-profile-edit .glass {
+    border-radius: 22px !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+  }
+  #view-profile .grid {
+    gap: 10px;
+  }
+  #view-profile .tabular-nums,
+  #view-profile [id*="xp"],
+  #view-profile [id*="streak"],
+  #view-profile [id*="lvl"] {
+    font-variant-numeric: tabular-nums;
+  }
+  #view-profile-edit input,
+  #view-profile-edit select,
+  #view-profile-edit textarea {
+    border-radius: 14px !important;
+    min-height: 42px;
+  }
+  #vp-name {
+    letter-spacing: -0.015em;
+  }
+  #my-uid-pill,
+  #vp-copy-uid-inline {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.04em;
+  }
+</style>
+
+<style id="wj-v566-global-polish-css">
+  /* === v5.66.0 Global Typography, Panel & Multi-Page Polish === */
+  :root {
+    --wj-font-ui: 'Inter', 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --wj-font-jp: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Inter', sans-serif;
+    --wj-panel-radius: 18px;
+  }
+  html[data-wj-ff="sans"] {
+    --wj-font-ui: 'Inter', 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --wj-font-jp: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  }
+  html[data-wj-ff="serif"] {
+    --wj-font-ui: 'Noto Serif JP', Georgia, 'Times New Roman', serif;
+    --wj-font-jp: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+  }
+  html[data-wj-ff="round"] {
+    --wj-font-ui: 'Hiragino Maru Gothic ProN', 'Rounded Mplus 1c', 'Trebuchet MS', 'Inter', system-ui, sans-serif;
+    --wj-font-jp: 'Hiragino Maru Gothic ProN', 'Rounded Mplus 1c', 'Noto Sans JP', sans-serif;
+  }
+  html[data-wj-ff="mono"] {
+    --wj-font-ui: ui-monospace, 'SFMono-Regular', Menlo, 'Noto Sans JP', monospace;
+    --wj-font-jp: 'Noto Sans JP', ui-monospace, Menlo, monospace;
+  }
+  html[data-wj-fs="normal"] { font-size: 16px; }
+  html[data-wj-fs="large"]  { font-size: 17.5px; }
+  html[data-wj-fs="xlarge"] { font-size: 19px; }
+
+  html, body, button, input, select, textarea {
+    font-family: var(--wj-font-ui);
+  }
+  .jp-text, .jp, [lang="ja"] {
+    font-family: var(--wj-font-jp) !important;
+    line-height: 1.82;
+    letter-spacing: 0.015em;
+  }
+
+  /* Unified active font chip highlight */
+  .wj-ff-chip.is-active, .wj-font-chip.is-active {
+    background: linear-gradient(135deg, rgba(45, 212, 191, 0.25), rgba(56, 189, 248, 0.22)) !important;
+    border-color: rgba(45, 212, 191, 0.65) !important;
+    color: #f8fafc !important;
+    box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.3);
+  }
+
+  /* Unified container width & breathable vertical rhythm across ALL 14 views */
+  #view-home, #view-levels, #view-trace, #view-game, #view-study, #view-exam,
+  #view-story, #view-speak, #view-renshu, #view-friends, #view-leaderboard,
+  #view-profile, #view-profile-edit, #view-settings {
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    padding-bottom: 92px;
+  }
+  #view-home.hidden, #view-levels.hidden, #view-trace.hidden, #view-game.hidden,
+  #view-study.hidden, #view-exam.hidden, #view-story.hidden, #view-speak.hidden,
+  #view-renshu.hidden, #view-friends.hidden, #view-leaderboard.hidden,
+  #view-profile.hidden, #view-profile-edit.hidden, #view-settings.hidden {
+    display: none !important;
+  }
+
+  /* Consistent readability floor: lift cramped micro text */
+  .text-\[9px\] {
+    font-size: 10.5px !important;
+    line-height: 1.38 !important;
+  }
+
+  /* Consistent tabular numerals on stats, timers, ranks & XP */
+  .tabular-nums, #renshu-done-cnt, #renshu-total-cnt, #renshu-prog-pct,
+  [id*="score"], [id*="timer"], [id*="xp"], [id*="rank"] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Crisp panel borders & smooth touch targets */
+  #view-game .glass, #view-exam .glass, #view-story .glass,
+  #view-study .glass, #view-renshu .glass, #view-settings .glass,
+  #view-profile .glass, #view-leaderboard .glass, #view-friends .glass {
+    border-radius: var(--wj-panel-radius);
+    box-sizing: border-box;
+  }
+  #view-game button, #view-renshu .rmhub-row, #view-settings button,
+  #view-study button[data-cat], #view-exam button[data-opt] {
+    min-height: 44px;
+  }
+
+  /* STORY / NOVEL comfortable book-reading rhythm */
+  #view-story .jp-text, #view-story p {
+    line-height: 1.92;
+  }
+  #view-story ruby rt {
+    font-size: 0.62em;
+    opacity: 0.88;
+  }
+
+  /* FLASHCARD clean typography & flip polish */
+  #flashcard {
+    border-radius: 24px !important;
+    min-height: 220px;
+    box-shadow: 0 12px 32px rgba(2, 6, 23, 0.32);
+  }
+  #flashcard .jp-text {
+    line-height: 1.5;
+  }
+
+  /* CBT / UJIAN generous answer buttons & clear dokkai reading card */
+  #view-exam button[data-opt], #view-exam .exam-opt, #view-exam .cbt-opt {
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    text-align: left;
+    line-height: 1.48;
+  }
+  #view-exam .dokkai-box, #view-exam [id*="context"] {
+    line-height: 1.88;
+  }
+
+  /* CHAT & KOMUNITAS prevent message overflow & bottom-bar overlap */
+  #chat-panel, #community-panel {
+    overflow-x: hidden;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  #chat-panel p, #community-panel p, #chat-panel div, #community-panel div {
+    overflow-wrap: anywhere;
+  }
+  #wa-top-tabs {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 42 !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* PROFILE & EDIT PROFILE crisp inputs */
+  #view-profile-edit input, #view-profile-edit textarea, #view-profile-edit select,
+  #view-settings select, #view-settings input[type="text"] {
+    min-height: 44px;
+    border-radius: 14px;
+  }
+</style>
+
 </head>
 <body class="h-[100dvh] overflow-hidden flex flex-col">
   <!-- SPLASH PHASE 1: Smooth White Stage with Flush Edge-to-Edge Obsidian-Crimson Ribbon -->
@@ -2099,6 +2405,36 @@
         </button>
       </div>
 
+      <div class="glass rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-3 border border-sky-400/25">
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Immersion Jepang</div>
+          <div class="text-base font-extrabold text-white leading-tight mt-0.5">Pojok Hiburan</div>
+          <div class="text-[11px] text-slate-300 mt-0.5">Tonton trailer anime &amp; J-Drama, baca komik 4-koma interaktif</div>
+        </div>
+        <button id="btn-open-media-hub" type="button"
+          class="px-3.5 py-2.5 rounded-xl bg-teal-400 text-slate-950 text-xs font-extrabold shrink-0">
+          Buka
+        </button>
+      </div>
+
+    </section>
+
+    
+    <!-- ==================== VIEW: POJOK HIBURAN (ANIME, DRAMA & KOMIK) ==================== -->
+    <section id="view-media" class="hidden space-y-3" style="max-width:680px;margin:0 auto;padding-bottom:92px;">
+      <div class="glass rounded-2xl p-3.5 flex items-center justify-between gap-3 border border-white/10">
+        <button id="btn-media-back" type="button" class="px-3 py-2 rounded-xl glass-tile text-xs font-bold text-slate-100 shrink-0">← Beranda</button>
+        <div class="min-w-0 flex-1 text-right">
+          <div class="text-sm font-extrabold text-white leading-tight">Pojok Hiburan</div>
+          <div class="text-[10px] text-teal-200">Anime • J-Drama • Komik Jepang</div>
+        </div>
+      </div>
+      <div id="wj-media-tabs" class="flex gap-2">
+        <button type="button" data-mtab="watch" class="flex-1 py-2.5 px-2 rounded-xl text-xs font-extrabold bg-teal-400 text-slate-950 transition">Anime &amp; Drama</button>
+        <button type="button" data-mtab="manga" class="flex-1 py-2.5 px-2 rounded-xl text-xs font-bold glass-tile text-slate-200 transition">Komik</button>
+        <button type="button" data-mtab="saved" class="flex-1 py-2.5 px-2 rounded-xl text-xs font-bold glass-tile text-slate-200 transition">Tersimpan</button>
+      </div>
+      <div id="wj-media-body" class="space-y-3"></div>
     </section>
 
     <!-- ==================== VIEW: LEVEL SELECTOR (STUHON style) ==================== -->
@@ -2260,7 +2596,7 @@
           <button type="button" data-vf="JFT" class="vf-chip px-3 py-1.5 rounded-xl text-[11px] font-semibold glass-tile text-slate-200 shrink-0">JFT-Basic</button>
           <button type="button" data-vf="A2-2 & SSW" class="vf-chip px-3 py-1.5 rounded-xl text-[11px] font-semibold glass-tile text-slate-200 shrink-0">SSW</button>
         </div>
-        <button id="btn-vocab-shuffle" type="button" class="px-3 py-2 rounded-xl glass-tile text-xs font-bold text-pink-200">🔀 Acak</button>
+        <button id="btn-vocab-shuffle" type="button" class="px-3 py-2 rounded-xl glass-tile text-xs font-bold text-pink-200"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;margin-right:4px"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>Acak</button>
         </div>
       </div>
       <div id="vocab-list-wrap" class="grid sm:grid-cols-2 gap-2"></div>
@@ -2587,7 +2923,7 @@
       <div class="flex items-center justify-between gap-2">
         <button id="btn-renshu-back" type="button" class="px-3 py-1.5 rounded-xl glass-tile text-xs font-bold text-white">← Beranda</button>
         <div class="flex gap-1.5 items-center text-[11px] font-bold">
-          <button id="btn-renshu-shuffle" type="button" class="px-2.5 py-1 rounded-xl glass-tile text-[11px] font-bold text-purple-200">🔀 Acak</button>
+          <button id="btn-renshu-shuffle" type="button" class="px-2.5 py-1 rounded-xl glass-tile text-[11px] font-bold text-purple-200"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;margin-right:4px"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>Acak</button>
           <span class="px-2.5 py-1 rounded-full bg-purple-400/20 text-purple-200 border border-purple-300/30 tabular-nums"><span id="renshu-done-cnt">0</span>/<span id="renshu-total-cnt">30</span></span>
         </div>
       </div>
@@ -2607,7 +2943,7 @@
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" id="renshu-mode-bar">
         <button type="button" data-rmode="mcq" class="rmode-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-purple-400 text-slate-950">📋 Pilihan</button>
         <button type="button" data-rmode="type" class="rmode-btn py-2 px-2 rounded-xl text-[11px] font-semibold glass-tile text-slate-200">⌨️ Ketik</button>
-        <button type="button" data-rmode="order" class="rmode-btn py-2 px-2 rounded-xl text-[11px] font-semibold glass-tile text-slate-200">🔀 Urutkan</button>
+        <button type="button" data-rmode="order" class="rmode-btn py-2 px-2 rounded-xl text-[11px] font-semibold glass-tile text-slate-200"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;margin-right:3px"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>Urutkan</button>
         <button type="button" data-rmode="draw" class="rmode-btn py-2 px-2 rounded-xl text-[11px] font-semibold glass-tile text-slate-200">✍️ Tulis</button>
       </div>
             <!-- Filter Level & Antrean Ulang Salah (SRS) -->
@@ -3297,10 +3633,20 @@
         </div>
         <div class="glass-tile rounded-2xl p-3.5 space-y-2">
           <div><div class="text-xs font-bold text-white">Ukuran Teks</div><div class="text-[10px] text-slate-300">Sesuaikan kenyamanan membaca</div></div>
-          <div class="grid grid-cols-2 gap-1.5" id="wj-font-chips">
-            <button type="button" data-wjfont="normal" class="wj-font-chip py-1.5 rounded-xl text-[11px] font-bold glass-tile text-slate-200">Normal</button>
-            <button type="button" data-wjfont="large" class="wj-font-chip py-1.5 rounded-xl text-[11px] font-bold glass-tile text-slate-200">Besar</button>
-          </div>
+          <div class="grid grid-cols-3 gap-1.5" id="wj-font-chips">
+<button type="button" data-wjfont="normal" class="wj-font-chip py-2 rounded-xl text-[11px] font-bold glass-tile text-slate-200">Normal</button>
+<button type="button" data-wjfont="large" class="wj-font-chip py-2 rounded-xl text-[11px] font-bold glass-tile text-slate-200">Besar</button>
+<button type="button" data-wjfont="xlarge" class="wj-font-chip py-2 rounded-xl text-[11px] font-bold glass-tile text-slate-200">Ekstra</button>
+</div>
+<div class="mt-2.5 pt-2.5 border-t border-white/10">
+  <div class="text-[11px] font-bold text-slate-300 mb-1.5">Jenis Font Tampilan</div>
+  <div class="grid grid-cols-2 gap-1.5" id="wj-font-family-chips">
+    <button type="button" data-wjff="sans" class="wj-ff-chip py-2 rounded-xl text-[11px] font-bold glass-tile text-slate-200">Modern (Sans)</button>
+    <button type="button" data-wjff="serif" class="wj-ff-chip py-2 rounded-xl text-[11px] font-bold glass-tile text-slate-200">Klasik (Novel)</button>
+    <button type="button" data-wjff="round" class="wj-ff-chip py-2 rounded-xl text-[11px] font-bold glass-tile text-slate-200">Ramah (Belajar)</button>
+    <button type="button" data-wjff="mono" class="wj-ff-chip py-2 rounded-xl text-[11px] font-bold glass-tile text-slate-200">Presisi (CBT)</button>
+  </div>
+</div>
         </div>
         
         <div class="glass-tile rounded-2xl p-3.5 space-y-2">
@@ -3365,7 +3711,7 @@
         </div>
         <div class="flex items-center justify-between glass-tile rounded-2xl p-3.5">
           <div><div class="text-xs font-bold text-white">Notifikasi Streak &amp; Peringkat</div><div class="text-[10px] text-slate-300">Peringatan agar streak tidak terputus</div></div>
-          <button id="toggle-notif-streak" type="button" class="toggle-pill on" aria-label="Toggle Notif Streak"></button>
+          <button id="toggle-notif-streak-pro" type="button" class="toggle-pill on" aria-label="Toggle Notif Streak"></button>
         </div>
         <div class="flex items-center justify-between glass-tile rounded-2xl p-3.5">
           <div><div class="text-xs font-bold text-white">Notifikasi Update Aplikasi</div><div class="text-[10px] text-slate-300">Beri tahu saat rilis baru tersedia di GitHub</div></div>
@@ -4467,7 +4813,7 @@
     let curView = 'home';
     function nav(v) {
       curView = v;
-      ['home', 'levels', 'trace', 'game', 'study', 'renshu', 'exam', 'story', 'speak', 'leaderboard', 'profile', 'profile-edit', 'settings'].forEach((id) => {
+      ['home', 'media', 'levels', 'trace', 'game', 'study', 'renshu', 'exam', 'story', 'speak', 'leaderboard', 'profile', 'profile-edit', 'settings'].forEach((id) => {
         const el = document.getElementById(`view-${id}`);
         if (el) el.classList.toggle('hidden', id !== v);
       });
@@ -4481,6 +4827,7 @@
       }
       if (v === 'leaderboard') renderLeaderboard();
       if (v === 'profile' || v === 'profile-edit') renderProfileView();
+      if (v === 'media' && typeof window.__wjRenderMediaHub === 'function') window.__wjRenderMediaHub();
       document.querySelectorAll('[data-fnav]').forEach((b) => b.classList.toggle('active', b.dataset.fnav === v));
       if (v === 'game') startMiniGame();
       if (v === 'trace') { traceVol = null; traceBab = null; initKanaBoard(); }
@@ -5508,6 +5855,7 @@
     }
     window.WJ_MERGE_RENSHU_LEVELS = mergeRenshuLevels;
     if (window.WJ_RENSHU_LEVELS) mergeRenshuLevels(window.WJ_RENSHU_LEVELS);
+    if (window.EXTRA_BANKS_V564 && Array.isArray(window.EXTRA_BANKS_V564.renshu)) mergeRenshuLevels({ items: window.EXTRA_BANKS_V564.renshu });
 
     function getRenshuSrsDueIds() {
       const now = Date.now();
@@ -7771,6 +8119,7 @@
 
 <script src="./extra_banks_v31.js"></script>
 <script src="./extra_banks_v550.js"></script>
+<script src="./extra_banks_v564.js"></script>
 <!-- stories_v31.js lazy-loaded below -->
 <script>
 (function(){
@@ -9182,6 +9531,7 @@
   <script src="renshu_levels_v523.js"></script>
   <script src="kana_kotoba_v530.js"></script>
   <script src="dokkai_leveled_v532.js"></script>
+<script src="./extra_cbt_v565.js"></script>
 <script>
 (function(){
   // v4.3 Auto-Furigana Engine for CBT Exams (JFT, SSW, JLPT, Extra Banks)
@@ -10767,7 +11117,7 @@
     background: var(--wj-bg) !important;
     background-image: none !important;
     color: var(--wj-text) !important;
-    font-family: 'Inter', 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;
+    font-family: var(--wj-font-ui, 'Inter', 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
     overflow-x: hidden !important;
     -webkit-font-smoothing: antialiased;
   }
@@ -12417,16 +12767,35 @@
     draw: 'Tulis Tangan'
   };
 
+  function hideRenshuOverlays564() {
+    const ftr = document.getElementById('wj-renshu-footer-actions');
+    if (ftr) ftr.classList.add('is-hidden');
+    const cc = document.getElementById('wj-renshu-cat-complete');
+    if (cc) cc.classList.add('hidden');
+    const done = document.getElementById('wj-renshu-complete-card');
+    if (done) done.classList.add('hidden');
+  }
+
   function showRenshuHub() {
+    try {
+      if (typeof renshuLevelFilter !== 'undefined') renshuLevelFilter = 'CAT';
+      if (typeof renshuCat !== 'undefined') renshuCat = null;
+      if (typeof renshuSub !== 'undefined') renshuSub = null;
+      if (typeof renshuPageLimit !== 'undefined') renshuPageLimit = 20;
+    } catch (_) {}
     hub.classList.remove('hidden');
     if (lvlBar) lvlBar.classList.remove('hidden');
     stage.classList.add('hidden');
+    hideRenshuOverlays564();
     const backBtn = document.getElementById('btn-renshu-back');
     if (backBtn) backBtn.textContent = '← Beranda';
     const hd = document.getElementById('renshu-heading');
     if (hd) hd.textContent = 'Latihan Renshu';
+    const bc = document.getElementById('renshu-breadcrumb');
+    if (bc) bc.textContent = 'Renshu • Pilih Mode';
     const sc = document.getElementById('app-scroll');
     if (sc) sc.scrollTop = 0;
+    if (typeof window.scrollTo === 'function') window.scrollTo(0, 0);
   }
 
   function openRenshuMode(mode) {
@@ -12448,12 +12817,44 @@
     btn.addEventListener('click', () => openRenshuMode(btn.dataset.rhub));
   });
 
-  // Intercept top back button & Android back button when inside a Renshu exercise page
+  // Unified 1-tap back button handler for Renshu (prevents competing listeners & stuck footer)
   document.getElementById('btn-renshu-back')?.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    const sc = document.getElementById('app-scroll');
     if (!stage.classList.contains('hidden')) {
-      ev.preventDefault();
-      ev.stopImmediatePropagation();
+      const inMcq = rList && !rList.classList.contains('hidden');
+      if (inMcq) {
+        try {
+          if (typeof renshuSub !== 'undefined' && renshuSub) {
+            renshuSub = null;
+            renshuPageLimit = 20;
+            if (typeof renderRenshu === 'function') renderRenshu();
+            hideRenshuOverlays564();
+            if (sc) sc.scrollTop = 0;
+            return;
+          }
+          if (typeof renshuCat !== 'undefined' && renshuCat) {
+            renshuCat = null;
+            renshuPageLimit = 20;
+            if (typeof renderRenshu === 'function') renderRenshu();
+            hideRenshuOverlays564();
+            if (sc) sc.scrollTop = 0;
+            return;
+          }
+          if (typeof renshuLevelFilter !== 'undefined' && renshuLevelFilter !== 'CAT') {
+            renshuLevelFilter = 'CAT';
+            renshuPageLimit = 20;
+            if (typeof renderRenshu === 'function') renderRenshu();
+            showRenshuHub();
+            return;
+          }
+        } catch (_) {}
+      }
       showRenshuHub();
+    } else {
+      hideRenshuOverlays564();
+      if (typeof nav === 'function') nav('home');
     }
   }, true);
 
@@ -13683,11 +14084,11 @@
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
   const LV_DESC = {
-    N5: 'Kelas 1–2 SD Jepang • Kalimat pendek & kotoba harian dasar',
-    N4: 'Kelas 3–4 SD Jepang • Cerita sekolah, rumah & dongeng dasar',
-    N3: 'Kelas 5–6 SD–SMP • Cerita perasaan, dialog & legenda Jepang',
-    N2: 'SMP–SMA Jepang • Kehidupan modern, budaya & refleksi',
-    N1: 'SMA–Sastra Jepang • Prosa sastra halus & idiom lanjutan'
+    N5: 'Level Dasar • Kalimat pendek & kotoba harian',
+    N4: 'Level Pemula • Cerita keseharian & dongeng ringan',
+    N3: 'Level Menengah • Dialog, emosi & legenda Jepang',
+    N2: 'Level Lanjutan • Kehidupan modern, budaya & refleksi',
+    N1: 'Level Mahir • Prosa sastra & idiom lanjutan'
   };
 
   const DONE_KEY = 'wj_graded_stories_done_v1';
@@ -16257,10 +16658,14 @@
     if (!sec) return;
     const shuf = document.getElementById('btn-renshu-shuffle');
     let footer = document.getElementById('wj-renshu-footer-actions');
+    const ftrHost = document.getElementById('renshu-active-stage') || sec;
     if (!footer) {
       footer = document.createElement('div');
       footer.id = 'wj-renshu-footer-actions';
-      sec.appendChild(footer);
+      footer.className = 'is-hidden';
+      ftrHost.appendChild(footer);
+    } else if (footer.parentElement !== ftrHost) {
+      ftrHost.appendChild(footer);
     }
     if (shuf && shuf.parentElement !== footer) {
       shuf.className = 'flex-1 py-2.5 px-3 rounded-xl glass-tile text-xs font-extrabold text-purple-200 border border-purple-300/25';
@@ -16286,7 +16691,14 @@
   let _lastDoneShown = -1;
   function checkRenshuCompletion() {
     const sec = document.getElementById('view-renshu');
-    if (!sec || sec.classList.contains('hidden')) return;
+    const stg = document.getElementById('renshu-active-stage');
+    if (!sec || sec.classList.contains('hidden') || !stg || stg.classList.contains('hidden')) {
+      const oldCard = document.getElementById('wj-renshu-complete-card');
+      if (oldCard) oldCard.classList.add('hidden');
+      const oldFtr = document.getElementById('wj-renshu-footer-actions');
+      if (oldFtr) oldFtr.classList.add('is-hidden');
+      return;
+    }
     const pctEl = document.getElementById('renshu-prog-pct');
     const doneEl = document.getElementById('renshu-done-cnt');
     const pctText = (pctEl && pctEl.textContent || '').trim();
@@ -16300,7 +16712,7 @@
         card.id = 'wj-renshu-complete-card';
         card.className = 'space-y-3';
         const footer = document.getElementById('wj-renshu-footer-actions');
-        sec.insertBefore(card, footer || null);
+        (footer && footer.parentElement ? footer.parentElement : sec).insertBefore(card, footer || null);
       }
       if (_lastDoneShown !== doneVal) {
         _lastDoneShown = doneVal;
@@ -16356,5 +16768,191 @@
   }
 })();
 </script>
+
+
+<script id="wj-v561-audit-js">
+(function () {
+  const SHUF_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;margin-right:5px"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>';
+
+  // 1. Strict Leaderboard sticky footer visibility guard
+  function syncActiveViewAttr() {
+    const lb = document.getElementById('view-leaderboard');
+    const lbOpen = !!(lb && !lb.classList.contains('hidden'));
+    document.body.setAttribute('data-active-view', lbOpen ? 'leaderboard' : 'other');
+    const bar = document.getElementById('wj-lb-sticky-me');
+    if (bar) bar.style.display = lbOpen ? '' : 'none';
+  }
+
+  // 2. Single clean validator for Renshu UI (no racing .rlvl-btn class overrides!)
+  function validateRenshuUI() {
+    const sec = document.getElementById('view-renshu');
+    if (!sec || sec.classList.contains('hidden')) return;
+
+    // Replace shuffle emoji with crisp SVG
+    const shuf = document.getElementById('btn-renshu-shuffle');
+    if (shuf && !shuf.querySelector('svg')) {
+      shuf.innerHTML = SHUF_SVG + '<span>Acak Soal Baru</span>';
+    }
+
+    // Detect real state: is the v5.34 exercise stage visible?
+    const stage = sec.querySelector('#renshu-active-stage, #wj-renshu-stage, [id$="-stage"]');
+    const hub = sec.querySelector('#renshu-mode-hub, #wj-renshu-hub, [id$="-hub"]');
+    const inStage = !!(stage && !stage.classList.contains('hidden'));
+    const hubVisible = !!(hub && !hub.classList.contains('hidden'));
+
+    // Detect whether real MCQ question cards are currently rendered inside #renshu-list
+    const rList = document.getElementById('renshu-list');
+    const mcqCards = rList && !rList.classList.contains('hidden')
+      ? rList.querySelectorAll('.renshu-q-card, button[data-opt]')
+      : [];
+    const showingQuestions = inStage && !hubVisible && mcqCards.length > 0;
+
+    // Show bottom footer (Acak Soal Baru / Kembali ke Atas) ONLY when real questions are visible
+    const footer = document.getElementById('wj-renshu-footer-actions');
+    if (footer) {
+      footer.classList.toggle('is-hidden', !showingQuestions);
+    }
+
+    // Keep Back button label strictly honest with actual 1-tap destination
+    const backBtn = document.getElementById('btn-renshu-back');
+    if (backBtn) {
+      if (inStage) {
+        backBtn.textContent = '← Mode Renshu';
+      } else if (hubVisible) {
+        backBtn.textContent = '← Beranda';
+      } else {
+        try {
+          if (typeof renshuLevelFilter !== 'undefined' && renshuLevelFilter !== 'CAT') {
+            backBtn.textContent = '← Kategori';
+          } else if (typeof renshuSub !== 'undefined' && renshuSub) {
+            backBtn.textContent = '← Kategori';
+          } else if (typeof renshuCat !== 'undefined' && renshuCat) {
+            backBtn.textContent = '← Kategori';
+          } else {
+            backBtn.textContent = '← Beranda';
+          }
+        } catch (_) {
+          backBtn.textContent = '← Beranda';
+        }
+      }
+    }
+
+    // Per-category completion card when all items inside #renshu-list are finished
+    let catCard = document.getElementById('wj-renshu-cat-complete');
+    const heading = (document.getElementById('renshu-heading')?.textContent || '').trim();
+    const mCount = heading.match(/\((\d+)\s*Soal\)/i);
+    if (showingQuestions && rList && mCount) {
+      const total = Number(mCount[1] || 0);
+      const doneHits = (rList.textContent || '').match(/✓\s*Selesai/g) || [];
+      if (total > 0 && doneHits.length >= total) {
+        if (!catCard) {
+          catCard = document.createElement('div');
+          catCard.id = 'wj-renshu-cat-complete';
+          catCard.className = 'space-y-2.5 my-2';
+          catCard.innerHTML = `
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Kategori Selesai</div>
+            <div class="text-base font-extrabold text-white">${total} / ${total} Soal Selesai (100%)</div>
+            <div class="text-xs text-slate-300">Semua soal di bagian ini sudah kamu kerjakan.</div>
+            <div class="flex gap-2 pt-1">
+              <button type="button" id="wj-rcc-shuffle" class="flex-1 py-2.5 rounded-xl bg-teal-400 text-slate-950 text-xs font-extrabold">Acak Soal Baru</button>
+              <button type="button" id="wj-rcc-cats" class="flex-1 py-2.5 rounded-xl glass-tile text-white text-xs font-bold">Pilih Kategori</button>
+            </div>`;
+          (footer && footer.parentElement ? footer.parentElement : sec).insertBefore(catCard, footer || null);
+          catCard.querySelector('#wj-rcc-shuffle')?.addEventListener('click', () => {
+            document.getElementById('btn-renshu-shuffle')?.click();
+            const sc = document.getElementById('app-scroll');
+            if (sc) sc.scrollTop = 0;
+          });
+          catCard.querySelector('#wj-rcc-cats')?.addEventListener('click', () => {
+            document.getElementById('btn-renshu-back')?.click();
+          });
+        }
+        catCard.classList.remove('hidden');
+      } else if (catCard) {
+        catCard.classList.add('hidden');
+      }
+    } else if (catCard) {
+      catCard.classList.add('hidden');
+    }
+  }
+
+  const obs = new MutationObserver(syncActiveViewAttr);
+  function init() {
+    const lb = document.getElementById('view-leaderboard');
+    if (lb) obs.observe(lb, { attributes: true, attributeFilter: ['class'] });
+    syncActiveViewAttr();
+    validateRenshuUI();
+  }
+  document.addEventListener('click', () => {
+    setTimeout(() => { syncActiveViewAttr(); validateRenshuUI(); }, 90);
+    setTimeout(syncActiveViewAttr, 260);
+  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { init(); setTimeout(init, 500); });
+  } else {
+    init();
+    setTimeout(init, 500);
+  }
+  setInterval(() => { syncActiveViewAttr(); validateRenshuUI(); }, 900);
+})();
+</script>
+
+<script id="wj-v566-font-js">
+(function () {
+  const FF_KEY = 'wj_font_family_v566';
+  const FS_KEY = 'wj_font_scale';
+  const validFF = ['sans', 'serif', 'round', 'mono'];
+  const validFS = ['normal', 'large', 'xlarge'];
+
+  function applyFF(ff) {
+    if (!validFF.includes(ff)) ff = 'sans';
+    document.documentElement.setAttribute('data-wj-ff', ff);
+    try { localStorage.setItem(FF_KEY, ff); } catch (_) {}
+    document.querySelectorAll('#wj-font-family-chips [data-wjff]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.wjff === ff);
+    });
+  }
+
+  function applyFS(fs) {
+    if (!validFS.includes(fs)) fs = 'normal';
+    document.documentElement.setAttribute('data-wj-fs', fs);
+    try { localStorage.setItem(FS_KEY, fs); } catch (_) {}
+    document.querySelectorAll('#wj-font-chips [data-wjfont]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.wjfont === fs);
+    });
+  }
+
+  function initFonts() {
+    let savedFF = 'sans';
+    let savedFS = 'normal';
+    try {
+      savedFF = localStorage.getItem(FF_KEY) || 'sans';
+      savedFS = localStorage.getItem(FS_KEY) || 'normal';
+    } catch (_) {}
+    applyFF(savedFF);
+    applyFS(savedFS);
+
+    document.querySelectorAll('#wj-font-family-chips [data-wjff]').forEach((btn) => {
+      if (btn.dataset.wjffBound) return;
+      btn.dataset.wjffBound = '1';
+      btn.addEventListener('click', () => applyFF(btn.dataset.wjff));
+    });
+    document.querySelectorAll('#wj-font-chips [data-wjfont]').forEach((btn) => {
+      if (btn.dataset.wjfsBound) return;
+      btn.dataset.wjfsBound = '1';
+      btn.addEventListener('click', () => applyFS(btn.dataset.wjfont));
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFonts);
+  } else {
+    initFonts();
+  }
+  setTimeout(initFonts, 400);
+})();
+</script>
+
+<script defer src="./media_hub_v567.js"></script>
 </body>
 </html>

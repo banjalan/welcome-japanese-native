@@ -1,3 +1,74 @@
+## v5.67.0-immersion-hub (versionCode 103)
+- **Halaman Baru: Pojok Hiburan (`#view-media` via `media_hub_v567.js`)**:
+  - **Anime & J-Drama**: Katalog live via **AniList GraphQL API** (tanpa API key) + rekomendasi siap tonton (`Shirokuma Cafe`, `Yuru Camp`, `Sora yori mo Tooi Basho`, `Midnight Diner`, `Kodoku no Gourmet`), lengkap pemutar video YouTube `youtube-nocookie` langsung di dalam aplikasi dan tombol platform resmi.
+  - **Komik Jepang**: Pembaca **4-Koma Jepang Interaktif offline** (4 judul original dengan toggle **Furigana** & **Arti Indonesia** + daftar kosakata kunci) serta pencarian katalog manga live via AniList + tautan resmi **MANGA Plus**.
+  - **Tersimpan (Watchlist)**: Simpan judul anime, J-Drama, dan komik favorit secara permanen di perangkat (`localStorage`).
+- **Akses Cepat**: Kartu **Pojok Hiburan** ditambahkan di Beranda (`#view-home`) tanpa memadati navigasi bawah. `sw.js` diperbarui ke `wj-ios-v5.67.0`.
+
+## v5.66.0-global-polish (versionCode 102)
+- **Pemilihan Font & Ukuran Teks Global Diperbaiki & Diupgrade**:
+  - Hapus kunci `font-family ... !important` yang sebelumnya menghalangi pergantian font.
+  - Tambah **4 pilihan gaya font** di Pengaturan (`Modern (Sans)`, `Klasik (Novel)`, `Ramah (Belajar)`, `Presisi (CBT)`) + **3 tingkat ukuran teks** (`Normal`, `Besar`, `Ekstra`), tersimpan otomatis di perangkat dan berlaku menyeluruh ke teks Latin maupun Jepang.
+- **Standarisasi Tampilan & Panel di Semua 14 Halaman**:
+  - Seluruh view (`home`, `levels`, `trace`, `game`, `study`, `exam`, `story`, `speak`, `renshu`, `friends`, `leaderboard`, `profile`, `profile-edit`, `settings`) diseragamkan pada kontainer `max-width: 680px` yang rapi, bebas overflow horizontal, dan berjarak aman dari navigasi bawah.
+  - Tingkatkan keterbacaan teks mikro (`9px` → `10.5px`), spasi baca Story/Novel (`line-height: 1.92`), tampilan Flashcard, tombol jawaban CBT (`min-height: 48px`), Chat/Komunitas (`overflow-wrap: anywhere` + sticky tab blur), `tabular-nums` pada angka skor/XP/peringkat, serta input Profil & Pengaturan (`min-height: 44px`).
+
+## v5.65.0-stories-cbt-expand (versionCode 101)
+- **Cerita Novel Diperbanyak (+20 cerita baru via `stories_extra_v565.js`)**:
+  - Total cerita berjenjang **50 → 70 cerita** (`N5: 16`, `N4: 14`, `N3: 14`, `N2: 13`, `N1: 13`), lengkap dengan bacaan/furigana, terjemahan Indonesia, dan daftar kosakata.
+- **Bank Soal Ujian CBT Diperluas (+80 soal baru via `extra_cbt_v565.js`)**:
+  - **Dokkai (Membaca)**: +30 wacana baru (JFT +10, JLPT N5–N1 +15, SSW +5), terhubung ke Ujian CBT & `WJ_DOKKAI_LEVELED` (**34 → 64**).
+  - **Choukai (Mendengarkan ber-`audioJp`)**: +30 soal audio baru (JFT +10, JLPT N5–N1 +10, SSW +10) dengan tombol putar audio otomatis.
+  - **Kaiwa / Bunpou / SSW SOP & K3**: +20 soal baru (JFT +5, JLPT +5, SSW +10).
+  - Total bank CBT kini: **JFT 385**, **JLPT 400**, **SSW 385** (opsi benar diacak merata A–D).
+- **Offline Cache**: `sw.js` diperbarui ke `wj-ios-v5.65.0` dan memprecache kedua file baru.
+
+## v5.64.0-banks-renshu-fix (versionCode 100)
+- **Bank Soal & Kosakata Diperluas (+240 item baru via `extra_banks_v564.js`)**:
+  - JFT-Basic (A2): +40 soal → **360 soal**
+  - JLPT (N5–N1): +50 soal → **370 soal**
+  - SSW / Tokutei Ginou: +40 soal → **360 soal**
+  - Kotoba: +60 kosakata → **615 kosakata**
+  - Renshu (Dasar, N5–N1): +50 soal latihan baru
+  - Jawaban benar diacak merata pada opsi A–D dan seluruh aset didaftarkan di `sw.js` (`wj-ios-v5.64.0`).
+- **Perbaikan Definitif Halaman Renshu**:
+  - Satukan handler tombol Kembali (`#btn-renshu-back`) sehingga 1 ketuk langsung kembali secara konsisten tanpa konflik listener ganda.
+  - Pindahkan bar bawah `#wj-renshu-footer-actions` (`Acak Soal Baru` & `Kembali ke Atas`) ke dalam `#renshu-active-stage` dan tambahkan guard CSS/JS ketat agar tidak pernah nyangkut di Hub atau saat kembali.
+  - Reset filter (`renshuLevelFilter`, `renshuCat`, `renshuSub`) dan posisi scroll ke atas saat kembali ke Mode Renshu.
+
+## v5.63.1-clean-story-labels (vc 99)
+- **Hapus label SD / SMP / SMA:** Mengganti seluruh label tingkat sekolah (*Kelas 1–2 SD Jepang*, *Kelas 3–4 SD Jepang*, *Kelas 5–6 SD / SMP Jepang*, *SMP–SMA Jepang*, *SMA / Sastra Jepang*) di halaman **Story** (`index.html` & `stories_graded_v543.js`) menjadi label bersih **Dasar / Pemula / Menengah / Lanjutan / Mahir** (arti kosakata `高校` = SMA & isi dialog cerita tetap utuh).
+
+## v5.63.0-ui-upgrade (vc 98)
+- **Upgrade visual Beranda & kategori:** Radius kartu seragam `22px`, bayangan halus, jarak grid konsisten `10px`, dan tipografi judul lebih rapi.
+- **Upgrade Teman, Obrolan & Komunitas:** Padding item daftar kontak lebih lega, kartu postingan feed terpisah rapi, batas tinggi gambar feed `max-height: 320px` agar tidak memenuhi layar, dan ruang aman bawah `96px` untuk tombol mengambang `+`.
+- **Upgrade Kotoba & Profil:** Target ketuk minimal `44px` pada tombol kategori Kotoba, metrik `tabular-nums` simetris di Profil, tampilan ID monospace bersih, dan input Edit Profil lebih lapang (`min-height: 42px`).
+
+## v5.62.0-full-audit-clean (vc 97)
+- **Audit penuh seluruh halaman (503 ID unik, 51 script inline, 10 file JS, 13 asset `sw.js`, 3 file Kotlin):**
+  - `0` syntax error di seluruh script inline maupun file JS eksternal.
+  - `0` file precache `sw.js` yang hilang.
+  - `0` ketidakcocokan tag HTML (`section 15/15`, `script 59/59`, `style 36/36`) dan brace Kotlin (`MainActivity 190/190`, `FirebaseSyncManager 219/219`, `AppUpdater 80/80`).
+- **Fix ID duplikat di Pengaturan:** Mengubah ID duplikat `toggle-notif-streak` kedua menjadi `toggle-notif-streak-pro` (`0` duplicate ID di seluruh DOM).
+- **Bersihkan emoji terakhir di Renshu:** Mengganti `🔀 Urutkan` dengan ikon SVG vektor senada tombol Acak (`0` sisa emoji `🔀` di Renshu).
+
+## v5.61.0-renshu-audit (vc 96)
+- **Audit & perbaikan anomali Renshu:**
+  - Menghapus override klik `.rlvl-btn` yang bertabrakan sehingga highlight chip level (`Dasar–N1`) 100% mengikuti state asli `updateRenshuLevelBar()`.
+  - Memperbaiki deteksi container soal ke ID asli `#renshu-list` (sebelumnya ikut memeriksa selector fiktif) sehingga tombol **Acak Soal Baru / Kembali ke Atas** benar-benar tersembunyi saat soal belum tampil.
+  - Menyelaraskan label tombol kembali (`← Beranda`, `← Mode Renshu`, `← Kategori`) dengan tujuan sebenarnya dalam 1 ketukan.
+  - Mempertahankan ikon **SVG vektor** pada tombol Acak dan kartu **Kategori Selesai** otomatis saat seluruh soal dalam satu kategori selesai.
+- **Tetap menjaga fix v5.60:** Guard `#wj-lb-sticky-me` anti-bocor ke Beranda & header `sticky` Komunitas/Chat.
+
+## v5.60.0-video-fixes (vc 95)
+- **Fix bocor sticky footer Peringkat (`#wj-lb-sticky-me`):** Bar `#2 Admin (Kamu)` kini otomatis disembunyikan penuh (`MutationObserver` + CSS guard) begitu pengguna keluar dari tab **Peringkat**, tidak lagi muncul di **Beranda**.
+- **Perbaikan menyeluruh Renshu:**
+  - Mengganti ikon emoji `🔀` pada tombol **Acak** (Renshu & Kotoba) dengan **ikon SVG vektor** senada desain aplikasi.
+  - Menyembunyikan bar **Acak Soal Baru / Kembali ke Atas** saat soal belum tampil (hanya muncul ketika isi daftar soal terbuka).
+  - Menyinkronkan highlight chip level (`Dasar–N1`), label tombol kembali, serta menyembunyikan bar mode/level ketika sedang berada di dalam soal kategori agar area baca lebih lega.
+  - Menambahkan kartu **Kategori Selesai (X/X • 100%)** otomatis ketika seluruh soal dalam satu kategori sudah berstatus selesai.
+- **Kunci header Komunitas & ruang chat:** Memastikan `#wa-top-tabs` tetap `sticky` di atas saat digulir dan merapikan lebar panel komposer.
+
 ## v5.59.0-polished-all (vc 94)
 - **Komunitas & Chat lebih stabil:** Bar tab atas **Obrolan | Komunitas Feed** kini `sticky` di posisi atas saat digulir, dan seluruh panel/komposer dikunci agar tidak ikut bergeser ke samping.
 - **Status Online/Offline asli:** Mengganti teks statis *Offline • Sync Server* dengan pembacaan koneksi real-time (`navigator.onLine`) yang otomatis berubah saat internet terhubung/terputus.

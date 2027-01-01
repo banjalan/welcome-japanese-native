@@ -2,7 +2,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n5_01",
     "level": "N5",
-    "grade": "Kelas 1–2 SD Jepang",
+    "grade": "Dasar",
     "titleJp": "あさの あいさつ",
     "titleId": "Sapaan di Pagi Hari",
     "summary": "Belajar sapaan pagi yang ramah saat berangkat sekolah.",
@@ -94,7 +94,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n5_02",
     "level": "N5",
-    "grade": "Kelas 1–2 SD Jepang",
+    "grade": "Dasar",
     "titleJp": "わたしの ねこ、ミケ",
     "titleId": "Kucingku, Mike",
     "summary": "Cerita pendek tentang kucing lucu yang suka tidur siang.",
@@ -171,7 +171,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n5_03",
     "level": "N5",
-    "grade": "Kelas 1–2 SD Jepang",
+    "grade": "Dasar",
     "titleJp": "あかい りんご",
     "titleId": "Apel Merah di Meja",
     "summary": "Membagi buah apel dengan adik agar semua senang.",
@@ -248,7 +248,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n5_04",
     "level": "N5",
-    "grade": "Kelas 1–2 SD Jepang",
+    "grade": "Dasar",
     "titleJp": "あめの ひの かさ",
     "titleId": "Payung di Hari Hujan",
     "summary": "Saling berbagi payung bersama teman saat hujan turun.",
@@ -330,7 +330,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n5_05",
     "level": "N5",
-    "grade": "Kelas 1–2 SD Jepang",
+    "grade": "Dasar",
     "titleJp": "こうえんで あそぶ",
     "titleId": "Bermain di Taman",
     "summary": "Sore yang ceria di taman kota bersama keluarga.",
@@ -489,7 +489,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n4_01",
     "level": "N4",
-    "grade": "Kelas 3–4 SD Jepang",
+    "grade": "Pemula",
     "titleJp": "駅の 小さな 犬",
     "titleId": "Anjing Kecil di Stasiun",
     "summary": "Kisah hangat tentang anak sekolah yang bertemu anjing kecil setiap pulang.",
@@ -566,7 +566,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n4_02",
     "level": "N4",
-    "grade": "Kelas 3–4 SD Jepang",
+    "grade": "Pemula",
     "titleJp": "お母さんの お弁当",
     "titleId": "Bekal Buatan Ibu",
     "summary": "Belajar menghargai kerja keras orang tua lewat sekotak bento.",
@@ -638,7 +638,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n4_03",
     "level": "N4",
-    "grade": "Kelas 3–4 SD Jepang",
+    "grade": "Pemula",
     "titleJp": "夏祭りの 夜",
     "titleId": "Malam Festival Musim Panas",
     "summary": "Suasana meriah lampion, yukata, dan kembang api musim panas di Jepang.",
@@ -782,7 +782,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n4_05",
     "level": "N4",
-    "grade": "Kelas 3–4 SD Jepang",
+    "grade": "Pemula",
     "titleJp": "図書館の 静かな 時間",
     "titleId": "Waktu Tenang di Perpustakaan",
     "summary": "Menemukan buku yang mengubah cara pandang tentang belajar.",
@@ -849,7 +849,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n3_01",
     "level": "N3",
-    "grade": "Kelas 5–6 SD / SMP Jepang",
+    "grade": "Menengah",
     "titleJp": "新しい町のパン屋",
     "titleId": "Toko Roti di Kota Baru",
     "summary": "Belajar menyesuaikan diri saat pindah ke kota baru di Jepang.",
@@ -916,7 +916,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n3_02",
     "level": "N3",
-    "grade": "Kelas 5–6 SD / SMP Jepang",
+    "grade": "Menengah",
     "titleJp": "未来の自分への手紙",
     "titleId": "Surat untuk Diri di Masa Depan",
     "summary": "Refleksi ringan seorang siswa yang menulis surat untuk dirinya tiga tahun lagi.",
@@ -983,7 +983,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n3_03",
     "level": "N3",
-    "grade": "Kelas 5–6 SD / SMP Jepang",
+    "grade": "Menengah",
     "titleJp": "秋の山の不思議な声",
     "titleId": "Suara di Gunung Musim Gugur",
     "summary": "Perjalanan mendaki gunung di musim gugur yang penuh ketenangan.",
@@ -1117,7 +1117,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n2_01",
     "level": "N2",
-    "grade": "SMP–SMA Jepang",
+    "grade": "Lanjutan",
     "titleJp": "静かな喫茶店で",
     "titleId": "Di Kafe yang Tenang",
     "summary": "Perenungan tentang ritme hidup kota modern di sebuah kedai kopi tua.",
@@ -1179,7 +1179,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n2_02",
     "level": "N2",
-    "grade": "SMP–SMA Jepang",
+    "grade": "Lanjutan",
     "titleJp": "言葉の壁を越えて",
     "titleId": "Melampaui Tembok Bahasa",
     "summary": "Pengalaman nyata berkomunikasi lintas budaya di lingkungan kerja.",
@@ -1241,7 +1241,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n2_03",
     "level": "N2",
-    "grade": "SMP–SMA Jepang",
+    "grade": "Lanjutan",
     "titleJp": "季節の巡りと暮らす",
     "titleId": "Hidup Bersama Pergantian Musim",
     "summary": "Cara masyarakat Jepang merawat kepekaan terhadap empat musim.",
@@ -1293,7 +1293,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n2_04",
     "level": "N2",
-    "grade": "SMP–SMA Jepang",
+    "grade": "Lanjutan",
     "titleJp": "夜遅くの帰り道",
     "titleId": "Perjalanan Pulang Larut Malam",
     "summary": "Kereta terakhir pulang kerja dan tekad mengejar impian.",
@@ -1350,7 +1350,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n1_01",
     "level": "N1",
-    "grade": "SMA / Sastra Jepang",
+    "grade": "Mahir",
     "titleJp": "冬の朝、空の色",
     "titleId": "Pagi Musim Dingin dan Warna Langit",
     "summary": "Prosa puitis tentang cahaya fajar dan ketenangan sebelum kota terbangun.",
@@ -1407,7 +1407,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n1_02",
     "level": "N1",
-    "grade": "SMA / Sastra Jepang",
+    "grade": "Mahir",
     "titleJp": "古い時計屋の主人",
     "titleId": "Pemilik Toko Jam Tua",
     "summary": "Kisah reflektif tentang waktu, ketekunan, dan nilai benda yang dirawat.",
@@ -1459,7 +1459,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n1_03",
     "level": "N1",
-    "grade": "SMA / Sastra Jepang",
+    "grade": "Mahir",
     "titleJp": "忘れた傘を返す日",
     "titleId": "Hari Mengembalikan Payung",
     "summary": "Kebetulan kecil yang meninggalkan kesan panjang dalam ingatan.",
@@ -1511,7 +1511,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n5_07",
     "level": "N5",
-    "grade": "Kelas 1–2 SD Jepang",
+    "grade": "Dasar",
     "titleJp": "すいぞくかんの さかな",
     "titleId": "Ikan di Akuarium",
     "summary": "Kunjungan menyenangkan melihat ikan dan lumba-lumba.",
@@ -1568,7 +1568,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n5_08",
     "level": "N5",
-    "grade": "Kelas 1–2 SD Jepang",
+    "grade": "Dasar",
     "titleJp": "はじめての りょうり",
     "titleId": "Pertama Kali Memasak",
     "summary": "Belajar membantu ibu membuat nasi goreng sederhana.",
@@ -1625,7 +1625,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n4_06",
     "level": "N4",
-    "grade": "Kelas 3–4 SD Jepang",
+    "grade": "Pemula",
     "titleJp": "自転車の 練習",
     "titleId": "Latihan Naik Sepeda",
     "summary": "Pantang menyerah sampai akhirnya bisa mengendarai sepeda.",
@@ -1682,7 +1682,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n4_07",
     "level": "N4",
-    "grade": "Kelas 3–4 SD Jepang",
+    "grade": "Pemula",
     "titleJp": "温泉旅行の 思い出",
     "titleId": "Kenangan Liburan ke Onsen",
     "summary": "Menikmati pemandian air panas dan makanan tradisional Jepang.",
@@ -1734,7 +1734,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n3_05",
     "level": "N3",
-    "grade": "Kelas 5–6 SD / SMP Jepang",
+    "grade": "Menengah",
     "titleJp": "初めてのアルバイト",
     "titleId": "Kerja Paruh Waktu Pertama",
     "summary": "Pelajaran disiplin dan kerja tim dari shift pertama di minimarket.",
@@ -1786,7 +1786,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n3_06",
     "level": "N3",
-    "grade": "Kelas 5–6 SD / SMP Jepang",
+    "grade": "Menengah",
     "titleJp": "電車で 拾った 定期券",
     "titleId": "Kartu Kereta yang Ditemukan",
     "summary": "Tindakan jujur kecil yang membawa senyuman di stasiun.",
@@ -1838,7 +1838,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n2_05",
     "level": "N2",
-    "grade": "SMP–SMA Jepang",
+    "grade": "Lanjutan",
     "titleJp": "商店街の 夕方",
     "titleId": "Senja di Pertokoan Lokal",
     "summary": "Nilai kebersamaan di shotengai tradisional Jepang.",
@@ -1885,7 +1885,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n2_06",
     "level": "N2",
-    "grade": "SMP–SMA Jepang",
+    "grade": "Lanjutan",
     "titleJp": "続けることの 意味",
     "titleId": "Makna dari Konsistensi",
     "summary": "Mengapa langkah kecil setiap hari mengalahkan ambisi sesaat.",
@@ -1932,7 +1932,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n1_04",
     "level": "N1",
-    "grade": "SMA / Sastra Jepang",
+    "grade": "Mahir",
     "titleJp": "余白のある 暮らし",
     "titleId": "Hidup dengan Ruang Kosong",
     "summary": "Konsep ma (間) dan ketenangan dalam estetika Jepang.",
@@ -1979,7 +1979,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n1_05",
     "level": "N1",
-    "grade": "SMA / Sastra Jepang",
+    "grade": "Mahir",
     "titleJp": "一期一会の 記憶",
     "titleId": "Kenangan Ichigo Ichie",
     "summary": "Menghargai setiap pertemuan sebagai kesempatan yang tak terulang.",
@@ -2026,7 +2026,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n5_09",
     "level": "N5",
-    "grade": "Kelas 1–2 SD Jepang",
+    "grade": "Dasar",
     "titleJp": "としょかんの ほん",
     "titleId": "Buku di Perpustakaan",
     "summary": "Meminjam buku bergambar yang seru di perpustakaan dekat rumah.",
@@ -2088,7 +2088,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n5_10",
     "level": "N5",
-    "grade": "Kelas 1–2 SD Jepang",
+    "grade": "Dasar",
     "titleJp": "あたらしい くつ",
     "titleId": "Sepatu Baru",
     "summary": "Membeli sepatu lari baru yang ringan dan nyaman bersama ayah.",
@@ -2150,7 +2150,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n5_11",
     "level": "N5",
-    "grade": "Kelas 1–2 SD Jepang",
+    "grade": "Dasar",
     "titleJp": "でんしゃの まどから",
     "titleId": "Dari Jendela Kereta",
     "summary": "Melihat pemandangan gunung dan laut dari jendela kereta pagi.",
@@ -2212,7 +2212,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n5_12",
     "level": "N5",
-    "grade": "Kelas 1–2 SD Jepang",
+    "grade": "Dasar",
     "titleJp": "ちいさな はなばたけ",
     "titleId": "Kebun Bunga Kecil",
     "summary": "Menyiram bunga matahari di halaman rumah setiap pagi.",
@@ -2274,7 +2274,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n4_08",
     "level": "N4",
-    "grade": "Kelas 3–4 SD Jepang",
+    "grade": "Pemula",
     "titleJp": "コンビニの 仕事",
     "titleId": "Hari Pertama di Minimarket",
     "summary": "Belajar menyapa pelanggan dan menata barang dengan rapi di konbini.",
@@ -2336,7 +2336,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n4_09",
     "level": "N4",
-    "grade": "Kelas 3–4 SD Jepang",
+    "grade": "Pemula",
     "titleJp": "雨の日のバス停",
     "titleId": "Di Halte Bus Saat Hujan",
     "summary": "Kebaikan kecil seorang nenek saat bus datang terlambat.",
@@ -2398,7 +2398,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n4_10",
     "level": "N4",
-    "grade": "Kelas 3–4 SD Jepang",
+    "grade": "Pemula",
     "titleJp": "誕生日のケーキ",
     "titleId": "Kue Ulang Tahun",
     "summary": "Kejutan sederhana dari teman-teman sepulang kerja.",
@@ -2460,7 +2460,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n3_07",
     "level": "N3",
-    "grade": "Kelas 5–6 SD / SMP Awal",
+    "grade": "Menengah",
     "titleJp": "工場での小さな改善",
     "titleId": "Perbaikan Kecil di Pabrik",
     "summary": "Mengusulkan perubahan posisi alat kerja demi efisiensi tim.",
@@ -2517,7 +2517,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n3_08",
     "level": "N3",
-    "grade": "Kelas 5–6 SD / SMP Awal",
+    "grade": "Menengah",
     "titleJp": "古書店で見つけたメモ",
     "titleId": "Catatan di Toko Buku Bekas",
     "summary": "Sebuah pesan penyemangat terselip di halaman buku bekas.",
@@ -2574,7 +2574,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n3_09",
     "level": "N3",
-    "grade": "Kelas 5–6 SD / SMP Awal",
+    "grade": "Menengah",
     "titleJp": "夜行バスの旅",
     "titleId": "Perjalanan Bus Malam",
     "summary": "Melakukan perjalanan pertama ke Kyoto dengan bus malam.",
@@ -2631,7 +2631,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n3_10",
     "level": "N3",
-    "grade": "Kelas 5–6 SD / SMP Awal",
+    "grade": "Menengah",
     "titleJp": "料理でつながる心",
     "titleId": "Menghubungkan Hati Lewat Masakan",
     "summary": "Memasak hidangan Indonesia untuk teman-teman asrama Jepang.",
@@ -2688,7 +2688,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n2_07",
     "level": "N2",
-    "grade": "SMP–SMA Jepang",
+    "grade": "Lanjutan",
     "titleJp": "効率と丁寧さの調和",
     "titleId": "Keseimbangan Efisiensi dan Ketelitian",
     "summary": "Refleksi tentang bekerja cepat tanpa mengorbankan kualitas.",
@@ -2740,7 +2740,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n2_08",
     "level": "N2",
-    "grade": "SMP–SMA Jepang",
+    "grade": "Lanjutan",
     "titleJp": "デジタル時代の集中力",
     "titleId": "Fokus di Era Digital",
     "summary": "Mengatur waktu layar agar kualitas belajar tetap dalam.",
@@ -2792,7 +2792,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n2_09",
     "level": "N2",
-    "grade": "SMP–SMA Jepang",
+    "grade": "Lanjutan",
     "titleJp": "地方の祭りを守る人々",
     "titleId": "Penjaga Festival Daerah",
     "summary": "Upaya generasi muda menghidupkan kembali tradisi lokal.",
@@ -2844,7 +2844,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n1_06",
     "level": "N1",
-    "grade": "SMA–Sastra Jepang",
+    "grade": "Mahir",
     "titleJp": "沈黙が語るもの",
     "titleId": "Apa yang Dituturkan Keheningan",
     "summary": "Esai singkat mengenai nilai diam dalam komunikasi Jepang.",
@@ -2896,7 +2896,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n1_07",
     "level": "N1",
-    "grade": "SMA–Sastra Jepang",
+    "grade": "Mahir",
     "titleJp": "雨音の記憶",
     "titleId": "Kenangan Suara Hujan",
     "summary": "Prosa liris tentang ingatan masa lalu yang bangkit saat hujan.",
@@ -2948,7 +2948,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n1_08",
     "level": "N1",
-    "grade": "SMA–Sastra Jepang",
+    "grade": "Mahir",
     "titleJp": "職人の手仕事",
     "titleId": "Karya Tangan Seorang Pengrajin",
     "summary": "Refleksi mengenai ketekunan jangka panjang dalam tradisi kerajinan.",
@@ -3000,7 +3000,7 @@ window.STORIES_GRADED_V543 = [
   {
     "id": "g_n1_09",
     "level": "N1",
-    "grade": "SMA–Sastra Jepang",
+    "grade": "Mahir",
     "titleJp": "旅の意味を問う",
     "titleId": "Mempertanyakan Makna Perjalanan",
     "summary": "Esai singkat tentang bagaimana perjalanan mengubah cara pandang.",
